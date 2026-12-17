@@ -1,0 +1,7 @@
+M48
+; #@! TF.FileFunction,NonPlated,1,12,NPTH,Drill
+; #@! TF.GenerationSoftware,CopperCompiler,CopperCompiler,writer-5
+METRIC
+%
+G05
+M30

@@ -1,0 +1,12 @@
+(footprint "SRP3212CL_cc5054338d3c"
+  (version 20240108)
+  (generator "CopperCompiler")
+  (generator_version "2.0")
+  (layer "F.Cu")
+  (property "Reference" "REF**" (at 0.0000 -2.3000 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
+  (property "Value" "SRP3212CL_cc5054338d3c" (at 0.0000 2.1000 0) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
+  (property "Footprint" "ddr5_32gb_1rx8_udimm_12l:SRP3212CL_cc5054338d3c" (at 0 0 0) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15))))
+  (fp_rect (start -1.7000 -1.3500) (end 1.7000 1.3500) (stroke (width 0.1) (type default)) (fill none) (layer "F.Fab"))
+  (pad "1" smd rect (at -1.1500 -0.0000) (size 1.1000 2.7000) (layers "F.Cu" "F.Paste" "F.Mask"))
+  (pad "2" smd rect (at 1.1500 -0.0000) (size 1.1000 2.7000) (layers "F.Cu" "F.Paste" "F.Mask"))
+)

@@ -1,0 +1,15 @@
+G04 CopperCompiler deterministic assembly fabrication layer*
+%TF.GenerationSoftware,CopperCompiler,CopperCompiler,writer-5*%
+%TF.Part,Single*%
+%TF.FileFunction,AssemblyDrawing,Bot*%
+%TF.FilePolarity,Positive*%
+%TF.SameCoordinates*%
+%FSLAX46Y46*%
+%MOMM*%
+%LPD*%
+G01*
+%TA.AperFunction,NonConductor*%
+%ADD10C,0.100000*%
+%ADD11C,0.280000*%
+%TD.AperFunction*%
+M02*

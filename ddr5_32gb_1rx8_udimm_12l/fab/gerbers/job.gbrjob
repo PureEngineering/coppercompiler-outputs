@@ -1,0 +1,329 @@
+{
+  "DesignRules": [
+    {
+      "Layers": "Outer",
+      "MinLineWidth": 0.09,
+      "PadToPad": 0.09,
+      "PadToTrack": 0.09,
+      "RegionToRegion": 0.09,
+      "TrackToRegion": 0.09,
+      "TrackToTrack": 0.09
+    }
+  ],
+  "FilesAttributes": [
+    {
+      "FileFunction": "AssemblyDrawing,Bot",
+      "FilePolarity": "Positive",
+      "Path": "B_Fab.gbr"
+    },
+    {
+      "FileFunction": "AssemblyDrawing,Top",
+      "FilePolarity": "Positive",
+      "Path": "F_Fab.gbr"
+    },
+    {
+      "FileFunction": "Copper,L12,Bot",
+      "FilePolarity": "Positive",
+      "Path": "copper-bottom.gbr"
+    },
+    {
+      "FileFunction": "Copper,L2,In",
+      "FilePolarity": "Positive",
+      "Path": "copper-in1.gbr"
+    },
+    {
+      "FileFunction": "Copper,L11,In",
+      "FilePolarity": "Positive",
+      "Path": "copper-in10.gbr"
+    },
+    {
+      "FileFunction": "Copper,L3,In",
+      "FilePolarity": "Positive",
+      "Path": "copper-in2.gbr"
+    },
+    {
+      "FileFunction": "Copper,L4,In",
+      "FilePolarity": "Positive",
+      "Path": "copper-in3.gbr"
+    },
+    {
+      "FileFunction": "Copper,L5,In",
+      "FilePolarity": "Positive",
+      "Path": "copper-in4.gbr"
+    },
+    {
+      "FileFunction": "Copper,L6,In",
+      "FilePolarity": "Positive",
+      "Path": "copper-in5.gbr"
+    },
+    {
+      "FileFunction": "Copper,L7,In",
+      "FilePolarity": "Positive",
+      "Path": "copper-in6.gbr"
+    },
+    {
+      "FileFunction": "Copper,L8,In",
+      "FilePolarity": "Positive",
+      "Path": "copper-in7.gbr"
+    },
+    {
+      "FileFunction": "Copper,L9,In",
+      "FilePolarity": "Positive",
+      "Path": "copper-in8.gbr"
+    },
+    {
+      "FileFunction": "Copper,L10,In",
+      "FilePolarity": "Positive",
+      "Path": "copper-in9.gbr"
+    },
+    {
+      "FileFunction": "Copper,L1,Top",
+      "FilePolarity": "Positive",
+      "Path": "copper-top.gbr"
+    },
+    {
+      "FileFunction": "Other,DrillMap",
+      "FilePolarity": "Positive",
+      "Path": "drill_map.gbr"
+    },
+    {
+      "FileFunction": "Legend,Bot",
+      "FilePolarity": "Positive",
+      "Path": "legend-bottom.gbr"
+    },
+    {
+      "FileFunction": "Legend,Top",
+      "FilePolarity": "Positive",
+      "Path": "legend-top.gbr"
+    },
+    {
+      "FileFunction": "Soldermask,Bot",
+      "FilePolarity": "Positive",
+      "Path": "mask-bottom.gbr"
+    },
+    {
+      "FileFunction": "Soldermask,Top",
+      "FilePolarity": "Positive",
+      "Path": "mask-top.gbr"
+    },
+    {
+      "FileFunction": "Paste,Bot",
+      "FilePolarity": "Positive",
+      "Path": "paste-bottom.gbr"
+    },
+    {
+      "FileFunction": "Paste,Top",
+      "FilePolarity": "Positive",
+      "Path": "paste-top.gbr"
+    },
+    {
+      "FileFunction": "Profile,NP",
+      "FilePolarity": "Positive",
+      "Path": "profile.gbr"
+    }
+  ],
+  "GeneralSpecs": {
+    "BoardThickness": 1.175,
+    "Finish": "ENIG_GOLD_FINGERS",
+    "IPCClass": 2,
+    "ImpedanceControlled": true,
+    "LayerNumber": 12,
+    "ProjectId": {
+      "GUID": "f072624d-e41d-9f33-4445-2c39b29b5321",
+      "Name": "ddr5_16gb_1rx8_udimm_12l_revd",
+      "Revision": "r-f34865a3ac0f9c6edff7df1c63f60800f34e52bb2f2e2c1fbbed4fe7d04f06e6"
+    },
+    "Size": {
+      "X": 133.35,
+      "Y": 31.25
+    }
+  },
+  "Header": {
+    "CreationDate": "1970-01-01T00:00:00+00:00",
+    "GenerationSoftware": {
+      "Application": "CopperCompiler",
+      "Vendor": "CopperCompiler",
+      "Version": "writer-5"
+    }
+  },
+  "MaterialStackup": [
+    {
+      "Color": "White",
+      "Name": "Top Silk Screen",
+      "Type": "Legend"
+    },
+    {
+      "Name": "Top Solder Paste",
+      "Type": "SolderPaste"
+    },
+    {
+      "Color": "Green",
+      "Name": "Top Solder Mask",
+      "Thickness": 0.02,
+      "Type": "SolderMask"
+    },
+    {
+      "Name": "F.Cu",
+      "Thickness": 0.035,
+      "Type": "Copper"
+    },
+    {
+      "DielectricConstant": "4.31",
+      "LossTangent": "0.018",
+      "Material": "SYTECH-S1000-2M",
+      "Name": "Dielectric1",
+      "Thickness": 0.096,
+      "Type": "Dielectric"
+    },
+    {
+      "Name": "In1.Cu",
+      "Thickness": 0.015,
+      "Type": "Copper"
+    },
+    {
+      "DielectricConstant": "4.14",
+      "LossTangent": "0.018",
+      "Material": "SYTECH-S1000-2M",
+      "Name": "Dielectric2",
+      "Thickness": 0.075,
+      "Type": "Dielectric"
+    },
+    {
+      "Name": "In2.Cu",
+      "Thickness": 0.015,
+      "Type": "Copper"
+    },
+    {
+      "DielectricConstant": "4.31",
+      "LossTangent": "0.018",
+      "Material": "SYTECH-S1000-2M",
+      "Name": "Dielectric3",
+      "Thickness": 0.096,
+      "Type": "Dielectric"
+    },
+    {
+      "Name": "In3.Cu",
+      "Thickness": 0.015,
+      "Type": "Copper"
+    },
+    {
+      "DielectricConstant": "4.14",
+      "LossTangent": "0.018",
+      "Material": "SYTECH-S1000-2M",
+      "Name": "Dielectric4",
+      "Thickness": 0.075,
+      "Type": "Dielectric"
+    },
+    {
+      "Name": "In4.Cu",
+      "Thickness": 0.015,
+      "Type": "Copper"
+    },
+    {
+      "DielectricConstant": "4.31",
+      "LossTangent": "0.018",
+      "Material": "SYTECH-S1000-2M",
+      "Name": "Dielectric5",
+      "Thickness": 0.096,
+      "Type": "Dielectric"
+    },
+    {
+      "Name": "In5.Cu",
+      "Thickness": 0.015,
+      "Type": "Copper"
+    },
+    {
+      "DielectricConstant": "4.14",
+      "LossTangent": "0.018",
+      "Material": "SYTECH-S1000-2M",
+      "Name": "Dielectric6",
+      "Thickness": 0.075,
+      "Type": "Dielectric"
+    },
+    {
+      "Name": "In6.Cu",
+      "Thickness": 0.015,
+      "Type": "Copper"
+    },
+    {
+      "DielectricConstant": "4.31",
+      "LossTangent": "0.018",
+      "Material": "SYTECH-S1000-2M",
+      "Name": "Dielectric7",
+      "Thickness": 0.096,
+      "Type": "Dielectric"
+    },
+    {
+      "Name": "In7.Cu",
+      "Thickness": 0.015,
+      "Type": "Copper"
+    },
+    {
+      "DielectricConstant": "4.14",
+      "LossTangent": "0.018",
+      "Material": "SYTECH-S1000-2M",
+      "Name": "Dielectric8",
+      "Thickness": 0.075,
+      "Type": "Dielectric"
+    },
+    {
+      "Name": "In8.Cu",
+      "Thickness": 0.015,
+      "Type": "Copper"
+    },
+    {
+      "DielectricConstant": "4.31",
+      "LossTangent": "0.018",
+      "Material": "SYTECH-S1000-2M",
+      "Name": "Dielectric9",
+      "Thickness": 0.096,
+      "Type": "Dielectric"
+    },
+    {
+      "Name": "In9.Cu",
+      "Thickness": 0.015,
+      "Type": "Copper"
+    },
+    {
+      "DielectricConstant": "4.14",
+      "LossTangent": "0.018",
+      "Material": "SYTECH-S1000-2M",
+      "Name": "Dielectric10",
+      "Thickness": 0.075,
+      "Type": "Dielectric"
+    },
+    {
+      "Name": "In10.Cu",
+      "Thickness": 0.015,
+      "Type": "Copper"
+    },
+    {
+      "DielectricConstant": "4.31",
+      "LossTangent": "0.018",
+      "Material": "SYTECH-S1000-2M",
+      "Name": "Dielectric11",
+      "Thickness": 0.096,
+      "Type": "Dielectric"
+    },
+    {
+      "Name": "B.Cu",
+      "Thickness": 0.035,
+      "Type": "Copper"
+    },
+    {
+      "Color": "Green",
+      "Name": "Bottom Solder Mask",
+      "Thickness": 0.02,
+      "Type": "SolderMask"
+    },
+    {
+      "Name": "Bottom Solder Paste",
+      "Type": "SolderPaste"
+    },
+    {
+      "Color": "White",
+      "Name": "Bottom Silk Screen",
+      "Type": "Legend"
+    }
+  ]
+}

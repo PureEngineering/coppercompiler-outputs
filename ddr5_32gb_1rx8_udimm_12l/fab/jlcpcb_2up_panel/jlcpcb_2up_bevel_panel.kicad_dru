@@ -1,0 +1,2570 @@
+(version 1)
+
+(rule "Impedance width DDR5_ADDR_CA0_A (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA0_A' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA0_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA0_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA0_A (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA0_A' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_ADDR_CA0_A (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA0_A' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA0_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA0_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_ADDR_CA0_B (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA0_B' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA0_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA0_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA0_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA0_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_ADDR_CA0_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA0_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA0_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA0_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_ADDR_CA10_A (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA10_A' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA10_A (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA10_A' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_ADDR_CA10_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA10_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_ADDR_CA10_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA10_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA10_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA10_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_ADDR_CA10_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA10_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA10_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA10_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_ADDR_CA11_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA11_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_ADDR_CA11_A (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA11_A' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA11_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA11_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA11_A (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA11_A' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_ADDR_CA11_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA11_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_ADDR_CA11_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA11_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA11_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA11_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_ADDR_CA11_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA11_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA12_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA12_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA12_A (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA12_A' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_ADDR_CA12_A (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA12_A' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA12_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA12_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_ADDR_CA12_B (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA12_B' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA12_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA12_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA12_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA12_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_ADDR_CA12_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA12_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA12_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA12_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_ADDR_CA1_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA1_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_ADDR_CA1_A (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA1_A' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA1_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA1_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA1_A (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA1_A' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA1_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA1_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_ADDR_CA1_B (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA1_B' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA1_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA1_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_ADDR_CA1_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA1_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA2_A (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA2_A' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_ADDR_CA2_A (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA2_A' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA2_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA2_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_ADDR_CA2_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA2_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA2_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA2_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_ADDR_CA2_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA2_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_ADDR_CA3_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA3_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_ADDR_CA3_A (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA3_A' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA3_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA3_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA3_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA3_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_ADDR_CA3_B (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA3_B' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA3_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA3_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA3_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA3_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_ADDR_CA3_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA3_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA4_A (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA4_A' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA4_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA4_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA4_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA4_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_ADDR_CA4_B (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA4_B' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA4_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA4_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA4_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA4_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_ADDR_CA4_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA4_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA4_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA4_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_ADDR_CA5_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA5_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_ADDR_CA5_A (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA5_A' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA5_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA5_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA5_A (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA5_A' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_ADDR_CA5_A (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA5_A' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA5_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA5_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_ADDR_CA5_B (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA5_B' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA5_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA5_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA5_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA5_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_ADDR_CA5_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA5_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA6_A (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA6_A' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA6_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA6_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA6_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA6_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_ADDR_CA6_B (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA6_B' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA6_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA6_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA6_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA6_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA6_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA6_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_ADDR_CA7_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA7_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_ADDR_CA7_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA7_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA7_A (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA7_A' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_ADDR_CA7_A (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA7_A' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA7_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA7_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_ADDR_CA7_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA7_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_ADDR_CA7_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA7_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA8_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA8_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA8_A (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA8_A' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_ADDR_CA8_A (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA8_A' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA8_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA8_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_ADDR_CA8_B (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA8_B' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA8_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA8_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA8_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA8_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_ADDR_CA8_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA8_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA8_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA8_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_ADDR_CA9_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA9_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_ADDR_CA9_A (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA9_A' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA9_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA9_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA9_A (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA9_A' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_ADDR_CA9_A (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA9_A' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA9_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA9_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_ADDR_CA9_B (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA9_B' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA9_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA9_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_ADDR_CA9_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_ADDR_CA9_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_CK0_A_N (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_CK0_A_N' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_CK0_A_N (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_CK0_A_N' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.1mm) (max 0.105mm)))
+
+(rule "Impedance width DDR5_CK0_A_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_CK0_A_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.18mm)))
+
+(rule "Impedance width DDR5_CK0_A_P (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_CK0_A_P' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_CK0_A_P (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_CK0_A_P' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.1mm) (max 0.105mm)))
+
+(rule "Impedance width DDR5_CK0_A_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_CK0_A_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.18mm)))
+
+(rule "Impedance width DDR5_CK0_B_N (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_CK0_B_N' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.1mm) (max 0.105mm)))
+
+(rule "Impedance width DDR5_CK0_B_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_CK0_B_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.1mm) (max 0.18mm)))
+
+(rule "Impedance width DDR5_CK0_B_P (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_CK0_B_P' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.1mm) (max 0.105mm)))
+
+(rule "Impedance width DDR5_CK0_B_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_CK0_B_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.1mm) (max 0.18mm)))
+
+(rule "Impedance width DDR5_CS0_A_N (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_CS0_A_N' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_CS0_A_N (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_CS0_A_N' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_CS0_A_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_CS0_A_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_CS0_B_N (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_CS0_B_N' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_CS0_B_N (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_CS0_B_N' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_CS0_B_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_CS0_B_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DM0 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DM0' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DM0 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DM0' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DM1 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DM1' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DM1 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DM1' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DM2 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DM2' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DM2 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DM2' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DM3 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DM3' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DM3 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DM3' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DM4 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DM4' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DM4 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DM4' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DM4 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DM4' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DM5 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DM5' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DM5 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DM5' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DM5 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DM5' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DM6 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DM6' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DM6 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DM6' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DM7 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DM7' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DM7 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DM7' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ0 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ0' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ0 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ0' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ1 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ1' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ1 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ1' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ10 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ10' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ10 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ10' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ11 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ11' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ11 (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ11' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_DQ11 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ11' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ12 (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ12' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_DQ12 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ12' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ12 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ12' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ13 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ13' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ13 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ13' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ14 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ14' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ14 (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ14' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ14 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ14' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ14 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ14' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ15 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ15' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ15 (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ15' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ15 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ15' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ16 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ16' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ16 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ16' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ17 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ17' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ17 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ17' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ18 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ18' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ18 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ18' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ19 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ19' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ19 (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ19' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ19 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ19' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ19 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ19' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ2 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ2' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ2 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ2' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ20 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ20' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ20 (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ20' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_DQ20 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ20' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ21 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ21' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ21 (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ21' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_DQ21 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ21' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ22 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ22' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ22 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ22' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ23 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ23' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ23 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ23' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ24 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ24' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ24 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ24' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ25 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ25' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ25 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ25' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ26 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ26' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ26 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ26' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ27 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ27' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ27 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ27' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ28 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ28' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ28 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ28' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ29 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ29' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ29 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ29' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ3 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ3' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ3 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ3' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ30 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ30' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ30 (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ30' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ30 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ30' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ31 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ31' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ31 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ31' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ32 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ32' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ32 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ32' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ32 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ32' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ33 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ33' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ33 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ33' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ33 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ33' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ34 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ34' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ34 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ34' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ35 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ35' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ35 (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ35' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ35 (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ35' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_DQ35 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ35' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ36 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ36' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ36 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ36' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ37 (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ37' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_DQ37 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ37' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ37 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ37' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ38 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ38' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ38 (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ38' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ38 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ38' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ39 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ39' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ39 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ39' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ4 (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ4' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_DQ4 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ4' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ40 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ40' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ40 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ40' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ41 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ41' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ41 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ41' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ42 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ42' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ42 (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ42' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ42 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ42' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ43 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ43' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ43 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ43' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ43 (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ43' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_DQ44 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ44' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ44 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ44' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ45 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ45' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ45 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ45' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ45 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ45' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ46 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ46' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ46 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ46' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ47 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ47' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ47 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ47' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ47 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ47' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ48 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ48' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ48 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ48' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ49 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ49' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ49 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ49' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ5 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ5' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ5 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ5' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ50 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ50' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ50 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ50' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ51 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ51' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ51 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ51' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ52 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ52' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ52 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ52' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ53 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ53' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ53 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ53' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ54 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ54' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ54 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ54' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ55 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ55' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ55 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ55' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ56 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ56' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ56 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ56' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ57 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ57' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ57 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ57' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ58 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ58' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ58 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ58' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ59 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ59' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ59 (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ59' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ59 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ59' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ6 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ6' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ6 (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ6' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_DQ60 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ60' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ60 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ60' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ61 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ61' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ61 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ61' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ62 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ62' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ62 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ62' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ63 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ63' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ63 (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ63' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "Impedance width DDR5_DQ7 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ7' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "Impedance width DDR5_DQ7 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ7' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ8 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ8' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ8 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ8' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQ9 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ9' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQ9 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQ9' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "Impedance width DDR5_DQS0_N (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS0_N' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQS0_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS0_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.18mm)))
+
+(rule "Impedance width DDR5_DQS0_P (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS0_P' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQS0_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS0_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.18mm)))
+
+(rule "Impedance width DDR5_DQS1_N (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS1_N' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.31mm)))
+
+(rule "Impedance width DDR5_DQS1_N (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS1_N' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQS1_P (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS1_P' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.31mm)))
+
+(rule "Impedance width DDR5_DQS1_P (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS1_P' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQS2_N (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS2_N' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQS2_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS2_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.18mm)))
+
+(rule "Impedance width DDR5_DQS2_P (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS2_P' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQS2_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS2_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.18mm)))
+
+(rule "Impedance width DDR5_DQS3_N (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS3_N' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.31mm)))
+
+(rule "Impedance width DDR5_DQS3_N (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS3_N' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQS3_P (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS3_P' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.31mm)))
+
+(rule "Impedance width DDR5_DQS3_P (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS3_P' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQS4_N (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS4_N' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQS4_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS4_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.18mm)))
+
+(rule "Impedance width DDR5_DQS4_P (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS4_P' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQS4_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS4_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.18mm)))
+
+(rule "Impedance width DDR5_DQS5_N (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS5_N' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.31mm)))
+
+(rule "Impedance width DDR5_DQS5_N (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS5_N' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQS5_P (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS5_P' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.31mm)))
+
+(rule "Impedance width DDR5_DQS5_P (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS5_P' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQS6_N (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS6_N' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQS6_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS6_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.18mm)))
+
+(rule "Impedance width DDR5_DQS6_P (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS6_P' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQS6_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS6_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.18mm)))
+
+(rule "Impedance width DDR5_DQS7_N (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS7_N' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.31mm)))
+
+(rule "Impedance width DDR5_DQS7_N (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS7_N' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DDR5_DQS7_P (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS7_P' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.31mm)))
+
+(rule "Impedance width DDR5_DQS7_P (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DDR5_DQS7_P' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA0_A (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA0_A' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA0_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA0_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA0_A (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA0_A' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA0_A (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA0_A' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA0_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA0_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA0_B (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA0_B' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA0_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA0_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA0_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA0_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA0_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA0_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA0_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA0_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA10_A (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA10_A' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA10_A (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA10_A' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA10_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA10_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA10_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA10_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA10_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA10_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA10_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA10_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA10_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA10_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA11_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA11_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA11_A (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA11_A' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA11_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA11_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA11_A (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA11_A' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA11_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA11_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA11_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA11_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA11_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA11_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA11_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA11_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA12_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA12_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA12_A (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA12_A' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA12_A (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA12_A' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA12_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA12_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA12_B (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA12_B' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA12_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA12_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA12_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA12_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA12_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA12_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA12_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA12_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA1_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA1_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA1_A (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA1_A' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA1_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA1_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA1_A (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA1_A' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA1_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA1_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA1_B (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA1_B' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA1_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA1_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA1_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA1_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA2_A (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA2_A' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA2_A (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA2_A' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA2_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA2_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA2_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA2_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA2_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA2_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA2_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA2_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA3_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA3_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA3_A (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA3_A' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA3_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA3_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA3_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA3_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA3_B (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA3_B' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA3_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA3_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA3_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA3_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA3_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA3_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA4_A (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA4_A' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA4_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA4_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA4_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA4_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA4_B (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA4_B' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA4_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA4_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA4_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA4_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA4_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA4_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA4_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA4_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA5_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA5_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA5_A (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA5_A' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA5_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA5_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA5_A (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA5_A' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA5_A (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA5_A' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA5_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA5_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA5_B (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA5_B' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA5_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA5_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA5_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA5_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA5_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA5_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA6_A (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA6_A' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA6_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA6_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA6_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA6_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA6_B (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA6_B' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA6_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA6_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA6_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA6_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA6_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA6_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA7_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA7_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA7_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA7_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA7_A (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA7_A' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA7_A (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA7_A' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA7_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA7_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA7_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA7_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA7_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA7_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA8_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA8_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA8_A (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA8_A' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA8_A (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA8_A' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA8_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA8_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA8_B (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA8_B' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA8_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA8_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA8_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA8_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA8_B (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA8_B' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA8_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA8_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA9_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA9_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA9_A (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA9_A' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA9_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA9_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA9_A (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA9_A' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA9_A (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA9_A' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA9_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA9_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA9_B (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA9_B' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA9_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA9_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_ADDR_CA9_B (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_ADDR_CA9_B' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_CK0_A_N (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_CK0_A_N' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_CK0_A_N (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_CK0_A_N' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.1mm) (max 0.105mm)))
+
+(rule "B2 Impedance width DDR5_CK0_A_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_CK0_A_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.18mm)))
+
+(rule "B2 Impedance width DDR5_CK0_A_P (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_CK0_A_P' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_CK0_A_P (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_CK0_A_P' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.1mm) (max 0.105mm)))
+
+(rule "B2 Impedance width DDR5_CK0_A_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_CK0_A_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.18mm)))
+
+(rule "B2 Impedance width DDR5_CK0_B_N (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_CK0_B_N' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.1mm) (max 0.105mm)))
+
+(rule "B2 Impedance width DDR5_CK0_B_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_CK0_B_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.1mm) (max 0.18mm)))
+
+(rule "B2 Impedance width DDR5_CK0_B_P (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_CK0_B_P' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.1mm) (max 0.105mm)))
+
+(rule "B2 Impedance width DDR5_CK0_B_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_CK0_B_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.1mm) (max 0.18mm)))
+
+(rule "B2 Impedance width DDR5_CS0_A_N (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_CS0_A_N' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_CS0_A_N (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_CS0_A_N' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_CS0_A_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_CS0_A_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_CS0_B_N (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_CS0_B_N' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_CS0_B_N (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_CS0_B_N' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_CS0_B_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_CS0_B_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DM0 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DM0' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DM0 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DM0' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DM1 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DM1' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DM1 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DM1' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DM2 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DM2' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DM2 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DM2' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DM3 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DM3' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DM3 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DM3' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DM4 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DM4' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DM4 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DM4' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DM4 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DM4' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DM5 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DM5' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DM5 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DM5' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DM5 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DM5' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DM6 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DM6' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DM6 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DM6' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DM7 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DM7' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DM7 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DM7' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ0 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ0' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ0 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ0' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ1 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ1' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ1 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ1' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ10 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ10' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ10 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ10' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ11 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ11' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ11 (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ11' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_DQ11 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ11' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ12 (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ12' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_DQ12 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ12' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ12 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ12' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ13 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ13' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ13 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ13' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ14 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ14' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ14 (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ14' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ14 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ14' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ14 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ14' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ15 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ15' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ15 (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ15' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ15 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ15' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ16 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ16' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ16 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ16' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ17 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ17' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ17 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ17' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ18 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ18' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ18 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ18' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ19 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ19' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ19 (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ19' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ19 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ19' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ19 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ19' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ2 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ2' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ2 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ2' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ20 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ20' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ20 (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ20' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_DQ20 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ20' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ21 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ21' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ21 (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ21' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_DQ21 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ21' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ22 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ22' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ22 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ22' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ23 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ23' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ23 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ23' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ24 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ24' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ24 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ24' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ25 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ25' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ25 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ25' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ26 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ26' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ26 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ26' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ27 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ27' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ27 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ27' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ28 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ28' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ28 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ28' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ29 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ29' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ29 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ29' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ3 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ3' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ3 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ3' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ30 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ30' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ30 (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ30' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ30 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ30' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ31 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ31' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ31 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ31' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ32 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ32' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ32 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ32' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ32 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ32' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ33 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ33' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ33 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ33' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ33 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ33' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ34 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ34' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ34 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ34' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ35 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ35' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ35 (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ35' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ35 (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ35' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_DQ35 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ35' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ36 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ36' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ36 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ36' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ37 (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ37' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_DQ37 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ37' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ37 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ37' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ38 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ38' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ38 (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ38' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ38 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ38' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ39 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ39' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ39 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ39' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ4 (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ4' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_DQ4 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ4' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ40 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ40' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ40 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ40' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ41 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ41' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ41 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ41' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ42 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ42' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ42 (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ42' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ42 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ42' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ43 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ43' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ43 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ43' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ43 (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ43' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_DQ44 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ44' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ44 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ44' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ45 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ45' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ45 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ45' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ45 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ45' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ46 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ46' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ46 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ46' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ47 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ47' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ47 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ47' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ47 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ47' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ48 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ48' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ48 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ48' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ49 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ49' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ49 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ49' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ5 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ5' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ5 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ5' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ50 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ50' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ50 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ50' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ51 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ51' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ51 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ51' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ52 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ52' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ52 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ52' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ53 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ53' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ53 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ53' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ54 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ54' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ54 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ54' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ55 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ55' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ55 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ55' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ56 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ56' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ56 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ56' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ57 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ57' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ57 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ57' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ58 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ58' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ58 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ58' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ59 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ59' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ59 (In10.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ59' && A.Layer == 'In10.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ59 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ59' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ6 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ6' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ6 (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ6' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_DQ60 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ60' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ60 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ60' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ61 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ61' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ61 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ61' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ62 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ62' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ62 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ62' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ63 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ63' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ63 (In4.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ63' && A.Layer == 'In4.Cu'")
+  (constraint track_width (min 0.11mm) (max 0.11mm)))
+
+(rule "B2 Impedance width DDR5_DQ7 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ7' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.355mm) (max 0.355mm)))
+
+(rule "B2 Impedance width DDR5_DQ7 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ7' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ8 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ8' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ8 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ8' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQ9 (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ9' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQ9 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQ9' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.185mm) (max 0.185mm)))
+
+(rule "B2 Impedance width DDR5_DQS0_N (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS0_N' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQS0_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS0_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.18mm)))
+
+(rule "B2 Impedance width DDR5_DQS0_P (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS0_P' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQS0_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS0_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.18mm)))
+
+(rule "B2 Impedance width DDR5_DQS1_N (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS1_N' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.31mm)))
+
+(rule "B2 Impedance width DDR5_DQS1_N (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS1_N' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQS1_P (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS1_P' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.31mm)))
+
+(rule "B2 Impedance width DDR5_DQS1_P (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS1_P' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQS2_N (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS2_N' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQS2_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS2_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.18mm)))
+
+(rule "B2 Impedance width DDR5_DQS2_P (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS2_P' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQS2_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS2_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.18mm)))
+
+(rule "B2 Impedance width DDR5_DQS3_N (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS3_N' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.31mm)))
+
+(rule "B2 Impedance width DDR5_DQS3_N (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS3_N' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQS3_P (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS3_P' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.31mm)))
+
+(rule "B2 Impedance width DDR5_DQS3_P (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS3_P' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQS4_N (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS4_N' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQS4_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS4_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.18mm)))
+
+(rule "B2 Impedance width DDR5_DQS4_P (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS4_P' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQS4_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS4_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.18mm)))
+
+(rule "B2 Impedance width DDR5_DQS5_N (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS5_N' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.31mm)))
+
+(rule "B2 Impedance width DDR5_DQS5_N (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS5_N' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQS5_P (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS5_P' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.31mm)))
+
+(rule "B2 Impedance width DDR5_DQS5_P (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS5_P' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQS6_N (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS6_N' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQS6_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS6_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.18mm)))
+
+(rule "B2 Impedance width DDR5_DQS6_P (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS6_P' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQS6_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS6_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.18mm)))
+
+(rule "B2 Impedance width DDR5_DQS7_N (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS7_N' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.31mm)))
+
+(rule "B2 Impedance width DDR5_DQS7_N (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS7_N' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "B2 Impedance width DDR5_DQS7_P (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS7_P' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.31mm)))
+
+(rule "B2 Impedance width DDR5_DQS7_P (In8.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/B2/DDR5_DQS7_P' && A.Layer == 'In8.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+

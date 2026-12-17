@@ -1,0 +1,106 @@
+================================================================================
+PCB FABRICATION & ASSEMBLY SPECIFICATION (TURNKEY ORDER PACKAGE)
+================================================================================
+Board Name       : ddr5_16gb_1rx8_udimm_12l_revd
+Revision         : r-f34865a3ac0f9c6edff7df1c63f60800f34e52bb2f2e2c1fbbed4fe7d04f06e6
+Board Fingerprint: f072624de41d9f3344452c39b29b5321f827e5d742a4b7a581f2b668c980738f
+Generator        : CopperCompiler (CopperCompiler,CopperCompiler,writer-5)
+Coordinates      : Gerber X2 / Excellon Metric (mm), Top View, Y-Up, No Mirror
+Hole Convention  : Finished Diameter After Plating
+
+1. GENERAL BOARD SPECIFICATIONS
+   - Finished Dimensions   : 133.35 mm x 31.25 mm (+/- 0.15 mm)
+   - Copper Layers         : 12 Layers
+   - Nominal Thickness     : 1.18 mm (+/- 10%)
+   - Laminate Material     : FR-4 High-Tg (Tg >= 170 C, IPC-4101/126, RoHS3)
+   - Surface Finish        : ENIG_GOLD_FINGERS (IPC-4552, Pb-Free / RoHS3)
+   - Solder Mask           : LPI Green (Top & Bottom)
+   - Silkscreen / Legend   : White Non-Conductive Epoxy Ink
+   - Fabrication Standard  : IPC-6012 Class 2
+   - Assembly Standard     : IPC-A-610 Class 2, SAC305 Lead-Free Reflow
+   - Controlled Impedance  : YES (verify against job.gbrjob stackup)
+
+2. LAYER STACKUP (TOP TO BOTTOM)
+   - Top Solder Mask [SolderMask]: 0.020 mm, color=Green
+   - F.Cu [Copper]: 0.035 mm, material=copper
+   - Dielectric1 [Dielectric]: 0.096 mm, material=SYTECH-S1000-2M, er=4.31, tan_d=0.018
+   - In1.Cu [Copper]: 0.015 mm, material=copper
+   - Dielectric2 [Dielectric]: 0.075 mm, material=SYTECH-S1000-2M, er=4.14, tan_d=0.018
+   - In2.Cu [Copper]: 0.015 mm, material=copper
+   - Dielectric3 [Dielectric]: 0.096 mm, material=SYTECH-S1000-2M, er=4.31, tan_d=0.018
+   - In3.Cu [Copper]: 0.015 mm, material=copper
+   - Dielectric4 [Dielectric]: 0.075 mm, material=SYTECH-S1000-2M, er=4.14, tan_d=0.018
+   - In4.Cu [Copper]: 0.015 mm, material=copper
+   - Dielectric5 [Dielectric]: 0.096 mm, material=SYTECH-S1000-2M, er=4.31, tan_d=0.018
+   - In5.Cu [Copper]: 0.015 mm, material=copper
+   - Dielectric6 [Dielectric]: 0.075 mm, material=SYTECH-S1000-2M, er=4.14, tan_d=0.018
+   - In6.Cu [Copper]: 0.015 mm, material=copper
+   - Dielectric7 [Dielectric]: 0.096 mm, material=SYTECH-S1000-2M, er=4.31, tan_d=0.018
+   - In7.Cu [Copper]: 0.015 mm, material=copper
+   - Dielectric8 [Dielectric]: 0.075 mm, material=SYTECH-S1000-2M, er=4.14, tan_d=0.018
+   - In8.Cu [Copper]: 0.015 mm, material=copper
+   - Dielectric9 [Dielectric]: 0.096 mm, material=SYTECH-S1000-2M, er=4.31, tan_d=0.018
+   - In9.Cu [Copper]: 0.015 mm, material=copper
+   - Dielectric10 [Dielectric]: 0.075 mm, material=SYTECH-S1000-2M, er=4.14, tan_d=0.018
+   - In10.Cu [Copper]: 0.015 mm, material=copper
+   - Dielectric11 [Dielectric]: 0.096 mm, material=SYTECH-S1000-2M, er=4.31, tan_d=0.018
+   - B.Cu [Copper]: 0.035 mm, material=copper
+   - Bottom Solder Mask [SolderMask]: 0.020 mm, color=Green
+
+3. MINIMUM FEATURE DESIGN RULES
+   - Min Trace Width       : 0.090 mm
+   - Min Trace/Pad Space   : 0.090 mm
+   - Min Annular Ring      : 0.050 mm
+   - Min Via Finished Drill: 0.180 mm
+   - Min Copper to Edge    : 0.250 mm
+   - Min Hole Clearance    : 0.150 mm
+   - Min Hole-to-Hole      : 0.175 mm
+
+4. DRILL SUMMARY (1404 TOTAL HOLES: 1404 PTH, 0 NPTH)
+   - T01 : 0.180 mm PTH  (+/-0.08 mm)  ViaDrill  qty=1374
+   - T02 : 0.200 mm PTH  (+/-0.08 mm)  ViaDrill  qty=30
+
+5. SPECIAL FABRICATION & ASSEMBLY INSTRUCTIONS
+   - Electrical Test       : 100% Bare-Board Continuity & Isolation Flying-Probe Test
+                             against IPC-D-356A netlist (netlist.d356).
+   - Component Population  : 143 Total (143 SMT, 0 THT; 143 Top, 0 Bottom).
+
+6. PACKAGE FILE INVENTORY
+   - B_Fab.gbr
+   - FAB_NOTES.txt
+   - F_Fab.gbr
+   - assembly_bottom.pdf
+   - assembly_bottom.svg
+   - assembly_top.pdf
+   - assembly_top.svg
+   - bom.csv
+   - copper-bottom.gbr
+   - copper-in1.gbr
+   - copper-in10.gbr
+   - copper-in2.gbr
+   - copper-in3.gbr
+   - copper-in4.gbr
+   - copper-in5.gbr
+   - copper-in6.gbr
+   - copper-in7.gbr
+   - copper-in8.gbr
+   - copper-in9.gbr
+   - copper-top.gbr
+   - cpl.csv
+   - drill-npth.xnc
+   - drill-pth.xnc
+   - drill_map.gbr
+   - fab_drawing.pdf
+   - fab_drawing.svg
+   - job.gbrjob
+   - legend-bottom.gbr
+   - legend-top.gbr
+   - mask-bottom.gbr
+   - mask-top.gbr
+   - netlist.d356
+   - paste-bottom.gbr
+   - paste-top.gbr
+   - placements.csv
+   - pos_bottom.csv
+   - pos_top.csv
+   - profile.gbr

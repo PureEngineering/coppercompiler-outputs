@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "ddr5_32gb_1rx8_udimm_12l")(type "KiCad")(uri "${KIPRJMOD}/ddr5_32gb_1rx8_udimm_12l.kicad_sym")(options "")(descr "CopperCompiler Project Symbol Library"))
+)
