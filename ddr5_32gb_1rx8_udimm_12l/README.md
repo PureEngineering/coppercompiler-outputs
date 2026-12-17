@@ -1,8 +1,8 @@
 # DDR5 32GB (2×16GB) 1Rx8 UDIMM (12-Layer)
 
-![DDR5 12-Layer Routing Timelapse](../assets/ddr5_32gb_1rx8_udimm_12l_timelapse.gif)
+![DDR5 12-Layer Routing Timelapse](assets/ddr5_32gb_1rx8_udimm_12l_timelapse.gif)
 
-[Full 1080p MP4](../assets/ddr5_32gb_1rx8_udimm_12l_timelapse.mp4)
+[Full 1080p MP4](assets/ddr5_32gb_1rx8_udimm_12l_timelapse.mp4)
 
 ## Files
 
@@ -13,22 +13,22 @@
 
 ## 3D Views
 
-![3D Isometric](../assets/ddr5_32gb_1rx8_udimm_12l_3d_iso.png)
+![3D Isometric](assets/ddr5_32gb_1rx8_udimm_12l_3d_iso.png)
 
 | Top | Bottom |
 | :---: | :---: |
-| ![Top](../assets/ddr5_32gb_1rx8_udimm_12l_3d_top.png) | ![Bottom](../assets/ddr5_32gb_1rx8_udimm_12l_3d_bottom.png) |
+| ![Top](assets/ddr5_32gb_1rx8_udimm_12l_3d_top.png) | ![Bottom](assets/ddr5_32gb_1rx8_udimm_12l_3d_bottom.png) |
 
 ## Routing & Layers
 
-![Full Routing](../assets/ddr5_32gb_1rx8_udimm_12l_traces.png)
+![Full Routing](assets/ddr5_32gb_1rx8_udimm_12l_traces.png)
 
 | PMIC5100 Power Bay (`F.Cu`) | DDR5 Byte Lanes |
 | :---: | :---: |
-| ![PMIC5100 Power Bay](../assets/ddr5_32gb_1rx8_udimm_12l_pmic_fcu.png) | ![DDR5 Byte Lanes](../assets/ddr5_32gb_1rx8_udimm_12l_byte_lanes.png) |
+| ![PMIC5100 Power Bay](assets/ddr5_32gb_1rx8_udimm_12l_pmic_fcu.png) | ![DDR5 Byte Lanes](assets/ddr5_32gb_1rx8_udimm_12l_byte_lanes.png) |
 
-![12-Layer Stackup](../assets/ddr5_32gb_1rx8_udimm_12l_layers_12l.png)
+![12-Layer Stackup](assets/ddr5_32gb_1rx8_udimm_12l_layers_12l.png)
 
 ## 2-Up Panel
 
-![2-Up Bevel Panel](../assets/ddr5_32gb_1rx8_udimm_12l_2up_panel_3d.png)
+![2-Up Bevel Panel](assets/ddr5_32gb_1rx8_udimm_12l_2up_panel_3d.png)
