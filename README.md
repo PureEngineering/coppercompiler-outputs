@@ -1,6 +1,6 @@
 # CopperCompiler Outputs
 
-## DDR5 32GB (2×16GB) 1Rx8 UDIMM (12-Layer)
+## [DDR5 32GB (2×16GB) 1Rx8 UDIMM (12-Layer)](ddr5_32gb_1rx8_udimm_12l/)
 
 ![DDR5 12-Layer Routing Timelapse](assets/ddr5_32gb_1rx8_udimm_12l_timelapse.gif)
 
