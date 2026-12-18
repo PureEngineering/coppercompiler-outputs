@@ -1,0 +1,33 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: CSD85302L_DUALFET
+// Upstream footprint: CSD85302L | Value: CSD85302L | MPN: CSD85302L
+
+export component CSD85302L_DUALFET {
+    identity {
+        kind = "part";
+        manufacturer = "TI";
+        mpn = "CSD85302L";
+        package = "CSD85302L";
+        value = "CSD85302L";
+    }
+    terminal p_n1 : Electrical;
+    terminal p_n2 : Electrical;
+    terminal p_n3 : Electrical;
+    terminal p_n4 : Reference;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [1.6000 mm, 1.6000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-0.4100 mm, 0.4100 mm]; size = [0.3500 mm, 0.3500 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [-0.2500 mm, -0.3300 mm]; size = [0.6700 mm, 0.5100 mm]; layer = "TopCopper"; }
+        pad "3" { shape = "rect"; center = [0.4100 mm, -0.4100 mm]; size = [0.3500 mm, 0.3500 mm]; layer = "TopCopper"; }
+        pad "4" { shape = "rect"; center = [0.2500 mm, 0.3300 mm]; size = [0.6700 mm, 0.5100 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "2" = p_n2;
+        "3" = p_n3;
+        "4" = p_n4;
+    }
+}

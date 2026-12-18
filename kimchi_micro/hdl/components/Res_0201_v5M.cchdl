@@ -1,0 +1,27 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: Res_0201_v5M
+// Upstream footprint: R_0201_0603Metric | Value: 5M | MPN: RC0201JR-075M1L
+
+export component Res_0201_v5M {
+    identity {
+        kind = "part";
+        manufacturer = "Yageo";
+        mpn = "RC0201JR-075M1L";
+        package = "R_0201_0603Metric";
+        value = "5M";
+    }
+    terminal p_n1 : Passive;
+    terminal p_n2 : Passive;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [0.6000 mm, 0.3000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-0.3200 mm, 0.0000 mm]; size = [0.4600 mm, 0.4000 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [0.3200 mm, 0.0000 mm]; size = [0.4600 mm, 0.4000 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "2" = p_n2;
+    }
+}

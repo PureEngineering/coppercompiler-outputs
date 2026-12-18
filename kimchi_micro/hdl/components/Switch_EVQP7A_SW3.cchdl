@@ -1,0 +1,30 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: Switch_EVQP7A_SW3
+// Upstream footprint: SW_SPST_EVQP7A | Value: SW_Push | MPN: EVQ-P7J01P
+
+export component Switch_EVQP7A_SW3 {
+    identity {
+        kind = "part";
+        manufacturer = "Panasonic";
+        mpn = "EVQ-P7J01P";
+        package = "SW_SPST_EVQP7A";
+        value = "SW_Push";
+    }
+    terminal p_n1 : Electrical;
+    terminal p_n2 : Reference;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [5.0000 mm, 2.4900 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [1.8000 mm, 0.7200 mm]; size = [1.4000 mm, 1.0500 mm]; layer = "TopCopper"; }
+        pad "2_1" { shape = "rect"; center = [-1.8000 mm, -0.7200 mm]; size = [1.4000 mm, 1.0500 mm]; layer = "TopCopper"; }
+        pad "2_2" { shape = "rect"; center = [1.8000 mm, -0.7200 mm]; size = [1.4000 mm, 1.0500 mm]; layer = "TopCopper"; }
+        pad "SHIELD" { shape = "rect"; center = [-1.8000 mm, 0.7200 mm]; size = [1.4000 mm, 1.0500 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        ["2_1", "2_2"] = p_n2;
+        "SHIELD" = nc;
+    }
+}

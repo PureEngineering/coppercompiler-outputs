@@ -1,0 +1,38 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: BQ29702_PROT_WSON6
+// Upstream footprint: WSON-6_1.5x1.5mm_P0.5mm | Value: BQ29702 | MPN: BQ29702DSER
+
+export component BQ29702_PROT_WSON6 {
+    identity {
+        kind = "part";
+        manufacturer = "TI";
+        mpn = "BQ29702DSER";
+        package = "WSON-6_1.5x1.5mm_P0.5mm";
+        value = "BQ29702";
+    }
+    terminal p_n2 : Electrical;
+    terminal p_n3 : Electrical;
+    terminal p_n4 : Electrical;
+    terminal p_n5 : Electrical;
+    terminal p_n6 : Electrical;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [1.5000 mm, 1.5000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-0.5250 mm, 0.5000 mm]; size = [0.8500 mm, 0.2800 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [-0.5750 mm, 0.0000 mm]; size = [0.7500 mm, 0.2800 mm]; layer = "TopCopper"; }
+        pad "3" { shape = "rect"; center = [-0.5750 mm, -0.5000 mm]; size = [0.7500 mm, 0.2800 mm]; layer = "TopCopper"; }
+        pad "4" { shape = "rect"; center = [0.5750 mm, -0.5000 mm]; size = [0.7500 mm, 0.2800 mm]; layer = "TopCopper"; }
+        pad "5" { shape = "rect"; center = [0.5750 mm, 0.0000 mm]; size = [0.7500 mm, 0.2800 mm]; layer = "TopCopper"; }
+        pad "6" { shape = "rect"; center = [0.5750 mm, 0.5000 mm]; size = [0.7500 mm, 0.2800 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = nc;
+        "2" = p_n2;
+        "3" = p_n3;
+        "4" = p_n4;
+        "5" = p_n5;
+        "6" = p_n6;
+    }
+}

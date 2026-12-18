@@ -1,0 +1,27 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: PinHeader_1x2_DNP
+// Upstream footprint: PinHeader_1x02_P1.27mm_Horizontal | Value: Conn_01x02 | MPN: N/A
+
+export component PinHeader_1x2_DNP {
+    identity {
+        kind = "part";
+        manufacturer = "Generic";
+        mpn = "Conn_01x02";
+        package = "PinHeader_1x02_P1.27mm_Horizontal";
+        value = "Conn_01x02";
+    }
+    terminal p_n1 : Electrical;
+    terminal p_n2 : Reference;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [1.0000 mm, 2.2700 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [0.0000 mm, 0.6350 mm]; size = [1.0000 mm, 1.0000 mm]; drill = 0.6500 mm; plated = true; layer = "TopCopper"; }
+        pad "2" { shape = "oval"; center = [0.0000 mm, -0.6350 mm]; size = [1.0000 mm, 1.0000 mm]; drill = 0.6500 mm; plated = true; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "2" = p_n2;
+    }
+}

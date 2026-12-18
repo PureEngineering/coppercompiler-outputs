@@ -1,0 +1,27 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: Ind_1u5_MAPI4020
+// Upstream footprint: L_Wuerth_MAPI-4020 | Value: 1.5uH | MPN: 74438357015
+
+export component Ind_1u5_MAPI4020 {
+    identity {
+        kind = "part";
+        manufacturer = "Würth";
+        mpn = "74438357015";
+        package = "L_Wuerth_MAPI-4020";
+        value = "1.5uH";
+    }
+    terminal p_n1 : Passive;
+    terminal p_n2 : Passive;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [4.0000 mm, 4.0000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-1.1850 mm, 0.0000 mm]; size = [0.9800 mm, 3.7000 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [1.1850 mm, 0.0000 mm]; size = [0.9800 mm, 3.7000 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "2" = p_n2;
+    }
+}

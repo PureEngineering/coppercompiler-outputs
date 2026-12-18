@@ -1,0 +1,47 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: M24C32_EEPROM_DFN8
+// Upstream footprint: DFN-8-1EP_3x2mm_P0.5mm_EP1.36x1.46mm | Value: 24C32 | MPN: M24C32-FMC6TG
+
+export component M24C32_EEPROM_DFN8 {
+    identity {
+        kind = "part";
+        manufacturer = "ST";
+        mpn = "M24C32-FMC6TG";
+        package = "DFN-8-1EP_3x2mm_P0.5mm_EP1.36x1.46mm";
+        value = "24C32";
+    }
+    terminal p_n1 : Electrical;
+    terminal p_n2 : Electrical;
+    terminal p_n3 : Electrical;
+    terminal p_n4 : Reference;
+    terminal p_n5 : Electrical;
+    terminal p_n6 : Electrical;
+    terminal p_n7 : Reference;
+    terminal p_n8 : Electrical;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [3.0000 mm, 2.0000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-1.5000 mm, 0.7500 mm]; size = [0.7500 mm, 0.3000 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [-1.5000 mm, 0.2500 mm]; size = [0.7500 mm, 0.3000 mm]; layer = "TopCopper"; }
+        pad "3" { shape = "rect"; center = [-1.5000 mm, -0.2500 mm]; size = [0.7500 mm, 0.3000 mm]; layer = "TopCopper"; }
+        pad "4" { shape = "rect"; center = [-1.5000 mm, -0.7500 mm]; size = [0.7500 mm, 0.3000 mm]; layer = "TopCopper"; }
+        pad "5" { shape = "rect"; center = [1.5000 mm, -0.7500 mm]; size = [0.7500 mm, 0.3000 mm]; layer = "TopCopper"; }
+        pad "6" { shape = "rect"; center = [1.5000 mm, -0.2500 mm]; size = [0.7500 mm, 0.3000 mm]; layer = "TopCopper"; }
+        pad "7" { shape = "rect"; center = [1.5000 mm, 0.2500 mm]; size = [0.7500 mm, 0.3000 mm]; layer = "TopCopper"; }
+        pad "8" { shape = "rect"; center = [1.5000 mm, 0.7500 mm]; size = [0.7500 mm, 0.3000 mm]; layer = "TopCopper"; }
+        pad "9" { shape = "rect"; center = [0.0000 mm, 0.0000 mm]; size = [1.3600 mm, 1.4600 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "2" = p_n2;
+        "3" = p_n3;
+        "4" = p_n4;
+        "5" = p_n5;
+        "6" = p_n6;
+        "7" = p_n7;
+        "8" = p_n8;
+        "9" = nc;
+    }
+}

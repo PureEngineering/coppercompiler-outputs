@@ -1,0 +1,27 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: Cap_0603_v10uF
+// Upstream footprint: C_0603_1608Metric | Value: 10uF | MPN: CL10X106MO8NRNC
+
+export component Cap_0603_v10uF {
+    identity {
+        kind = "part";
+        manufacturer = "Samsung";
+        mpn = "CL10X106MO8NRNC";
+        package = "C_0603_1608Metric";
+        value = "10uF";
+    }
+    terminal p_n1 : Passive;
+    terminal p_n2 : Passive;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [1.6000 mm, 0.8000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-0.7875 mm, 0.0000 mm]; size = [0.8750 mm, 0.9500 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [0.7875 mm, 0.0000 mm]; size = [0.8750 mm, 0.9500 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "2" = p_n2;
+    }
+}

@@ -1,0 +1,72 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: PTN5110NHQZ_PDPHY_QFN16
+// Upstream footprint: HX2QFN-16_EP_2.85x2.85_Pitch0.4mm | Value: PTN5110NHQZ | MPN: PTN5110NHQZ
+
+export component PTN5110NHQZ_PDPHY_QFN16 {
+    identity {
+        kind = "part";
+        manufacturer = "NXP";
+        mpn = "PTN5110NHQZ";
+        package = "HX2QFN-16_EP_2.85x2.85_Pitch0.4mm";
+        value = "PTN5110NHQZ";
+    }
+    terminal p_n1 : Electrical;
+    terminal p_n10 : Electrical;
+    terminal p_n11 : Electrical;
+    terminal p_n12 : Electrical;
+    terminal p_n13 : Electrical;
+    terminal p_n14 : Electrical;
+    terminal p_n15 : Electrical;
+    terminal p_n16 : Electrical;
+    terminal p_n17 : Reference;
+    terminal p_n2 : Electrical;
+    terminal p_n3 : Electrical;
+    terminal p_n4 : Electrical;
+    terminal p_n5 : Reference;
+    terminal p_n6 : Electrical;
+    terminal p_n7 : Electrical;
+    terminal p_n8 : Electrical;
+    terminal p_n9 : Electrical;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [2.8500 mm, 2.8500 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-1.3500 mm, 0.8000 mm]; size = [0.9000 mm, 0.2400 mm]; layer = "TopCopper"; }
+        pad "10" { shape = "rect"; center = [1.3500 mm, -0.4000 mm]; size = [0.9000 mm, 0.2400 mm]; layer = "TopCopper"; }
+        pad "11" { shape = "rect"; center = [1.3500 mm, 0.0000 mm]; size = [0.9000 mm, 0.2400 mm]; layer = "TopCopper"; }
+        pad "12" { shape = "rect"; center = [1.3500 mm, 0.4000 mm]; size = [0.9000 mm, 0.2400 mm]; layer = "TopCopper"; }
+        pad "13" { shape = "rect"; center = [1.3500 mm, 0.8000 mm]; size = [0.9000 mm, 0.2400 mm]; layer = "TopCopper"; }
+        pad "14" { shape = "rect"; center = [0.4000 mm, 1.3500 mm]; size = [0.2400 mm, 0.9000 mm]; layer = "TopCopper"; }
+        pad "15" { shape = "rect"; center = [0.0000 mm, 1.3500 mm]; size = [0.2400 mm, 0.9000 mm]; layer = "TopCopper"; }
+        pad "16" { shape = "rect"; center = [-0.4000 mm, 1.3500 mm]; size = [0.2400 mm, 0.9000 mm]; layer = "TopCopper"; }
+        pad "17" { shape = "rect"; center = [0.0000 mm, 0.0000 mm]; size = [1.1000 mm, 1.0000 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [-1.3500 mm, 0.4000 mm]; size = [0.9000 mm, 0.2400 mm]; layer = "TopCopper"; }
+        pad "3" { shape = "rect"; center = [-1.3500 mm, 0.0000 mm]; size = [0.9000 mm, 0.2400 mm]; layer = "TopCopper"; }
+        pad "4" { shape = "rect"; center = [-1.3500 mm, -0.4000 mm]; size = [0.9000 mm, 0.2400 mm]; layer = "TopCopper"; }
+        pad "5" { shape = "rect"; center = [-1.3500 mm, -0.8000 mm]; size = [0.9000 mm, 0.2400 mm]; layer = "TopCopper"; }
+        pad "6" { shape = "rect"; center = [-0.4000 mm, -1.3500 mm]; size = [0.2400 mm, 0.9000 mm]; layer = "TopCopper"; }
+        pad "7" { shape = "rect"; center = [0.0000 mm, -1.3500 mm]; size = [0.2400 mm, 0.9000 mm]; layer = "TopCopper"; }
+        pad "8" { shape = "rect"; center = [0.4000 mm, -1.3500 mm]; size = [0.2400 mm, 0.9000 mm]; layer = "TopCopper"; }
+        pad "9" { shape = "rect"; center = [1.3500 mm, -0.8000 mm]; size = [0.9000 mm, 0.2400 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "10" = p_n10;
+        "11" = p_n11;
+        "12" = p_n12;
+        "13" = p_n13;
+        "14" = p_n14;
+        "15" = p_n15;
+        "16" = p_n16;
+        "17" = p_n17;
+        "2" = p_n2;
+        "3" = p_n3;
+        "4" = p_n4;
+        "5" = p_n5;
+        "6" = p_n6;
+        "7" = p_n7;
+        "8" = p_n8;
+        "9" = p_n9;
+    }
+}

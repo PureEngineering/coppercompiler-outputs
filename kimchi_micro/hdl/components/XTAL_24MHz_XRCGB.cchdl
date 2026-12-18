@@ -1,0 +1,33 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: XTAL_24MHz_XRCGB
+// Upstream footprint: XRCGB | Value: Crystal_GND24 | MPN: XRCGB24M000F0L00R0
+
+export component XTAL_24MHz_XRCGB {
+    identity {
+        kind = "part";
+        manufacturer = "Murata";
+        mpn = "XRCGB24M000F0L00R0";
+        package = "XRCGB";
+        value = "Crystal_GND24";
+    }
+    terminal p_n1 : Electrical;
+    terminal p_n2 : Reference;
+    terminal p_n3 : Electrical;
+    terminal p_n4 : Reference;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [2.0000 mm, 1.6000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [0.6750 mm, 0.5000 mm]; size = [0.7500 mm, 0.7000 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [-0.6750 mm, 0.5000 mm]; size = [0.7500 mm, 0.7000 mm]; layer = "TopCopper"; }
+        pad "3" { shape = "rect"; center = [-0.6750 mm, -0.5000 mm]; size = [0.7500 mm, 0.7000 mm]; layer = "TopCopper"; }
+        pad "4" { shape = "rect"; center = [0.6750 mm, -0.5000 mm]; size = [0.7500 mm, 0.7000 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "2" = p_n2;
+        "3" = p_n3;
+        "4" = p_n4;
+    }
+}

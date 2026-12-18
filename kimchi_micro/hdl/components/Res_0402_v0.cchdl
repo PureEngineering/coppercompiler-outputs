@@ -1,0 +1,27 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: Res_0402_v0
+// Upstream footprint: R_0402_1005Metric | Value: 0 | MPN: N/A
+
+export component Res_0402_v0 {
+    identity {
+        kind = "part";
+        manufacturer = "Generic";
+        mpn = "0";
+        package = "R_0402_1005Metric";
+        value = "0";
+    }
+    terminal p_n1 : Passive;
+    terminal p_n2 : Passive;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [1.0000 mm, 0.5000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-0.4850 mm, 0.0000 mm]; size = [0.5900 mm, 0.6400 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [0.4850 mm, 0.0000 mm]; size = [0.5900 mm, 0.6400 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "2" = p_n2;
+    }
+}

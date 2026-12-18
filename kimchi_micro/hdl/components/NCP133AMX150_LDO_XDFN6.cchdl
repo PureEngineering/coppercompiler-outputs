@@ -1,0 +1,41 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: NCP133AMX150_LDO_XDFN6
+// Upstream footprint: XDFN6_1.20x1.20_0.40P | Value: NCP133AMX150TCG | MPN: NCP133AMX150TCG
+
+export component NCP133AMX150_LDO_XDFN6 {
+    identity {
+        kind = "part";
+        manufacturer = "ON";
+        mpn = "NCP133AMX150TCG";
+        package = "XDFN6_1.20x1.20_0.40P";
+        value = "NCP133AMX150TCG";
+    }
+    terminal p_n1 : Electrical;
+    terminal p_n3 : Electrical;
+    terminal p_n4 : Electrical;
+    terminal p_n5 : Reference;
+    terminal p_n6 : Electrical;
+    terminal p_n7 : Reference;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [1.2000 mm, 1.2000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-0.5250 mm, 0.4000 mm]; size = [0.3500 mm, 0.2400 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [-0.5250 mm, 0.0000 mm]; size = [0.3500 mm, 0.2400 mm]; layer = "TopCopper"; }
+        pad "3" { shape = "rect"; center = [-0.5250 mm, -0.4000 mm]; size = [0.3500 mm, 0.2400 mm]; layer = "TopCopper"; }
+        pad "4" { shape = "rect"; center = [0.5250 mm, -0.4000 mm]; size = [0.3500 mm, 0.2400 mm]; layer = "TopCopper"; }
+        pad "5" { shape = "rect"; center = [0.5250 mm, 0.0000 mm]; size = [0.3500 mm, 0.2400 mm]; layer = "TopCopper"; }
+        pad "6" { shape = "rect"; center = [0.5250 mm, 0.4000 mm]; size = [0.3500 mm, 0.2400 mm]; layer = "TopCopper"; }
+        pad "7" { shape = "rect"; center = [0.0000 mm, 0.0000 mm]; size = [0.3500 mm, 1.0800 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "2" = nc;
+        "3" = p_n3;
+        "4" = p_n4;
+        "5" = p_n5;
+        "6" = p_n6;
+        "7" = p_n7;
+    }
+}

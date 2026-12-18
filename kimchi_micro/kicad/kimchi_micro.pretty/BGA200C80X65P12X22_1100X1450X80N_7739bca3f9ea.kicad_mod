@@ -11,8 +11,6 @@
   (fp_line (start -5.3000 -7.5500) (end -4.9000 -7.5500) (stroke (width 0.12) (type default)) (layer "F.SilkS"))
   (fp_line (start 4.9000 -7.5500) (end 5.3000 -7.5500) (stroke (width 0.12) (type default)) (layer "F.SilkS"))
   (fp_line (start 5.3000 -7.5500) (end 5.3000 -7.1500) (stroke (width 0.12) (type default)) (layer "F.SilkS"))
-  (fp_line (start -5.3000 7.1500) (end -5.3000 7.5500) (stroke (width 0.12) (type default)) (layer "F.SilkS"))
-  (fp_line (start -5.3000 7.5500) (end -4.9000 7.5500) (stroke (width 0.12) (type default)) (layer "F.SilkS"))
   (fp_line (start 4.9000 7.5500) (end 5.3000 7.5500) (stroke (width 0.12) (type default)) (layer "F.SilkS"))
   (fp_line (start 5.3000 7.5500) (end 5.3000 7.1500) (stroke (width 0.12) (type default)) (layer "F.SilkS"))
   (pad "A1" smd circle (at -4.4000 -6.8250) (size 0.2500 0.2500) (layers "F.Cu" "F.Paste" "F.Mask"))

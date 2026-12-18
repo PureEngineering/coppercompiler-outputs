@@ -1,0 +1,24 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: MountingHole_M2_Pad
+// Upstream footprint: MountingHole_M2_Hole | Value: MountingHole_Pad | MPN: N/A
+
+export component MountingHole_M2_Pad {
+    identity {
+        kind = "part";
+        manufacturer = "Generic";
+        mpn = "MountingHole_Pad";
+        package = "MountingHole_M2_Hole";
+        value = "MountingHole_Pad";
+    }
+    terminal p_n1 : Reference;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [5.0000 mm, 5.0000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "circle"; center = [0.0000 mm, 0.0000 mm]; size = [5.0000 mm, 5.0000 mm]; drill = 3.0000 mm; plated = true; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+    }
+}

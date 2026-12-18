@@ -48,6 +48,7 @@ Original design by Kurt Kiefer ([@kekiefer](https://github.com/kekiefer)) & Grou
 ### Files
 
 - **License:** [`kimchi_micro/LICENSE`](kimchi_micro/LICENSE)
+- **CCHDL Source:** [kimchi_micro/hdl/](kimchi_micro/hdl/) ([`kimchi_micro.cchdl`](kimchi_micro/hdl/kimchi_micro.cchdl) · [`components/`](kimchi_micro/hdl/components/))
 - **KiCad 10:** [kimchi_micro/kicad/](kimchi_micro/kicad/) ([`.kicad_pro`](kimchi_micro/kicad/kimchi_micro.kicad_pro) · [`.kicad_pcb`](kimchi_micro/kicad/kimchi_micro.kicad_pcb) · [`.kicad_dru`](kimchi_micro/kicad/kimchi_micro.kicad_dru) · [`.pretty/`](kimchi_micro/kicad/kimchi_micro.pretty/))
 - **Altium Designer:** [kimchi_micro/altium/](kimchi_micro/altium/) ([`.PrjPcb`](kimchi_micro/altium/kimchi_micro.PrjPcb) · [`.PcbDoc`](kimchi_micro/altium/kimchi_micro.PcbDoc) · [`.PcbLib`](kimchi_micro/altium/kimchi_micro.PcbLib))
 - **Fabrication:** [kimchi_micro/fab/](kimchi_micro/fab/) ([`gerbers/`](kimchi_micro/fab/gerbers/) · [`bom.csv`](kimchi_micro/fab/bom.csv) · [`bom_complete.csv`](kimchi_micro/fab/bom_complete.csv) · [`placements.csv`](kimchi_micro/fab/placements.csv) · [`readback.json`](kimchi_micro/fab/readback.json))
@@ -64,8 +65,10 @@ Original design by Kurt Kiefer ([@kekiefer](https://github.com/kekiefer)) & Grou
 
 ![Full Routing](kimchi_micro/assets/kimchi_micro_traces.png)
 
-| BD71847 PMIC + Buck Power Bay (`F.Cu`) | i.MX8M Mini + LPDDR4 + MIPI Bus |
+| BD71847 6-Buck + USB-C Power Bay (`F.Cu`) | MP2636 Charger + Buck Caps + Battery Bay (`B.Cu`) |
 | :---: | :---: |
-| ![BD71847 PMIC Power Bay](kimchi_micro/assets/kimchi_micro_pmic_fcu.png) | ![i.MX8M Mini + LPDDR4 Bus](kimchi_micro/assets/kimchi_micro_soc_dram.png) |
+| ![Power Bay F.Cu](kimchi_micro/assets/kimchi_micro_pmic_fcu.png) | ![Power Bay B.Cu](kimchi_micro/assets/kimchi_micro_pwr_bcu.png) |
+
+![i.MX8M Mini + LPDDR4 + MIPI Bus](kimchi_micro/assets/kimchi_micro_soc_dram.png)
 
 ![8-Layer Stackup](kimchi_micro/assets/kimchi_micro_layers_8l.png)

@@ -1,0 +1,43 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: JST_SH_6P_SM06B
+// Upstream footprint: JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal | Value: Conn_01x06 | MPN: SM06B-SRSS-TB(LF)(SN)
+
+export component JST_SH_6P_SM06B {
+    identity {
+        kind = "part";
+        manufacturer = "JST";
+        mpn = "SM06B-SRSS-TB(LF)(SN)";
+        package = "JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal";
+        value = "Conn_01x06";
+    }
+    terminal p_n1 : Electrical;
+    terminal p_n2 : Electrical;
+    terminal p_n3 : Electrical;
+    terminal p_n4 : Electrical;
+    terminal p_n5 : Electrical;
+    terminal p_n6 : Reference;
+    terminal p_MP : Reference;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [7.6000 mm, 4.0000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-2.5000 mm, 1.9375 mm]; size = [0.6000 mm, 1.5500 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [-1.5000 mm, 1.9375 mm]; size = [0.6000 mm, 1.5500 mm]; layer = "TopCopper"; }
+        pad "3" { shape = "rect"; center = [-0.5000 mm, 1.9375 mm]; size = [0.6000 mm, 1.5500 mm]; layer = "TopCopper"; }
+        pad "4" { shape = "rect"; center = [0.5000 mm, 1.9375 mm]; size = [0.6000 mm, 1.5500 mm]; layer = "TopCopper"; }
+        pad "5" { shape = "rect"; center = [1.5000 mm, 1.9375 mm]; size = [0.6000 mm, 1.5500 mm]; layer = "TopCopper"; }
+        pad "6" { shape = "rect"; center = [2.5000 mm, 1.9375 mm]; size = [0.6000 mm, 1.5500 mm]; layer = "TopCopper"; }
+        pad "MP_1" { shape = "rect"; center = [-3.8000 mm, -1.9375 mm]; size = [1.2000 mm, 1.8000 mm]; layer = "TopCopper"; }
+        pad "MP_2" { shape = "rect"; center = [3.8000 mm, -1.9375 mm]; size = [1.2000 mm, 1.8000 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "2" = p_n2;
+        "3" = p_n3;
+        "4" = p_n4;
+        "5" = p_n5;
+        "6" = p_n6;
+        ["MP_1", "MP_2"] = p_MP;
+    }
+}

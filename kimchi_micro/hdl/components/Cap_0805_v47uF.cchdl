@@ -1,0 +1,27 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: Cap_0805_v47uF
+// Upstream footprint: C_0805_2012Metric | Value: 47uF | MPN: GRM21BC80G476ME15L
+
+export component Cap_0805_v47uF {
+    identity {
+        kind = "part";
+        manufacturer = "Murata";
+        mpn = "GRM21BC80G476ME15L";
+        package = "C_0805_2012Metric";
+        value = "47uF";
+    }
+    terminal p_n1 : Passive;
+    terminal p_n2 : Passive;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [2.0000 mm, 1.2500 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-0.9375 mm, 0.0000 mm]; size = [0.9750 mm, 1.4000 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [0.9375 mm, 0.0000 mm]; size = [0.9750 mm, 1.4000 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "2" = p_n2;
+    }
+}

@@ -1,0 +1,30 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: Molex_PicoSPOX_3P_DNP
+// Upstream footprint: PicoSPOX_SMD_RA_3POS | Value: 0874380343 | MPN: 0874380343
+
+export component Molex_PicoSPOX_3P_DNP {
+    identity {
+        kind = "part";
+        manufacturer = "Molex";
+        mpn = "0874380343";
+        package = "PicoSPOX_SMD_RA_3POS";
+        value = "0874380343";
+    }
+    terminal p_n1 : Electrical;
+    terminal p_n2 : Electrical;
+    terminal p_n3 : Electrical;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [3.8500 mm, 7.0000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-1.5000 mm, 0.4000 mm]; size = [0.8500 mm, 6.5000 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [0.0000 mm, -0.4000 mm]; size = [0.8500 mm, 4.9500 mm]; layer = "TopCopper"; }
+        pad "3" { shape = "rect"; center = [1.5000 mm, 0.1500 mm]; size = [0.8500 mm, 7.0000 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "2" = p_n2;
+        "3" = p_n3;
+    }
+}

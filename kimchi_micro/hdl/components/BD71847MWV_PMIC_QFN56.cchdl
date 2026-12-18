@@ -1,0 +1,191 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: BD71847MWV_PMIC_QFN56
+// Upstream footprint: QFN-56_EP_7x7_Pitch0.4mm | Value: BD71847MWV | MPN: BD71847AMWV-E2
+
+export component BD71847MWV_PMIC_QFN56 {
+    identity {
+        kind = "part";
+        manufacturer = "ROHM";
+        mpn = "BD71847AMWV-E2";
+        package = "QFN-56_EP_7x7_Pitch0.4mm";
+        value = "BD71847MWV";
+    }
+    terminal p_n1 : Electrical;
+    terminal p_n10 : Electrical;
+    terminal p_n11 : Electrical;
+    terminal p_n12 : Reference;
+    terminal p_n13 : Electrical;
+    terminal p_n14 : Electrical;
+    terminal p_n15 : Electrical;
+    terminal p_n16 : Electrical;
+    terminal p_n17 : Electrical;
+    terminal p_n18 : Electrical;
+    terminal p_n19 : Electrical;
+    terminal p_n2 : Electrical;
+    terminal p_n20 : Electrical;
+    terminal p_n21 : Electrical;
+    terminal p_n22 : Electrical;
+    terminal p_n23 : Electrical;
+    terminal p_n24 : Electrical;
+    terminal p_n25 : Electrical;
+    terminal p_n26 : Electrical;
+    terminal p_n27 : Electrical;
+    terminal p_n28 : Electrical;
+    terminal p_n29 : Electrical;
+    terminal p_n3 : Electrical;
+    terminal p_n30 : Electrical;
+    terminal p_n31 : Electrical;
+    terminal p_n32 : Electrical;
+    terminal p_n33 : Electrical;
+    terminal p_n34 : Electrical;
+    terminal p_n35 : Electrical;
+    terminal p_n36 : Electrical;
+    terminal p_n37 : Electrical;
+    terminal p_n38 : Electrical;
+    terminal p_n39 : Electrical;
+    terminal p_n40 : Electrical;
+    terminal p_n41 : Electrical;
+    terminal p_n42 : Electrical;
+    terminal p_n43 : Electrical;
+    terminal p_n44 : Electrical;
+    terminal p_n45 : Electrical;
+    terminal p_n46 : Electrical;
+    terminal p_n47 : Electrical;
+    terminal p_n48 : Electrical;
+    terminal p_n49 : Electrical;
+    terminal p_n5 : Electrical;
+    terminal p_n50 : Electrical;
+    terminal p_n51 : Electrical;
+    terminal p_n52 : Electrical;
+    terminal p_n53 : Electrical;
+    terminal p_n54 : Electrical;
+    terminal p_n55 : Electrical;
+    terminal p_n56 : Electrical;
+    terminal p_n57 : Reference;
+    terminal p_n6 : Electrical;
+    terminal p_n7 : Electrical;
+    terminal p_n8 : Electrical;
+    terminal p_n9 : Electrical;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [7.0000 mm, 7.0000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-3.4000 mm, 2.6000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "10" { shape = "rect"; center = [-3.4000 mm, -1.0000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "11" { shape = "rect"; center = [-3.4000 mm, -1.4000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "12" { shape = "rect"; center = [-3.4000 mm, -1.8000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "13" { shape = "rect"; center = [-3.4000 mm, -2.2000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "14" { shape = "rect"; center = [-3.4000 mm, -2.6000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "15" { shape = "rect"; center = [-2.6000 mm, -3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "16" { shape = "rect"; center = [-2.2000 mm, -3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "17" { shape = "rect"; center = [-1.8000 mm, -3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "18" { shape = "rect"; center = [-1.4000 mm, -3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "19" { shape = "rect"; center = [-1.0000 mm, -3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [-3.4000 mm, 2.2000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "20" { shape = "rect"; center = [-0.6000 mm, -3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "21" { shape = "rect"; center = [-0.2000 mm, -3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "22" { shape = "rect"; center = [0.2000 mm, -3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "23" { shape = "rect"; center = [0.6000 mm, -3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "24" { shape = "rect"; center = [1.0000 mm, -3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "25" { shape = "rect"; center = [1.4000 mm, -3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "26" { shape = "rect"; center = [1.8000 mm, -3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "27" { shape = "rect"; center = [2.2000 mm, -3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "28" { shape = "rect"; center = [2.6000 mm, -3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "29" { shape = "rect"; center = [3.4000 mm, -2.6000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "3" { shape = "rect"; center = [-3.4000 mm, 1.8000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "30" { shape = "rect"; center = [3.4000 mm, -2.2000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "31" { shape = "rect"; center = [3.4000 mm, -1.8000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "32" { shape = "rect"; center = [3.4000 mm, -1.4000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "33" { shape = "rect"; center = [3.4000 mm, -1.0000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "34" { shape = "rect"; center = [3.4000 mm, -0.6000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "35" { shape = "rect"; center = [3.4000 mm, -0.2000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "36" { shape = "rect"; center = [3.4000 mm, 0.2000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "37" { shape = "rect"; center = [3.4000 mm, 0.6000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "38" { shape = "rect"; center = [3.4000 mm, 1.0000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "39" { shape = "rect"; center = [3.4000 mm, 1.4000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "4" { shape = "rect"; center = [-3.4000 mm, 1.4000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "40" { shape = "rect"; center = [3.4000 mm, 1.8000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "41" { shape = "rect"; center = [3.4000 mm, 2.2000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "42" { shape = "rect"; center = [3.4000 mm, 2.6000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "43" { shape = "rect"; center = [2.6000 mm, 3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "44" { shape = "rect"; center = [2.2000 mm, 3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "45" { shape = "rect"; center = [1.8000 mm, 3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "46" { shape = "rect"; center = [1.4000 mm, 3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "47" { shape = "rect"; center = [1.0000 mm, 3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "48" { shape = "rect"; center = [0.6000 mm, 3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "49" { shape = "rect"; center = [0.2000 mm, 3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "5" { shape = "rect"; center = [-3.4000 mm, 1.0000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "50" { shape = "rect"; center = [-0.2000 mm, 3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "51" { shape = "rect"; center = [-0.6000 mm, 3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "52" { shape = "rect"; center = [-1.0000 mm, 3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "53" { shape = "rect"; center = [-1.4000 mm, 3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "54" { shape = "rect"; center = [-1.8000 mm, 3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "55" { shape = "rect"; center = [-2.2000 mm, 3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "56" { shape = "rect"; center = [-2.6000 mm, 3.4000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "57" { shape = "rect"; center = [0.0000 mm, 0.0000 mm]; size = [4.0000 mm, 4.0000 mm]; layer = "TopCopper"; paste_class = "epad_windowpane"; paste_windowpane_rows = 5; paste_windowpane_cols = 5; paste_coverage_min = 0.50; paste_coverage_max = 0.70; }
+        pad "6" { shape = "rect"; center = [-3.4000 mm, 0.6000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "7" { shape = "rect"; center = [-3.4000 mm, 0.2000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "8" { shape = "rect"; center = [-3.4000 mm, -0.2000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "9" { shape = "rect"; center = [-3.4000 mm, -0.6000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "10" = p_n10;
+        "11" = p_n11;
+        "12" = p_n12;
+        "13" = p_n13;
+        "14" = p_n14;
+        "15" = p_n15;
+        "16" = p_n16;
+        "17" = p_n17;
+        "18" = p_n18;
+        "19" = p_n19;
+        "2" = p_n2;
+        "20" = p_n20;
+        "21" = p_n21;
+        "22" = p_n22;
+        "23" = p_n23;
+        "24" = p_n24;
+        "25" = p_n25;
+        "26" = p_n26;
+        "27" = p_n27;
+        "28" = p_n28;
+        "29" = p_n29;
+        "3" = p_n3;
+        "30" = p_n30;
+        "31" = p_n31;
+        "32" = p_n32;
+        "33" = p_n33;
+        "34" = p_n34;
+        "35" = p_n35;
+        "36" = p_n36;
+        "37" = p_n37;
+        "38" = p_n38;
+        "39" = p_n39;
+        "4" = nc;
+        "40" = p_n40;
+        "41" = p_n41;
+        "42" = p_n42;
+        "43" = p_n43;
+        "44" = p_n44;
+        "45" = p_n45;
+        "46" = p_n46;
+        "47" = p_n47;
+        "48" = p_n48;
+        "49" = p_n49;
+        "5" = p_n5;
+        "50" = p_n50;
+        "51" = p_n51;
+        "52" = p_n52;
+        "53" = p_n53;
+        "54" = p_n54;
+        "55" = p_n55;
+        "56" = p_n56;
+        "57" = p_n57;
+        "6" = p_n6;
+        "7" = p_n7;
+        "8" = p_n8;
+        "9" = p_n9;
+    }
+}

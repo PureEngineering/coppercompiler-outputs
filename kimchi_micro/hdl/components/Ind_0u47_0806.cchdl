@@ -1,0 +1,27 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: Ind_0u47_0806
+// Upstream footprint: L_0806 | Value: 0.47uH | MPN: CIGT201610EHR47MNE
+
+export component Ind_0u47_0806 {
+    identity {
+        kind = "part";
+        manufacturer = "Samsung";
+        mpn = "CIGT201610EHR47MNE";
+        package = "L_0806";
+        value = "0.47uH";
+    }
+    terminal p_n1 : Passive;
+    terminal p_n2 : Passive;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [2.0000 mm, 1.6000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-0.9375 mm, 0.0000 mm]; size = [0.9750 mm, 1.6000 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [0.9375 mm, 0.0000 mm]; size = [0.9750 mm, 1.6000 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "2" = p_n2;
+    }
+}

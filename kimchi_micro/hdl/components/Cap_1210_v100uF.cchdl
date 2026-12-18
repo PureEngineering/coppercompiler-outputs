@@ -1,0 +1,27 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: Cap_1210_v100uF
+// Upstream footprint: C_1210_3225Metric | Value: 100uF | MPN: GRM32EC70J107ME15L
+
+export component Cap_1210_v100uF {
+    identity {
+        kind = "part";
+        manufacturer = "Murata";
+        mpn = "GRM32EC70J107ME15L";
+        package = "C_1210_3225Metric";
+        value = "100uF";
+    }
+    terminal p_n1 : Passive;
+    terminal p_n2 : Passive;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [3.2000 mm, 2.5000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-1.4000 mm, 0.0000 mm]; size = [1.2500 mm, 2.6500 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [1.4000 mm, 0.0000 mm]; size = [1.2500 mm, 2.6500 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "2" = p_n2;
+    }
+}

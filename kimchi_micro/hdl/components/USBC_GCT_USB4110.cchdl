@@ -1,0 +1,61 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: USBC_GCT_USB4110
+// Upstream footprint: GCT_USB4110-GF-A | Value: USB_C_Receptacle | MPN: 2073-USB4110-GF-A-1-ND
+
+export component USBC_GCT_USB4110 {
+    identity {
+        kind = "part";
+        manufacturer = "GCT";
+        mpn = "2073-USB4110-GF-A-1-ND";
+        package = "GCT_USB4110-GF-A";
+        value = "USB_C_Receptacle";
+    }
+    terminal p_A1 : Reference;
+    terminal p_A12 : Reference;
+    terminal p_A4 : Electrical;
+    terminal p_A5 : Electrical;
+    terminal p_A6 : Electrical;
+    terminal p_A7 : Electrical;
+    terminal p_A9 : Electrical;
+    terminal p_B5 : Electrical;
+    terminal p_B6 : Electrical;
+    terminal p_B7 : Electrical;
+    terminal p_S1 : Reference;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [8.9400 mm, 5.0000 mm]; classification = "mechanical"; }
+        pad "A1" { shape = "rect"; center = [-3.2000 mm, 2.2525 mm]; size = [0.6000 mm, 1.1500 mm]; layer = "TopCopper"; }
+        pad "A12" { shape = "rect"; center = [3.2000 mm, 2.2525 mm]; size = [0.6000 mm, 1.1500 mm]; layer = "TopCopper"; }
+        pad "A4" { shape = "rect"; center = [-2.4000 mm, 2.2525 mm]; size = [0.6000 mm, 1.1500 mm]; layer = "TopCopper"; }
+        pad "A5" { shape = "rect"; center = [-1.2500 mm, 2.2525 mm]; size = [0.3000 mm, 1.1500 mm]; layer = "TopCopper"; }
+        pad "A6" { shape = "rect"; center = [-0.2500 mm, 2.2525 mm]; size = [0.3000 mm, 1.1500 mm]; layer = "TopCopper"; }
+        pad "A7" { shape = "rect"; center = [0.2500 mm, 2.2525 mm]; size = [0.3000 mm, 1.1500 mm]; layer = "TopCopper"; }
+        pad "A8" { shape = "rect"; center = [1.2500 mm, 2.2525 mm]; size = [0.3000 mm, 1.1500 mm]; layer = "TopCopper"; }
+        pad "A9" { shape = "rect"; center = [2.4000 mm, 2.2525 mm]; size = [0.6000 mm, 1.1500 mm]; layer = "TopCopper"; }
+        pad "B5" { shape = "rect"; center = [1.7500 mm, 2.2525 mm]; size = [0.3000 mm, 1.1500 mm]; layer = "TopCopper"; }
+        pad "B6" { shape = "rect"; center = [0.7500 mm, 2.2525 mm]; size = [0.3000 mm, 1.1500 mm]; layer = "TopCopper"; }
+        pad "B7" { shape = "rect"; center = [-0.7500 mm, 2.2525 mm]; size = [0.3000 mm, 1.1500 mm]; layer = "TopCopper"; }
+        pad "B8" { shape = "rect"; center = [-1.7500 mm, 2.2525 mm]; size = [0.3000 mm, 1.1500 mm]; layer = "TopCopper"; }
+        pad "S1_1" { shape = "rect"; center = [-5.1100 mm, -2.2525 mm]; size = [2.1800 mm, 2.0000 mm]; layer = "TopCopper"; }
+        pad "S1_2" { shape = "rect"; center = [-5.1100 mm, 1.6775 mm]; size = [2.1800 mm, 2.0000 mm]; layer = "TopCopper"; }
+        pad "S1_3" { shape = "rect"; center = [5.1100 mm, -2.2525 mm]; size = [2.1800 mm, 2.0000 mm]; layer = "TopCopper"; }
+        pad "S1_4" { shape = "rect"; center = [5.1100 mm, 1.6775 mm]; size = [2.1800 mm, 2.0000 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "A1" = p_A1;
+        "A12" = p_A12;
+        "A4" = p_A4;
+        "A5" = p_A5;
+        "A6" = p_A6;
+        "A7" = p_A7;
+        "A8" = nc;
+        "A9" = p_A9;
+        "B5" = p_B5;
+        "B6" = p_B6;
+        "B7" = p_B7;
+        "B8" = nc;
+        ["S1_1", "S1_2", "S1_3", "S1_4"] = p_S1;
+    }
+}

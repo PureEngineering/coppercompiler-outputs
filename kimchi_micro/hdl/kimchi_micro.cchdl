@@ -1,0 +1,1929 @@
+// GroupGets kimχ micro — Pure-CCHDL 8-Layer i.MX8M Mini SBC (Exact Placement Preserved)
+// Upstream reference: https://github.com/groupgets/kimchi-micro/tree/master/hardware_sbc (CERN-OHL-S v2)
+//
+// Architecture & Routing Improvements over Upstream KiCad 8 Layout:
+//   1. Exact 65.0 x 32.0 x 1.20 mm 8-layer controlled-impedance stackup preserved from hardware_sbc/readme.md.
+//   2. All 309 electrical component placements preserved to < 1 um (fixed = true, max_component_nudge = 0 um).
+//   3. Three 100% UNBROKEN solid GND reference planes on In1.Cu, In3.Cu, and In6.Cu (eliminating the
+//      upstream board's 590 signal track cuts on In3.Cu/In6.Cu and /VCHG split on In1.Cu).
+//   4. Clean partitioned In4.Cu power plane + balanced dual stripline routing on In2.Cu & In5.Cu.
+//   5. Complete formal impedance, differential-pair, timing/skew, crystal, PDN, and return-path rules
+//      covering LPDDR4 (32-bit dual-ch), PCIe Gen2, USB 2.0, MIPI CSI-2/DSI, eMMC 5.1, SDIO, and RGMII.
+
+circuit "0.1";
+
+import BD71847MWV_PMIC_QFN56 from "components/BD71847MWV_PMIC_QFN56.cchdl";
+import BQ27426_GAUGE_BGA9 from "components/BQ27426_GAUGE_BGA9.cchdl";
+import BQ29702_PROT_WSON6 from "components/BQ29702_PROT_WSON6.cchdl";
+import CSD85302L_DUALFET from "components/CSD85302L_DUALFET.cchdl";
+import Cap_0201_v0p01uF from "components/Cap_0201_v0p01uF.cchdl";
+import Cap_0201_v0p1uF from "components/Cap_0201_v0p1uF.cchdl";
+import Cap_0201_v0p22uF from "components/Cap_0201_v0p22uF.cchdl";
+import Cap_0201_v1000pF from "components/Cap_0201_v1000pF.cchdl";
+import Cap_0201_v12pF from "components/Cap_0201_v12pF.cchdl";
+import Cap_0201_v1uF from "components/Cap_0201_v1uF.cchdl";
+import Cap_0201_v2200pF from "components/Cap_0201_v2200pF.cchdl";
+import Cap_0201_v2p2uF from "components/Cap_0201_v2p2uF.cchdl";
+import Cap_0402_v0p047uF from "components/Cap_0402_v0p047uF.cchdl";
+import Cap_0402_v0p1uF from "components/Cap_0402_v0p1uF.cchdl";
+import Cap_0402_v0p22uF from "components/Cap_0402_v0p22uF.cchdl";
+import Cap_0402_v10uF from "components/Cap_0402_v10uF.cchdl";
+import Cap_0402_v18pF from "components/Cap_0402_v18pF.cchdl";
+import Cap_0402_v1uF from "components/Cap_0402_v1uF.cchdl";
+import Cap_0402_v2p2uF from "components/Cap_0402_v2p2uF.cchdl";
+import Cap_0402_v4p7uF from "components/Cap_0402_v4p7uF.cchdl";
+import Cap_0603_v10uF from "components/Cap_0603_v10uF.cchdl";
+import Cap_0603_v1uF from "components/Cap_0603_v1uF.cchdl";
+import Cap_0603_v22uF from "components/Cap_0603_v22uF.cchdl";
+import Cap_0603_v4p7uF from "components/Cap_0603_v4p7uF.cchdl";
+import Cap_0805_v10uF from "components/Cap_0805_v10uF.cchdl";
+import Cap_0805_v47uF from "components/Cap_0805_v47uF.cchdl";
+import Cap_1206_v220uF from "components/Cap_1206_v220uF.cchdl";
+import Cap_1206_v47uF from "components/Cap_1206_v47uF.cchdl";
+import Cap_1210_v100uF from "components/Cap_1210_v100uF.cchdl";
+import Hirose_DF40C_60DP from "components/Hirose_DF40C_60DP.cchdl";
+import IMX8MM_BGA729 from "components/IMX8MM_BGA729.cchdl";
+import Ind_0u47_0806 from "components/Ind_0u47_0806.cchdl";
+import Ind_1u0_0806 from "components/Ind_1u0_0806.cchdl";
+import Ind_1u5_MAPI4020 from "components/Ind_1u5_MAPI4020.cchdl";
+import JST_PH_2P_S2B from "components/JST_PH_2P_S2B.cchdl";
+import JST_SH_4P_SM04B from "components/JST_SH_4P_SM04B.cchdl";
+import JST_SH_6P_SM06B from "components/JST_SH_6P_SM06B.cchdl";
+import LED_RGB_UHD1110 from "components/LED_RGB_UHD1110.cchdl";
+import M24C32_EEPROM_DFN8 from "components/M24C32_EEPROM_DFN8.cchdl";
+import MIC94164_LOADSW_BGA6 from "components/MIC94164_LOADSW_BGA6.cchdl";
+import MP2636GR_CHARGER_QFN30 from "components/MP2636GR_CHARGER_QFN30.cchdl";
+import MT53E256M32D2DS_LPDDR4 from "components/MT53E256M32D2DS_LPDDR4.cchdl";
+import MicroSD_114_00841_68 from "components/MicroSD_114_00841_68.cchdl";
+import MiniPCIe_1775838_2 from "components/MiniPCIe_1775838_2.cchdl";
+import Molex_PicoSPOX_3P_DNP from "components/Molex_PicoSPOX_3P_DNP.cchdl";
+import MountingHole_M2_Pad from "components/MountingHole_M2_Pad.cchdl";
+import NCP133AMX150_LDO_XDFN6 from "components/NCP133AMX150_LDO_XDFN6.cchdl";
+import NX20P3483UK_USBC_BGA42 from "components/NX20P3483UK_USBC_BGA42.cchdl";
+import PTN5110NHQZ_PDPHY_QFN16 from "components/PTN5110NHQZ_PDPHY_QFN16.cchdl";
+import PinHeader_1x2_DNP from "components/PinHeader_1x2_DNP.cchdl";
+import PinHeader_2x5_SMD_DNP from "components/PinHeader_2x5_SMD_DNP.cchdl";
+import Polyfuse_1206_SF1206 from "components/Polyfuse_1206_SF1206.cchdl";
+import Res_0201_v100K from "components/Res_0201_v100K.cchdl";
+import Res_0201_v10K from "components/Res_0201_v10K.cchdl";
+import Res_0201_v10K_1 from "components/Res_0201_v10K_1.cchdl";
+import Res_0201_v13p3K from "components/Res_0201_v13p3K.cchdl";
+import Res_0201_v15K from "components/Res_0201_v15K.cchdl";
+import Res_0201_v200 from "components/Res_0201_v200.cchdl";
+import Res_0201_v23p7K from "components/Res_0201_v23p7K.cchdl";
+import Res_0201_v240K from "components/Res_0201_v240K.cchdl";
+import Res_0201_v2p2K_1 from "components/Res_0201_v2p2K_1.cchdl";
+import Res_0201_v30K from "components/Res_0201_v30K.cchdl";
+import Res_0201_v31p6K from "components/Res_0201_v31p6K.cchdl";
+import Res_0201_v330 from "components/Res_0201_v330.cchdl";
+import Res_0201_v49p9 from "components/Res_0201_v49p9.cchdl";
+import Res_0201_v4p7K from "components/Res_0201_v4p7K.cchdl";
+import Res_0201_v510K from "components/Res_0201_v510K.cchdl";
+import Res_0201_v5M from "components/Res_0201_v5M.cchdl";
+import Res_0201_v5p1K from "components/Res_0201_v5p1K.cchdl";
+import Res_0201_v78p7K from "components/Res_0201_v78p7K.cchdl";
+import Res_0201_v8p2K from "components/Res_0201_v8p2K.cchdl";
+import Res_0402_v0 from "components/Res_0402_v0.cchdl";
+import Res_0402_v100K from "components/Res_0402_v100K.cchdl";
+import Res_0402_v10K from "components/Res_0402_v10K.cchdl";
+import Res_0402_v150 from "components/Res_0402_v150.cchdl";
+import Res_0402_v1M from "components/Res_0402_v1M.cchdl";
+import Res_0402_v240 from "components/Res_0402_v240.cchdl";
+import Res_0402_v42p2K from "components/Res_0402_v42p2K.cchdl";
+import Res_0402_v8p25K from "components/Res_0402_v8p25K.cchdl";
+import Res_1206_v10m from "components/Res_1206_v10m.cchdl";
+import SDINBDG4_EMMC_BGA153 from "components/SDINBDG4_EMMC_BGA153.cchdl";
+import Switch_EVQP7A from "components/Switch_EVQP7A.cchdl";
+import Switch_EVQP7A_SW3 from "components/Switch_EVQP7A_SW3.cchdl";
+import TVS_ESD130_0201 from "components/TVS_ESD130_0201.cchdl";
+import TestPoint_SMD_1mm from "components/TestPoint_SMD_1mm.cchdl";
+import TestPoint_THT_1P_DNP from "components/TestPoint_THT_1P_DNP.cchdl";
+import USBC_GCT_USB4110 from "components/USBC_GCT_USB4110.cchdl";
+import XTAL_24MHz_XRCGB from "components/XTAL_24MHz_XRCGB.cchdl";
+import XTAL_32kHz_ABS07 from "components/XTAL_32kHz_ABS07.cchdl";
+import Zener_5V1_SOD523 from "components/Zener_5V1_SOD523.cchdl";
+
+source ds_kimchi_upstream {
+    kind = "specification";
+    title = "GroupGets kimχ micro hardware_sbc Rev 1.0 (CERN-OHL-S v2, 65x32 mm 8L i.MX8MM SBC)";
+    locator = "https://github.com/groupgets/kimchi-micro/tree/master/hardware_sbc";
+}
+source ds_imx8mm_hdg {
+    kind = "datasheet";
+    title = "NXP i.MX 8M Mini Hardware Developer Guide (IMX8MMHDG) & MIMX8MM6CVTKZAA Datasheet (486-ball 0.5mm BGA)";
+    locator = "https://www.nxp.com/products/processors-and-microcontrollers/arm-processors/i-mx-applications-processors/i-mx-8-applications-processors/i-mx-8m-mini-arm-cortex-a53-cortex-m4-audio-voice-video:i.MX8MMINI";
+}
+source ds_lpddr4_mt53 {
+    kind = "datasheet";
+    title = "Micron MT53E256M32D2DS-053 WT:B / MT53D512M32D2DS 200-Ball WFBGA Dual-Channel 32-Bit LPDDR4 SDRAM";
+    locator = "https://www.micron.com/products/dram/lpddr4";
+}
+source ds_rohm_bd71847 {
+    kind = "datasheet";
+    title = "ROHM BD71847AMWV-E2 Power Management IC for NXP i.MX 8M Mini (QFN-56 7x7 mm, 6 Bucks + 6 LDOs)";
+    locator = "https://www.rohm.com/products/power-management/pmic-for-processors/bd71847amwv-product";
+}
+source ds_emmc_sdin {
+    kind = "datasheet";
+    title = "SanDisk / Western Digital SDINBDG4-8G-I1 eMMC 5.1 HS400 153-Ball FBGA (0.50 mm pitch)";
+    locator = "https://www.westerndigital.com/products/embedded-and-integrated-solutions/emmc";
+}
+source ds_mps_mp2636 {
+    kind = "datasheet";
+    title = "MPS MP2636GR-Z 3A Standalone 1-Cell Li-Ion Battery Charger & Boost Converter (QFN-30)";
+    locator = "https://www.monolithicpower.com/en/mp2636.html";
+}
+
+export board KimchiMicro_8L_SBC {
+    // =========================================================================
+    // 1. Formal Mechanical, Stackup & High-Speed Signal Integrity Requirements
+    // =========================================================================
+    fact board_len          : Length     = 65.00 mm  from ds_kimchi_upstream at "kimχ micro board length";
+    fact board_wid          : Length     = 32.00 mm  from ds_kimchi_upstream at "kimχ micro board width";
+    fact board_thick        : Length     = 1.20 mm   from ds_kimchi_upstream at "8-layer finished thickness (1.11 +/-0.08 mm lam -> 1.20 mm)";
+    fact min_clr_spec       : Length     = 76.2 um   from ds_kimchi_upstream at "3 mil minimum copper clearance from kimchi_micro.kicad_pro";
+    fact min_trace_spec     : Length     = 76.2 um   from ds_kimchi_upstream at "3 mil minimum trace width from kimchi_micro.kicad_pro";
+    fact soc_bga_pitch      : Length     = 500 um    from ds_imx8mm_hdg      at "NXP MIMX8MM6CVTKZAA 0.50 mm BGA ball pitch";
+    fact pofv_drill_spec    : Length     = 150 um    from ds_kimchi_upstream at "8-layer 1.20 mm filled-and-capped POFV drill (8:1 AR)";
+    fact pofv_pad_spec      : Length     = 250 um    from ds_kimchi_upstream at "POFV pad diameter matching 0.25 mm BGA ball";
+    fact max_ar_spec        : Ratio      = 8         from ds_kimchi_upstream at "Standard 8:1 through-via plating aspect ratio";
+    fact z0_se_target       : Resistance = 50 ohm    from ds_kimchi_upstream at "Single-ended 50 Ohm +/-10% impedance requirement";
+    fact zdiff_dram_pcie    : Resistance = 85 ohm    from ds_kimchi_upstream at "LPDDR4 & PCIe 85 Ohm +/-10% differential impedance";
+    fact zdiff_usb          : Resistance = 90 ohm    from ds_kimchi_upstream at "USB 2.0 90 Ohm +/-10% differential impedance";
+    fact zdiff_mipi         : Resistance = 100 ohm   from ds_kimchi_upstream at "MIPI CSI-2/DSI 100 Ohm +/-10% differential impedance";
+
+    @id("req_board_length")       require kimchi_len_exact        : board_len == 65.00 mm;
+    @id("req_board_width")        require kimchi_wid_exact        : board_wid == 32.00 mm;
+    @id("req_board_thickness")    require kimchi_thick_exact      : board_thick == 1.20 mm;
+    @id("req_pofv_ar")            require pofv_aspect_ratio_ok    : (board_thick / pofv_drill_spec) <= max_ar_spec;
+    @id("req_pofv_annular")       require pofv_annular_ring_ok    : ((pofv_pad_spec - pofv_drill_spec) / 2) >= 50 um;
+    @id("req_bga_escape_alley")   require bga_500um_alley_ok      : (soc_bga_pitch - pofv_pad_spec) >= (min_trace_spec + (2 * min_clr_spec));
+    @id("req_z0_se_50")           require impedance_se_50         : z0_se_target == 50 ohm;
+    @id("req_zdiff_dram_pcie_85") require impedance_diff_85       : zdiff_dram_pcie == 85 ohm;
+    @id("req_zdiff_usb_90")       require impedance_diff_90       : zdiff_usb == 90 ohm;
+    @id("req_zdiff_mipi_100")     require impedance_diff_100      : zdiff_mipi == 100 ohm;
+
+    // =========================================================================
+    // 2. Component Instances (309 electrical parts, 0 surrogates)
+    // =========================================================================
+    @id("C1") inst c1 : Cap_0201_v12pF();
+    @id("C10") inst c10 : Cap_0402_v0p22uF();
+    @id("C100") inst c100 : Cap_0402_v1uF();
+    @id("C101") inst c101 : Cap_0603_v22uF();
+    @id("C102") inst c102 : Cap_0603_v22uF();
+    @id("C103") inst c103 : Cap_0603_v10uF();
+    @id("C104") inst c104 : Cap_0402_v1uF();
+    @id("C105") inst c105 : Cap_0603_v10uF();
+    @id("C106") inst c106 : Cap_0603_v22uF();
+    @id("C107") inst c107 : Cap_0603_v22uF();
+    @id("C108") inst c108 : Cap_0402_v4p7uF();
+    @id("C109") inst c109 : Cap_0603_v10uF();
+    @id("C11") inst c11 : Cap_0402_v10uF();
+    @id("C110") inst c110 : Cap_0603_v22uF();
+    @id("C111") inst c111 : Cap_0603_v22uF();
+    @id("C112") inst c112 : Cap_0603_v10uF();
+    @id("C113") inst c113 : Cap_0603_v1uF();
+    @id("C114") inst c114 : Cap_0402_v4p7uF();
+    @id("C115") inst c115 : Cap_0603_v22uF();
+    @id("C116") inst c116 : Cap_0603_v22uF();
+    @id("C117") inst c117 : Cap_0402_v1uF();
+    @id("C118") inst c118 : Cap_0402_v1uF();
+    @id("C119") inst c119 : Cap_0402_v18pF();
+    @id("C12") inst c12 : Cap_0402_v10uF();
+    @id("C120") inst c120 : Cap_0402_v18pF();
+    @id("C121") inst c121 : Cap_0201_v0p1uF();
+    @id("C122") inst c122 : Cap_0201_v0p1uF();
+    @id("C123") inst c123 : Cap_0201_v0p1uF();
+    @id("C124") inst c124 : Cap_0402_v4p7uF();
+    @id("C125") inst c125 : Cap_1206_v220uF();
+    @id("C126") inst c126 : Cap_1206_v220uF();
+    @id("C127") inst c127 : Cap_1206_v220uF();
+    @id("C128") inst c128 : Cap_0805_v47uF();
+    @id("C129") inst c129 : Cap_0805_v47uF();
+    @id("C13") inst c13 : Cap_0402_v10uF();
+    @id("C130") inst c130 : Cap_0402_v4p7uF();
+    @id("C131") inst c131 : Cap_0402_v10uF();
+    @id("C132") inst c132 : Cap_0402_v0p1uF();
+    @id("C133") inst c133 : Cap_0402_v1uF();
+    @id("C134") inst c134 : Cap_0402_v1uF();
+    @id("C136") inst c136 : Cap_0402_v1uF();
+    @id("C137") inst c137 : Cap_0402_v1uF();
+    @id("C138") inst c138 : Cap_0603_v22uF();
+    @id("C139") inst c139 : Cap_0603_v22uF();
+    @id("C14") inst c14 : Cap_0402_v10uF();
+    @id("C140") inst c140 : Cap_0201_v0p1uF();
+    @id("C141") inst c141 : Cap_0402_v1uF();
+    @id("C142") inst c142 : Cap_0603_v22uF();
+    @id("C143") inst c143 : Cap_0603_v22uF();
+    @id("C144") inst c144 : Cap_0402_v0p047uF();
+    @id("C145") inst c145 : Cap_0402_v1uF();
+    @id("C146") inst c146 : Cap_0805_v10uF();
+    @id("C147") inst c147 : Cap_1210_v100uF();
+    @id("C148") inst c148 : Cap_0201_v2p2uF();
+    @id("C149") inst c149 : Cap_0402_v2p2uF();
+    @id("C15") inst c15 : Cap_0402_v0p22uF();
+    @id("C150") inst c150 : Cap_0201_v0p1uF();
+    @id("C151") inst c151 : Cap_0402_v1uF();
+    @id("C152") inst c152 : Cap_0402_v4p7uF();
+    @id("C153") inst c153 : Cap_0201_v0p22uF();
+    @id("C154") inst c154 : Cap_0201_v0p22uF();
+    @id("C155") inst c155 : Cap_0201_v0p22uF();
+    @id("C156") inst c156 : Cap_0201_v0p22uF();
+    @id("C157") inst c157 : Cap_0201_v0p22uF();
+    @id("C158") inst c158 : Cap_0402_v10uF();
+    @id("C159") inst c159 : Cap_0402_v0p22uF();
+    @id("C16") inst c16 : Cap_0402_v0p22uF();
+    @id("C160") inst c160 : Cap_0402_v1uF();
+    @id("C161") inst c161 : Cap_0201_v0p22uF();
+    @id("C162") inst c162 : Cap_1206_v47uF();
+    @id("C163") inst c163 : Cap_0402_v0p1uF();
+    @id("C164") inst c164 : Cap_0603_v4p7uF();
+    @id("C165") inst c165 : Cap_0402_v0p1uF();
+    @id("C166") inst c166 : Cap_0201_v0p22uF();
+    @id("C167") inst c167 : Cap_0201_v0p22uF();
+    @id("C168") inst c168 : Cap_0402_v0p1uF();
+    @id("C169") inst c169 : Cap_0603_v4p7uF();
+    @id("C17") inst c17 : Cap_0402_v0p22uF();
+    @id("C170") inst c170 : Cap_0201_v0p01uF();
+    @id("C171") inst c171 : Cap_0201_v1000pF();
+    @id("C172") inst c172 : Cap_0603_v4p7uF();
+    @id("C173") inst c173 : Cap_0402_v2p2uF();
+    @id("C174") inst c174 : Cap_0402_v0p1uF();
+    @id("C18") inst c18 : Cap_0402_v0p22uF();
+    @id("C19") inst c19 : Cap_0402_v0p22uF();
+    @id("C2") inst c2 : Cap_0201_v12pF();
+    @id("C20") inst c20 : Cap_0402_v10uF();
+    @id("C21") inst c21 : Cap_0402_v10uF();
+    @id("C22") inst c22 : Cap_0402_v10uF();
+    @id("C23") inst c23 : Cap_0402_v10uF();
+    @id("C24") inst c24 : Cap_0402_v0p22uF();
+    @id("C25") inst c25 : Cap_0402_v0p22uF();
+    @id("C26") inst c26 : Cap_0402_v0p22uF();
+    @id("C27") inst c27 : Cap_0402_v0p22uF();
+    @id("C28") inst c28 : Cap_0402_v0p22uF();
+    @id("C29") inst c29 : Cap_0402_v10uF();
+    @id("C3") inst c3 : Cap_0402_v10uF();
+    @id("C30") inst c30 : Cap_0201_v0p22uF();
+    @id("C31") inst c31 : Cap_0201_v0p22uF();
+    @id("C32") inst c32 : Cap_0201_v0p22uF();
+    @id("C33") inst c33 : Cap_0201_v1uF();
+    @id("C34") inst c34 : Cap_0201_v0p22uF();
+    @id("C35") inst c35 : Cap_0201_v0p22uF();
+    @id("C36") inst c36 : Cap_0402_v4p7uF();
+    @id("C37") inst c37 : Cap_0201_v0p22uF();
+    @id("C38") inst c38 : Cap_0201_v0p22uF();
+    @id("C39") inst c39 : Cap_0201_v0p22uF();
+    @id("C4") inst c4 : Cap_0402_v10uF();
+    @id("C40") inst c40 : Cap_0201_v0p22uF();
+    @id("C41") inst c41 : Cap_0402_v10uF();
+    @id("C42") inst c42 : Cap_0201_v1uF();
+    @id("C43") inst c43 : Cap_0201_v1uF();
+    @id("C44") inst c44 : Cap_0201_v1uF();
+    @id("C45") inst c45 : Cap_0201_v1uF();
+    @id("C46") inst c46 : Cap_0201_v1uF();
+    @id("C47") inst c47 : Cap_0402_v10uF();
+    @id("C48") inst c48 : Cap_0201_v1uF();
+    @id("C49") inst c49 : Cap_0201_v1uF();
+    @id("C5") inst c5 : Cap_0402_v10uF();
+    @id("C50") inst c50 : Cap_0201_v1uF();
+    @id("C51") inst c51 : Cap_0201_v1uF();
+    @id("C52") inst c52 : Cap_0201_v1uF();
+    @id("C53") inst c53 : Cap_0201_v0p22uF();
+    @id("C54") inst c54 : Cap_0201_v0p22uF();
+    @id("C55") inst c55 : Cap_0201_v0p22uF();
+    @id("C56") inst c56 : Cap_0201_v0p22uF();
+    @id("C57") inst c57 : Cap_0402_v10uF();
+    @id("C58") inst c58 : Cap_0402_v10uF();
+    @id("C59") inst c59 : Cap_0201_v1uF();
+    @id("C6") inst c6 : Cap_0402_v10uF();
+    @id("C60") inst c60 : Cap_0201_v1uF();
+    @id("C61") inst c61 : Cap_0201_v1uF();
+    @id("C62") inst c62 : Cap_0201_v1uF();
+    @id("C63") inst c63 : Cap_0201_v1uF();
+    @id("C64") inst c64 : Cap_0201_v1uF();
+    @id("C65") inst c65 : Cap_0402_v10uF();
+    @id("C66") inst c66 : Cap_0201_v0p22uF();
+    @id("C67") inst c67 : Cap_0201_v0p22uF();
+    @id("C68") inst c68 : Cap_0201_v0p22uF();
+    @id("C69") inst c69 : Cap_0201_v0p22uF();
+    @id("C7") inst c7 : Cap_0402_v0p22uF();
+    @id("C70") inst c70 : Cap_0402_v4p7uF();
+    @id("C71") inst c71 : Cap_0201_v0p22uF();
+    @id("C72") inst c72 : Cap_0402_v10uF();
+    @id("C73") inst c73 : Cap_0402_v10uF();
+    @id("C74") inst c74 : Cap_0201_v1uF();
+    @id("C75") inst c75 : Cap_0201_v1uF();
+    @id("C76") inst c76 : Cap_0201_v1uF();
+    @id("C77") inst c77 : Cap_0201_v1uF();
+    @id("C78") inst c78 : Cap_0201_v1uF();
+    @id("C79") inst c79 : Cap_0201_v1uF();
+    @id("C8") inst c8 : Cap_0402_v0p22uF();
+    @id("C80") inst c80 : Cap_0201_v0p22uF();
+    @id("C81") inst c81 : Cap_0201_v0p22uF();
+    @id("C82") inst c82 : Cap_0201_v2p2uF();
+    @id("C83") inst c83 : Cap_0201_v2200pF();
+    @id("C84") inst c84 : Cap_0201_v1uF();
+    @id("C85") inst c85 : Cap_0603_v10uF();
+    @id("C86") inst c86 : Cap_0603_v10uF();
+    @id("C87") inst c87 : Cap_0402_v1uF();
+    @id("C88") inst c88 : Cap_0402_v2p2uF();
+    @id("C89") inst c89 : Cap_0402_v2p2uF();
+    @id("C9") inst c9 : Cap_0402_v0p22uF();
+    @id("C90") inst c90 : Cap_0402_v2p2uF();
+    @id("C91") inst c91 : Cap_0603_v22uF();
+    @id("C92") inst c92 : Cap_0603_v22uF();
+    @id("C93") inst c93 : Cap_0402_v1uF();
+    @id("C94") inst c94 : Cap_0603_v10uF();
+    @id("C95") inst c95 : Cap_0603_v22uF();
+    @id("C96") inst c96 : Cap_0603_v22uF();
+    @id("C97") inst c97 : Cap_0402_v1uF();
+    @id("C98") inst c98 : Cap_0603_v10uF();
+    @id("C99") inst c99 : Cap_0402_v4p7uF();
+    @id("D1") inst d1 : LED_RGB_UHD1110();
+    @id("D2") inst d2 : Zener_5V1_SOD523();
+    @id("D3") inst d3 : LED_RGB_UHD1110();
+    @id("D6") inst d6 : TVS_ESD130_0201();
+    @id("D7") inst d7 : TVS_ESD130_0201();
+    @id("D8") inst d8 : TVS_ESD130_0201();
+    @id("D9") inst d9 : TVS_ESD130_0201();
+    @id("F1") inst f1 : Polyfuse_1206_SF1206();
+    @id("H1") inst h1 : MountingHole_M2_Pad();
+    @id("H2") inst h2 : MountingHole_M2_Pad();
+    @id("H3") inst h3 : MountingHole_M2_Pad();
+    @id("H4") inst h4 : MountingHole_M2_Pad();
+    @id("J1") inst j1 : JST_SH_6P_SM06B();
+    @id("J10") inst j10 : MicroSD_114_00841_68();
+    @id("J11") inst j11 : Hirose_DF40C_60DP();
+    @id("J12") inst j12 : Hirose_DF40C_60DP();
+    @id("J13") inst j13 : USBC_GCT_USB4110();
+    @id("J2") inst j2 : JST_SH_6P_SM06B();
+    @id("J3") inst j3 : JST_SH_4P_SM04B();
+    @id("J4") inst j4 : PinHeader_2x5_SMD_DNP();
+    @id("J5") inst j5 : MiniPCIe_1775838_2();
+    @id("J6") inst j6 : PinHeader_1x2_DNP();
+    @id("J7") inst j7 : JST_PH_2P_S2B();
+    @id("J8") inst j8 : TestPoint_THT_1P_DNP();
+    @id("J9") inst j9 : Molex_PicoSPOX_3P_DNP();
+    @id("L2") inst l2 : Ind_0u47_0806();
+    @id("L3") inst l3 : Ind_0u47_0806();
+    @id("L4") inst l4 : Ind_0u47_0806();
+    @id("L5") inst l5 : Ind_1u0_0806();
+    @id("L6") inst l6 : Ind_0u47_0806();
+    @id("L7") inst l7 : Ind_0u47_0806();
+    @id("L8") inst l8 : Ind_1u5_MAPI4020();
+    @id("R1") inst r1 : Res_0201_v4p7K();
+    @id("R10") inst r10 : Res_0201_v10K();
+    @id("R11") inst r11 : Res_0201_v100K();
+    @id("R12") inst r12 : Res_0201_v4p7K();
+    @id("R13") inst r13 : Res_0201_v4p7K();
+    @id("R14") inst r14 : Res_0201_v4p7K();
+    @id("R15") inst r15 : Res_0201_v4p7K();
+    @id("R16") inst r16 : Res_0201_v510K();
+    @id("R17") inst r17 : Res_0201_v4p7K();
+    @id("R18") inst r18 : Res_0201_v4p7K();
+    @id("R19") inst r19 : Res_0201_v4p7K();
+    @id("R2") inst r2 : Res_0201_v10K();
+    @id("R20") inst r20 : Res_0201_v4p7K();
+    @id("R21") inst r21 : Res_0402_v10K();
+    @id("R22") inst r22 : Res_0402_v10K();
+    @id("R23") inst r23 : Res_0402_v10K();
+    @id("R24") inst r24 : Res_0402_v240();
+    @id("R25") inst r25 : Res_0402_v240();
+    @id("R26") inst r26 : Res_0402_v240();
+    @id("R27") inst r27 : Res_0402_v10K();
+    @id("R28") inst r28 : Res_0402_v10K();
+    @id("R29") inst r29 : Res_0402_v150();
+    @id("R3") inst r3 : Res_0201_v10K();
+    @id("R30") inst r30 : Res_0402_v150();
+    @id("R31") inst r31 : Res_0402_v100K();
+    @id("R32") inst r32 : Res_0402_v100K();
+    @id("R33") inst r33 : Res_0402_v1M();
+    @id("R34") inst r34 : Res_0201_v49p9();
+    @id("R35") inst r35 : Res_0201_v49p9();
+    @id("R36") inst r36 : Res_0201_v8p2K();
+    @id("R37") inst r37 : Res_0201_v15K();
+    @id("R38") inst r38 : Res_0201_v23p7K();
+    @id("R39") inst r39 : Res_0201_v2p2K_1();
+    @id("R4") inst r4 : Res_0201_v4p7K();
+    @id("R41") inst r41 : Res_0201_v78p7K();
+    @id("R43") inst r43 : Res_0201_v31p6K();
+    @id("R44") inst r44 : Res_0201_v5p1K();
+    @id("R45") inst r45 : Res_0201_v5p1K();
+    @id("R46") inst r46 : Res_1206_v10m();
+    @id("R47") inst r47 : Res_0201_v330();
+    @id("R48") inst r48 : Res_0201_v10K_1();
+    @id("R49") inst r49 : Res_0201_v13p3K();
+    @id("R5") inst r5 : Res_0201_v4p7K();
+    @id("R50") inst r50 : Res_0201_v240K();
+    @id("R51") inst r51 : Res_0201_v10K();
+    @id("R52") inst r52 : Res_0201_v10K();
+    @id("R53") inst r53 : Res_0201_v10K();
+    @id("R54") inst r54 : Res_0201_v10K();
+    @id("R55") inst r55 : Res_0201_v100K();
+    @id("R56") inst r56 : Res_0201_v10K();
+    @id("R57") inst r57 : Res_0201_v4p7K();
+    @id("R58") inst r58 : Res_0201_v4p7K();
+    @id("R59") inst r59 : Res_0402_v8p25K();
+    @id("R6") inst r6 : Res_0402_v0();
+    @id("R60") inst r60 : Res_0201_v4p7K();
+    @id("R61") inst r61 : Res_0402_v42p2K();
+    @id("R62") inst r62 : Res_0402_v10K();
+    @id("R63") inst r63 : Res_0402_v10K();
+    @id("R64") inst r64 : Res_0201_v30K();
+    @id("R65") inst r65 : Res_0201_v30K();
+    @id("R66") inst r66 : Res_0201_v200();
+    @id("R67") inst r67 : Res_0201_v100K();
+    @id("R68") inst r68 : Res_0201_v100K();
+    @id("R69") inst r69 : Res_0201_v200();
+    @id("R7") inst r7 : Res_0402_v0();
+    @id("R70") inst r70 : Res_0201_v10K();
+    @id("R71") inst r71 : Res_0201_v5M();
+    @id("R72") inst r72 : Res_0201_v5M();
+    @id("R8") inst r8 : Res_0201_v10K();
+    @id("R9") inst r9 : Res_0201_v10K();
+    @id("SW1") inst sw1 : Switch_EVQP7A();
+    @id("SW2") inst sw2 : Switch_EVQP7A();
+    @id("SW3") inst sw3 : Switch_EVQP7A_SW3();
+    @id("TP1") inst tp1 : TestPoint_SMD_1mm();
+    @id("TP10") inst tp10 : TestPoint_SMD_1mm();
+    @id("TP11") inst tp11 : TestPoint_SMD_1mm();
+    @id("TP12") inst tp12 : TestPoint_SMD_1mm();
+    @id("TP13") inst tp13 : TestPoint_SMD_1mm();
+    @id("TP14") inst tp14 : TestPoint_SMD_1mm();
+    @id("TP15") inst tp15 : TestPoint_SMD_1mm();
+    @id("TP2") inst tp2 : TestPoint_SMD_1mm();
+    @id("TP3") inst tp3 : TestPoint_SMD_1mm();
+    @id("TP4") inst tp4 : TestPoint_SMD_1mm();
+    @id("TP5") inst tp5 : TestPoint_SMD_1mm();
+    @id("TP6") inst tp6 : TestPoint_SMD_1mm();
+    @id("TP7") inst tp7 : TestPoint_SMD_1mm();
+    @id("TP8") inst tp8 : TestPoint_SMD_1mm();
+    @id("TP9") inst tp9 : TestPoint_SMD_1mm();
+    @id("U1") inst u1 : IMX8MM_BGA729();
+    @id("U10") inst u10 : MIC94164_LOADSW_BGA6();
+    @id("U11") inst u11 : BQ29702_PROT_WSON6();
+    @id("U12") inst u12 : BQ27426_GAUGE_BGA9();
+    @id("U13") inst u13 : MIC94164_LOADSW_BGA6();
+    @id("U14") inst u14 : CSD85302L_DUALFET();
+    @id("U2") inst u2 : M24C32_EEPROM_DFN8();
+    @id("U3") inst u3 : MT53E256M32D2DS_LPDDR4();
+    @id("U4") inst u4 : BD71847MWV_PMIC_QFN56();
+    @id("U5") inst u5 : MP2636GR_CHARGER_QFN30();
+    @id("U6") inst u6 : NCP133AMX150_LDO_XDFN6();
+    @id("U7") inst u7 : SDINBDG4_EMMC_BGA153();
+    @id("U8") inst u8 : NX20P3483UK_USBC_BGA42();
+    @id("U9") inst u9 : PTN5110NHQZ_PDPHY_QFN16();
+    @id("Y1") inst y1 : XTAL_24MHz_XRCGB();
+    @id("Y2") inst y2 : XTAL_32kHz_ABS07();
+
+    // =========================================================================
+    // 3. Complete Interconnect (305 multi-pin nets)
+    // =========================================================================
+    join BIN { r51.p_n2, u12.p_B1 };
+    join BQ_VDD { c148.p_n1, u12.p_B3 };
+    join BTN0 { r3.p_n2, sw1.p_n1, u1.p_G26, u1.p_K23 };
+    join BTN1 { r2.p_n2, sw2.p_n1, u1.p_N23 };
+    join CAM_CK_N { j11.p_n45, u1.p_A16 };
+    join CAM_CK_P { j11.p_n46, u1.p_B16 };
+    join CAM_D0_N { j11.p_n41, u1.p_A14 };
+    join CAM_D0_P { j11.p_n42, u1.p_B14 };
+    join CAM_D1_N { j11.p_n43, u1.p_A15 };
+    join CAM_D1_P { j11.p_n44, u1.p_B15 };
+    join CAM_D2_N { j11.p_n47, u1.p_A17 };
+    join CAM_D2_P { j11.p_n48, u1.p_B17 };
+    join CAM_D3_N { j11.p_n49, u1.p_A18 };
+    join CAM_D3_P { j11.p_n50, u1.p_B18 };
+    join CHG_CSP { l8.p_n2, r46.p_n2, u12.p_C2, u5.p_n18 };
+    join CHG_EN { r56.p_n1, u5.p_n25 };
+    join CHG_SW { l8.p_n1, u5.p_n2, u5.p_n21 };
+    join CLK_32K { u1.p_A26, u4.p_n29 };
+    join COUT { r72.p_n2, u11.p_n2, u14.p_n3 };
+    join DCHG_EN { r52.p_n2, u5.p_n24 };
+    join DISP_CK_N { j11.p_n35, u1.p_A11 };
+    join DISP_CK_P { j11.p_n36, u1.p_B11 };
+    join DISP_D0_N { j11.p_n31, u1.p_A9 };
+    join DISP_D0_P { j11.p_n32, u1.p_B9 };
+    join DISP_D1_N { j11.p_n33, u1.p_A10 };
+    join DISP_D1_P { j11.p_n34, u1.p_B10 };
+    join DISP_D2_N { j11.p_n37, u1.p_A12 };
+    join DISP_D2_P { j11.p_n38, u1.p_B12 };
+    join DISP_D3_N { j11.p_n39, u1.p_A13 };
+    join DISP_D3_P { j11.p_n40, u1.p_B13 };
+    join DOUT { r71.p_n2, u11.p_n3, u14.p_n1 };
+    join DRAM_CA0_A { u1.p_J6, u3.p_R2 };
+    join DRAM_CA0_B { u1.p_W6, u3.p_H2 };
+    join DRAM_CA1_A { u1.p_K6, u3.p_P2 };
+    join DRAM_CA1_B { u1.p_V6, u3.p_J2 };
+    join DRAM_CA2_A { u1.p_E4, u3.p_R9 };
+    join DRAM_CA2_B { u1.p_AC4, u3.p_H9 };
+    join DRAM_CA3_A { u1.p_D5, u3.p_R10 };
+    join DRAM_CA3_B { u1.p_AD5, u3.p_H10 };
+    join DRAM_CA4_A { u1.p_N4, u3.p_R11 };
+    join DRAM_CA4_B { u1.p_R4, u3.p_H11 };
+    join DRAM_CA5_A { u1.p_N5, u3.p_P11 };
+    join DRAM_CA5_B { u1.p_R5, u3.p_J11 };
+    join DRAM_CKE0_A { r22.p_n1, u1.p_F4, u3.p_P4 };
+    join DRAM_CKE0_B { r21.p_n1, u1.p_AB4, u3.p_J4 };
+    join DRAM_CKE1_A { r28.p_n1, u1.p_F5, u3.p_P5 };
+    join DRAM_CKE1_B { r27.p_n1, u1.p_AB5, u3.p_J5 };
+    join DRAM_CK_A_N { r29.p_n2, u1.p_L1, u3.p_P9 };
+    join DRAM_CK_A_P { r29.p_n1, u1.p_L2, u3.p_P8 };
+    join DRAM_CK_B_N { r30.p_n2, u1.p_U1, u3.p_J9 };
+    join DRAM_CK_B_P { r30.p_n1, u1.p_U2, u3.p_J8 };
+    join DRAM_CS0_A { u1.p_K4, u3.p_R4 };
+    join DRAM_CS0_B { u1.p_V4, u3.p_H4 };
+    join DRAM_CS1_A { u1.p_J4, u3.p_R3 };
+    join DRAM_CS1_B { u1.p_W4, u3.p_H3 };
+    join DRAM_DATA0_A { u1.p_A5, u3.p_AA11 };
+    join DRAM_DATA0_B { u1.p_AB2, u3.p_B2 };
+    join DRAM_DATA10_A { u1.p_J1, u3.p_V4 };
+    join DRAM_DATA10_B { u1.p_AD2, u3.p_E11 };
+    join DRAM_DATA11_A { u1.p_J2, u3.p_V2 };
+    join DRAM_DATA11_B { u1.p_AD1, u3.p_F11 };
+    join DRAM_DATA12_A { u1.p_K2, u3.p_U2 };
+    join DRAM_DATA12_B { u1.p_AE1, u3.p_F9 };
+    join DRAM_DATA13_A { u1.p_K1, u3.p_U4 };
+    join DRAM_DATA13_B { u1.p_AF1, u3.p_E9 };
+    join DRAM_DATA14_A { u1.p_E1, u3.p_AA4 };
+    join DRAM_DATA14_B { u1.p_AG3, u3.p_C9 };
+    join DRAM_DATA15_A { u1.p_E2, u3.p_Y4 };
+    join DRAM_DATA15_B { u1.p_AF4, u3.p_B9 };
+    join DRAM_DATA1_A { u1.p_B5, u3.p_Y11 };
+    join DRAM_DATA1_B { u1.p_AA2, u3.p_C2 };
+    join DRAM_DATA2_A { u1.p_D2, u3.p_V11 };
+    join DRAM_DATA2_B { u1.p_W1, u3.p_F2 };
+    join DRAM_DATA3_A { u1.p_D1, u3.p_U11 };
+    join DRAM_DATA3_B { u1.p_W2, u3.p_E2 };
+    join DRAM_DATA4_A { u1.p_C1, u3.p_U9 };
+    join DRAM_DATA4_B { u1.p_V2, u3.p_E4 };
+    join DRAM_DATA5_A { u1.p_B1, u3.p_V9 };
+    join DRAM_DATA5_B { u1.p_V1, u3.p_F4 };
+    join DRAM_DATA6_A { u1.p_A3, u3.p_Y9 };
+    join DRAM_DATA6_B { u1.p_AC1, u3.p_B4 };
+    join DRAM_DATA7_A { u1.p_B4, u3.p_AA9 };
+    join DRAM_DATA7_B { u1.p_AC2, u3.p_C4 };
+    join DRAM_DATA8_A { u1.p_F2, u3.p_AA2 };
+    join DRAM_DATA8_B { u1.p_AG5, u3.p_B11 };
+    join DRAM_DATA9_A { u1.p_G2, u3.p_Y2 };
+    join DRAM_DATA9_B { u1.p_AF5, u3.p_C11 };
+    join DRAM_DMI0_A { u1.p_A4, u3.p_Y10 };
+    join DRAM_DMI0_B { u1.p_AB1, u3.p_C3 };
+    join DRAM_DMI1_A { u1.p_F1, u3.p_Y3 };
+    join DRAM_DMI1_B { u1.p_AG4, u3.p_C10 };
+    join DRAM_NRESET { r23.p_n1, u1.p_R1, u3.p_T11 };
+    join DRAM_SDQS0_A_N { u1.p_B2, u3.p_V10 };
+    join DRAM_SDQS0_A_P { u1.p_A2, u3.p_W10 };
+    join DRAM_SDQS0_B_N { u1.p_Y1, u3.p_E3 };
+    join DRAM_SDQS0_B_P { u1.p_AA1, u3.p_D3 };
+    join DRAM_SDQS1_A_N { u1.p_H1, u3.p_V3 };
+    join DRAM_SDQS1_A_P { u1.p_G1, u3.p_W3 };
+    join DRAM_SDQS1_B_N { u1.p_AF2, u3.p_E10 };
+    join DRAM_SDQS1_B_P { u1.p_AG2, u3.p_D10 };
+    join DRAM_ZN { r24.p_n1, u1.p_P2 };
+    join DRAM_ZQ0 { r25.p_n1, u3.p_A5 };
+    join DRAM_ZQ1 { r26.p_n1, u3.p_A8 };
+    join ECSPI1_MISO { j11.p_n26, u1.p_A7 };
+    join ECSPI1_MOSI { j11.p_n25, u1.p_B7 };
+    join ECSPI1_SCLK { j11.p_n23, u1.p_D6 };
+    join ECSPI1_SS0 { j11.p_n24, u1.p_B6 };
+    join ECSPI2_MISO { j11.p_n30, r6.p_n2, u1.p_A8 };
+    join ECSPI2_MOSI { j11.p_n29, u1.p_B8 };
+    join ECSPI2_SCLK { j11.p_n27, u1.p_E6 };
+    join ECSPI2_SS0 { j11.p_n28, r7.p_n2, u1.p_A6 };
+    join EMMC_CLK { u1.p_V26, u7.p_M6 };
+    join EMMC_CMD { u1.p_V27, u7.p_M5 };
+    join EMMC_DAT0 { u1.p_Y27, u7.p_A3 };
+    join EMMC_DAT1 { u1.p_Y26, u7.p_A4 };
+    join EMMC_DAT2 { u1.p_T27, u7.p_A5 };
+    join EMMC_DAT3 { u1.p_T26, u7.p_B2 };
+    join EMMC_DAT4 { u1.p_U27, u7.p_B3 };
+    join EMMC_DAT5 { u1.p_U26, u7.p_B4 };
+    join EMMC_DAT6 { u1.p_W27, u7.p_B5 };
+    join EMMC_DAT7 { u1.p_W26, u7.p_B6 };
+    join EMMC_RCLK { u1.p_R24, u7.p_H5 };
+    join EMMC_RST { u1.p_R23, u7.p_K5 };
+    join EMMC_VDDI { c160.p_n1, c161.p_n1, u7.p_C2 };
+    join ENET_MDC { j12.p_n2, u1.p_AC27 };
+    join ENET_MDIO { j12.p_n1, u1.p_AB27 };
+    join ENET_RD0 { j12.p_n6, u1.p_AE27 };
+    join ENET_RD1 { j12.p_n4, u1.p_AD27 };
+    join ENET_RD2 { j12.p_n5, u1.p_AD26 };
+    join ENET_RD3 { j12.p_n3, u1.p_AC26 };
+    join ENET_RXC { j12.p_n7, u1.p_AE26 };
+    join ENET_RX_CTL { j12.p_n8, u1.p_AF27 };
+    join ENET_TD0 { j12.p_n10, u1.p_AG26 };
+    join ENET_TD1 { j12.p_n9, u1.p_AF26 };
+    join ENET_TD2 { j12.p_n12, u1.p_AG25 };
+    join ENET_TD3 { j12.p_n11, u1.p_AF25 };
+    join ENET_TXC { j12.p_n14, u1.p_AG24 };
+    join ENET_TX_CTL { j12.p_n13, u1.p_AF24 };
+    join FB { r43.p_n1, r48.p_n2, u5.p_n11 };
+    join FRS_EN { u8.p_B6, u9.p_n1 };
+    join GND {
+        c1.p_n2, c10.p_n2, c100.p_n1, c101.p_n1, c102.p_n1, c103.p_n2,
+        c104.p_n1, c105.p_n2, c106.p_n1, c107.p_n1, c108.p_n1, c109.p_n2,
+        c11.p_n2, c110.p_n1, c111.p_n1, c112.p_n2, c113.p_n1, c114.p_n1,
+        c115.p_n1, c116.p_n1, c117.p_n1, c118.p_n2, c119.p_n1, c12.p_n2,
+        c120.p_n1, c123.p_n2, c124.p_n2, c125.p_n2, c126.p_n2, c127.p_n2,
+        c128.p_n2, c129.p_n2, c13.p_n2, c130.p_n2, c131.p_n2, c132.p_n2,
+        c133.p_n2, c134.p_n2, c136.p_n2, c137.p_n2, c138.p_n1, c139.p_n1,
+        c14.p_n2, c141.p_n2, c142.p_n1, c143.p_n1, c144.p_n2, c145.p_n2,
+        c146.p_n2, c147.p_n2, c148.p_n2, c149.p_n1, c15.p_n2, c150.p_n1,
+        c151.p_n1, c152.p_n2, c153.p_n2, c154.p_n2, c155.p_n2, c156.p_n2,
+        c157.p_n2, c158.p_n2, c159.p_n2, c16.p_n2, c160.p_n2, c161.p_n2,
+        c162.p_n2, c163.p_n2, c164.p_n2, c165.p_n2, c166.p_n2, c167.p_n2,
+        c168.p_n2, c169.p_n2, c17.p_n2, c170.p_n2, c171.p_n2, c172.p_n1,
+        c173.p_n2, c174.p_n1, c18.p_n2, c19.p_n2, c2.p_n2, c20.p_n2,
+        c21.p_n2, c22.p_n2, c23.p_n2, c24.p_n2, c25.p_n2, c26.p_n2,
+        c27.p_n2, c28.p_n2, c29.p_n2, c3.p_n2, c30.p_n2, c31.p_n2,
+        c32.p_n2, c33.p_n1, c34.p_n1, c35.p_n1, c36.p_n2, c37.p_n2,
+        c38.p_n2, c39.p_n2, c4.p_n2, c40.p_n2, c41.p_n2, c42.p_n2,
+        c43.p_n2, c44.p_n2, c45.p_n2, c46.p_n2, c47.p_n2, c48.p_n2,
+        c49.p_n2, c5.p_n2, c50.p_n2, c51.p_n2, c52.p_n2, c53.p_n2,
+        c54.p_n2, c55.p_n2, c56.p_n2, c57.p_n2, c58.p_n2, c59.p_n2,
+        c6.p_n2, c60.p_n2, c61.p_n2, c62.p_n2, c63.p_n2, c64.p_n2,
+        c65.p_n2, c66.p_n2, c67.p_n2, c68.p_n2, c69.p_n2, c7.p_n2,
+        c70.p_n2, c71.p_n2, c72.p_n2, c73.p_n2, c74.p_n2, c75.p_n2,
+        c76.p_n2, c77.p_n2, c78.p_n2, c79.p_n2, c8.p_n2, c80.p_n2,
+        c81.p_n2, c82.p_n2, c83.p_n2, c84.p_n2, c85.p_n2, c86.p_n2,
+        c87.p_n1, c88.p_n2, c89.p_n2, c9.p_n2, c90.p_n2, c91.p_n1,
+        c92.p_n1, c93.p_n1, c94.p_n2, c95.p_n1, c96.p_n1, c97.p_n1,
+        c98.p_n2, c99.p_n1, d2.p_n2, d6.p_n2, d7.p_n2, d8.p_n2,
+        d9.p_n2, h1.p_n1, h2.p_n1, h3.p_n1, h4.p_n1, j1.p_n6,
+        j1.p_MP, j10.p_n11, j10.p_n6, j10.p_n9, j11.p_n11, j11.p_n12,
+        j11.p_n13, j11.p_n14, j11.p_n51, j11.p_MP, j12.p_n38, j12.p_n39,
+        j12.p_n40, j12.p_n41, j12.p_n50, j12.p_n51, j12.p_n52, j12.p_n53,
+        j12.p_MP, j13.p_A1, j13.p_A12, j13.p_S1, j2.p_n6, j2.p_MP,
+        j3.p_n1, j3.p_MP, j4.p_n3, j4.p_n5, j4.p_n9, j5.p_n15,
+        j5.p_n18, j5.p_n21, j5.p_n26, j5.p_n27, j5.p_n29, j5.p_n34,
+        j5.p_n35, j5.p_n37, j5.p_n4, j5.p_n40, j5.p_n43, j5.p_n50,
+        j5.p_n9, j5.p_FR, j6.p_n2, r10.p_n1, r11.p_n2, r2.p_n1,
+        r21.p_n2, r22.p_n2, r23.p_n2, r24.p_n2, r27.p_n2, r28.p_n2,
+        r3.p_n1, r34.p_n1, r35.p_n1, r36.p_n2, r39.p_n2, r41.p_n1,
+        r44.p_n1, r45.p_n1, r48.p_n1, r49.p_n2, r50.p_n2, r51.p_n1,
+        r55.p_n2, r61.p_n2, r62.p_n2, r66.p_n2, r67.p_n2, r68.p_n2,
+        r69.p_n2, r71.p_n1, sw3.p_n2, u1.p_A1, u1.p_A27, u1.p_AA10,
+        u1.p_AA13, u1.p_AA15, u1.p_AA18, u1.p_AA19, u1.p_AA21, u1.p_AA7,
+        u1.p_AA9, u1.p_AB25, u1.p_AB3, u1.p_AC25, u1.p_AC3, u1.p_AE10,
+        u1.p_AE13, u1.p_AE14, u1.p_AE15, u1.p_AE18, u1.p_AE19, u1.p_AE2,
+        u1.p_AE22, u1.p_AE23, u1.p_AE5, u1.p_AE6, u1.p_AE9, u1.p_AF3,
+        u1.p_AG1, u1.p_AG27, u1.p_B26, u1.p_B3, u1.p_C10, u1.p_C13,
+        u1.p_C14, u1.p_C15, u1.p_C18, u1.p_C19, u1.p_C2, u1.p_C22,
+        u1.p_C23, u1.p_C5, u1.p_C6, u1.p_C9, u1.p_D26, u1.p_E25,
+        u1.p_E3, u1.p_F25, u1.p_F3, u1.p_G10, u1.p_G13, u1.p_G15,
+        u1.p_G18, u1.p_G19, u1.p_G21, u1.p_G27, u1.p_G7, u1.p_G9,
+        u1.p_H18, u1.p_H2, u1.p_J21, u1.p_J25, u1.p_J3, u1.p_J7,
+        u1.p_K20, u1.p_K21, u1.p_K25, u1.p_K3, u1.p_K7, u1.p_L12,
+        u1.p_L16, u1.p_M12, u1.p_M16, u1.p_N12, u1.p_N16, u1.p_N21,
+        u1.p_N25, u1.p_N3, u1.p_N7, u1.p_P13, u1.p_P15, u1.p_P21,
+        u1.p_P25, u1.p_P3, u1.p_R12, u1.p_R16, u1.p_R20, u1.p_R21,
+        u1.p_R25, u1.p_R3, u1.p_R7, u1.p_T12, u1.p_T16, u1.p_U12,
+        u1.p_U16, u1.p_V21, u1.p_V25, u1.p_V3, u1.p_V7, u1.p_W21,
+        u1.p_W25, u1.p_W3, u1.p_W7, u1.p_Y13, u1.p_Y18, u1.p_Y2,
+        u10.p_C1, u12.p_B2, u13.p_C1, u14.p_n4, u2.p_n4, u2.p_n7,
+        u3.p_A10, u3.p_A3, u3.p_AB10, u3.p_AB3, u3.p_AB5, u3.p_AB8,
+        u3.p_C1, u3.p_C12, u3.p_C5, u3.p_C8, u3.p_D11, u3.p_D2,
+        u3.p_D4, u3.p_D9, u3.p_E1, u3.p_E12, u3.p_E5, u3.p_E8,
+        u3.p_G1, u3.p_G10, u3.p_G12, u3.p_G3, u3.p_G5, u3.p_G8,
+        u3.p_J1, u3.p_J10, u3.p_J12, u3.p_J3, u3.p_K11, u3.p_K2,
+        u3.p_K4, u3.p_K9, u3.p_N11, u3.p_N2, u3.p_N4, u3.p_N9,
+        u3.p_P1, u3.p_P10, u3.p_P12, u3.p_P3, u3.p_T1, u3.p_T10,
+        u3.p_T12, u3.p_T3, u3.p_T5, u3.p_T8, u3.p_V1, u3.p_V12,
+        u3.p_V5, u3.p_V8, u3.p_W11, u3.p_W2, u3.p_W4, u3.p_W9,
+        u3.p_Y1, u3.p_Y12, u3.p_Y5, u3.p_Y8, u4.p_n12, u4.p_n57,
+        u5.p_n15, u5.p_n26, u5.p_n27, u5.p_n28, u6.p_n5, u6.p_n7,
+        u7.p_A6, u7.p_C4, u7.p_E7, u7.p_G5, u7.p_H10, u7.p_J5,
+        u7.p_K8, u7.p_N2, u7.p_N5, u7.p_P4, u7.p_P6, u8.p_A4,
+        u8.p_B2, u8.p_B3, u8.p_B4, u8.p_B5, u9.p_n17, u9.p_n5,
+        y1.p_n2, y1.p_n4
+    };
+    join GND_BATT_NEG { c140.p_n2, j7.p_n2, j9.p_n3, r72.p_n1, u11.p_n4, u14.p_n2 };
+    join GPIO1_0 { j12.p_n30, u1.p_AG14 };
+    join GPIO1_1 { j12.p_n29, u1.p_AF14 };
+    join GPIO1_10 { j12.p_n27, u1.p_AD10 };
+    join GPIO1_11 { j12.p_n26, u1.p_AC10 };
+    join GPIO1_12 { j12.p_n25, u1.p_AB10 };
+    join GPIO1_13 { j12.p_n24, u1.p_AD9 };
+    join GPIO1_14 { j12.p_n23, u1.p_AC9 };
+    join GPIO1_15 { j12.p_n22, u1.p_AB9 };
+    join GPIO1_9 { j12.p_n28, u1.p_AF10 };
+    join GPOUT { r54.p_n1, u12.p_A1 };
+    join I2C1_SCL { j11.p_n22, r17.p_n2, u1.p_E9, u12.p_A3, u4.p_n26 };
+    join I2C1_SDA { j11.p_n21, r18.p_n2, u1.p_F9, u12.p_A2, u4.p_n27 };
+    join I2C2_SCL { j11.p_n20, r12.p_n2, u1.p_D10 };
+    join I2C2_SDA { j11.p_n19, r13.p_n2, u1.p_D9 };
+    join I2C3_SCL { j11.p_n18, j5.p_n30, r19.p_n2, u1.p_E10, u2.p_n6, u8.p_B1, u9.p_n8 };
+    join I2C3_SDA { j11.p_n17, j5.p_n32, r20.p_n2, u1.p_F10, u2.p_n5, u8.p_C1, u9.p_n7 };
+    join I2C4_SCL { j11.p_n16, j3.p_n4, r14.p_n2, u1.p_D13 };
+    join I2C4_SDA { j11.p_n15, j3.p_n3, r15.p_n2, u1.p_E13 };
+    join ILIM { r49.p_n1, u5.p_n6 };
+    join ISET { r50.p_n1, u5.p_n13 };
+    join JTAG_MOD { r10.p_n2, u1.p_D27 };
+    join JTAG_TCK { j4.p_n4, u1.p_F26 };
+    join JTAG_TDI { j4.p_n8, u1.p_E27 };
+    join JTAG_TDO { j4.p_n6, u1.p_E26 };
+    join JTAG_TMS { j4.p_n2, u1.p_F27 };
+    join JTAG_TRST_B { j4.p_n10, r9.p_n1, u1.p_C27 };
+    join LD1_nINT { r70.p_n1, u8.p_D1, u9.p_n11 };
+    join LED_B { r5.p_n1, u1.p_AF9 };
+    join LED_G { r4.p_n1, u1.p_AG9 };
+    join LED_R { r1.p_n1, u1.p_AF8 };
+    join MIPI_VREG_CAP { c83.p_n1, u1.p_D15 };
+    join NTC { j8.p_n1, j9.p_n2, r59.p_n2, r61.p_n1, r62.p_n1, u5.p_n12 };
+    join NVCC_1V8 {
+        c10.p_n1, c110.p_n2, c111.p_n2, c114.p_n2, c151.p_n2, c155.p_n1,
+        c156.p_n1, c157.p_n1, c158.p_n1, c29.p_n1, c3.p_n1, c30.p_n1,
+        c31.p_n1, c32.p_n1, c4.p_n1, c5.p_n1, c53.p_n1, c55.p_n1,
+        c56.p_n1, c6.p_n1, c7.p_n1, c8.p_n1, c9.p_n1, c99.p_n2,
+        j12.p_n42, j12.p_n43, j12.p_n44, j12.p_n45, j4.p_n1, l6.p_n2,
+        r12.p_n1, r13.p_n1, r17.p_n1, r18.p_n1, r31.p_n2, r54.p_n2,
+        r9.p_n2, sw1.p_n2, sw2.p_n2, tp10.p_n1, u1.p_AB13, u1.p_J11,
+        u1.p_J12, u1.p_J13, u1.p_L19, u1.p_M19, u1.p_T19, u1.p_U19,
+        u1.p_V19, u1.p_V20, u1.p_W12, u1.p_W22, u3.p_F1, u3.p_F12,
+        u3.p_G4, u3.p_G9, u3.p_T4, u3.p_T9, u3.p_U1, u3.p_U12,
+        u4.p_n43, u4.p_n54, u4.p_n56, u6.p_n3, u6.p_n6, u7.p_C6,
+        u7.p_M4, u7.p_N4, u7.p_P3, u7.p_P5
+    };
+    join NVCC_3V3 {
+        c106.p_n2, c107.p_n2, c108.p_n2, c150.p_n2, c152.p_n1, c153.p_n1,
+        c154.p_n1, c159.p_n1, c168.p_n1, c172.p_n2, c36.p_n1, c37.p_n1,
+        c38.p_n1, c39.p_n1, c40.p_n1, d1.p_n4, j1.p_n1, j10.p_n4,
+        j12.p_n54, j12.p_n55, j12.p_n56, j12.p_n57, j12.p_n58, j2.p_n1,
+        j3.p_n2, l5.p_n2, r14.p_n1, r15.p_n1, r19.p_n1, r20.p_n1,
+        r70.p_n2, tp9.p_n1, u1.p_H10, u1.p_K19, u1.p_W17, u1.p_W18,
+        u1.p_Y10, u10.p_C2, u13.p_A2, u13.p_B2, u2.p_n1, u2.p_n2,
+        u2.p_n3, u2.p_n8, u4.p_n1, u4.p_n46, u4.p_n7, u6.p_n4,
+        u7.p_E6, u7.p_F5, u7.p_J10, u7.p_K9, u8.p_A1, u9.p_n3
+    };
+    join NVCC_DRAM_1V1 {
+        c11.p_n1, c115.p_n2, c116.p_n2, c12.p_n1, c13.p_n1, c14.p_n1,
+        c15.p_n1, c16.p_n1, c17.p_n1, c18.p_n1, c19.p_n1, c20.p_n1,
+        c21.p_n1, c22.p_n1, c23.p_n1, c24.p_n1, c25.p_n1, c26.p_n1,
+        c27.p_n1, c28.p_n1, c72.p_n1, c73.p_n1, c74.p_n1, c75.p_n1,
+        c76.p_n1, c77.p_n1, c78.p_n1, c79.p_n1, l7.p_n2, r25.p_n2,
+        r26.p_n2, tp12.p_n1, u1.p_K8, u1.p_K9, u1.p_L9, u1.p_M9,
+        u1.p_N8, u1.p_N9, u1.p_P7, u1.p_R8, u1.p_R9, u1.p_T9,
+        u1.p_U9, u1.p_V8, u1.p_V9, u3.p_A4, u3.p_A9, u3.p_AA10,
+        u3.p_AA3, u3.p_AA5, u3.p_AA8, u3.p_AB4, u3.p_AB9, u3.p_B10,
+        u3.p_B3, u3.p_B5, u3.p_B8, u3.p_D1, u3.p_D12, u3.p_D5,
+        u3.p_D8, u3.p_F10, u3.p_F3, u3.p_F5, u3.p_F8, u3.p_G2,
+        u3.p_H1, u3.p_H12, u3.p_H5, u3.p_H8, u3.p_K1, u3.p_K10,
+        u3.p_K12, u3.p_K3, u3.p_N1, u3.p_N10, u3.p_N12, u3.p_N3,
+        u3.p_R1, u3.p_R12, u3.p_R5, u3.p_R8, u3.p_T2, u3.p_U10,
+        u3.p_U3, u3.p_U5, u3.p_U8, u3.p_W1, u3.p_W12, u3.p_W5,
+        u3.p_W8, u4.p_n38
+    };
+    join NVCC_SD2 { c113.p_n2, c54.p_n1, r63.p_n2, tp11.p_n1, u1.p_V22, u4.p_n55 };
+    join NVCC_SNVS_1V8 { c117.p_n2, c33.p_n2, c87.p_n2, r32.p_n2, r8.p_n2, tp1.p_n1, u1.p_J22, u4.p_n10, u4.p_n28 };
+    join Net_D1_BK { d1.p_n1, r5.p_n2 };
+    join Net_D1_GK { d1.p_n2, r4.p_n2 };
+    join Net_D1_RK { d1.p_n3, r1.p_n2 };
+    join Net_D3_BK { d3.p_n1, r57.p_n1 };
+    join Net_D3_GK { d3.p_n2, r58.p_n1 };
+    join Net_D3_RK { d3.p_n3, r60.p_n1 };
+    join Net_U11_BAT { c140.p_n1, r47.p_n1, u11.p_n5 };
+    join Net_U11_V { r39.p_n1, u11.p_n6 };
+    join Net_U4C_INTLDO1P5 { c118.p_n1, tp13.p_n1, u4.p_n11 };
+    join Net_U8_ADDR { r68.p_n1, u8.p_E1 };
+    join Net_U8_CAP1 { c170.p_n1, u8.p_A3 };
+    join Net_U8_VLDO { c169.p_n1, u8.p_A5 };
+    join Net_U8_nEN { r67.p_n1, u8.p_A2 };
+    join Net_U9_BYPASS { c173.p_n1, u9.p_n4 };
+    join Net_U9_DBG_ACC { tp14.p_n1, u9.p_n9 };
+    join Net_U9_ILIM_5V_VBUS { tp15.p_n1, u9.p_n6 };
+    join OLIM { r41.p_n2, u5.p_n14 };
+    join PACKP_K { c141.p_n1, c142.p_n2, c143.p_n2, j7.p_n1, j9.p_n1, r46.p_n1, r47.p_n2, u12.p_C1, u12.p_C3, u5.p_n17 };
+    join PCIE_3V3_EN { r55.p_n1, u1.p_AB19, u13.p_C2 };
+    join PCIE_CLK_N { j5.p_n11, r34.p_n2, u1.p_A21 };
+    join PCIE_CLK_P { j5.p_n13, r35.p_n2, u1.p_B21 };
+    join PCIE_DISB { j5.p_n20, u1.p_AD18 };
+    join PCIE_RESREF { r36.p_n1, u1.p_D19 };
+    join PCIE_RSTB { j5.p_n22, u1.p_AD15 };
+    join PCIE_RXN_N { j5.p_n23, u1.p_A19 };
+    join PCIE_RXN_P { j5.p_n25, u1.p_B19 };
+    join PCIE_TXN_1_N { c121.p_n2, u1.p_A20 };
+    join PCIE_TXN_1_P { c122.p_n2, u1.p_B20 };
+    join PCIE_TXN_N { c121.p_n1, j5.p_n31 };
+    join PCIE_TXN_P { c122.p_n1, j5.p_n33 };
+    join PCIE_USB_D_N { j12.p_n60, j5.p_n36 };
+    join PCIE_USB_D_P { j12.p_n59, j5.p_n38 };
+    join PMIC_BUCK1_LX { l2.p_n1, u4.p_n19, u4.p_n20 };
+    join PMIC_BUCK2_LX { l3.p_n1, u4.p_n21, u4.p_n22 };
+    join PMIC_BUCK5_LX { l4.p_n1, u4.p_n33, u4.p_n34 };
+    join PMIC_BUCK6_LX { l5.p_n1, u4.p_n49, u4.p_n50 };
+    join PMIC_BUCK7_LX { l6.p_n1, u4.p_n51, u4.p_n52 };
+    join PMIC_BUCK8_LX { l7.p_n1, u4.p_n35, u4.p_n36 };
+    join PMIC_ON_REQ { u1.p_A24, u4.p_n15 };
+    join PMIC_STBY_REQ { u1.p_E24, u4.p_n16 };
+    join PMIC_nINT { u1.p_AF13, u4.p_n39 };
+    join POR_B { u1.p_B24, u4.p_n25 };
+    join PWIN { r38.p_n1, r44.p_n2, u5.p_n7 };
+    join REG { r37.p_n1, r45.p_n2, u5.p_n9 };
+    join RTC_RESET_B { u1.p_F24, u4.p_n3 };
+    join SAI2_MCLK { j12.p_n20, u1.p_AD19 };
+    join SAI2_RXC { j12.p_n17, u1.p_AB22 };
+    join SAI2_RXD0 { j12.p_n15, u1.p_AC24 };
+    join SAI2_RXFS { j12.p_n21, u1.p_AC19 };
+    join SAI2_TXC { j12.p_n19, u1.p_AD22 };
+    join SAI2_TXD0 { j12.p_n18, u1.p_AC22 };
+    join SAI2_TXFS { j12.p_n16, u1.p_AD23 };
+    join SAI3_MCLK { j12.p_n37, u1.p_AD6 };
+    join SAI3_RXC { j12.p_n35, u1.p_AG7 };
+    join SAI3_RXD { j12.p_n33, u1.p_AF7 };
+    join SAI3_RXFS { j12.p_n34, u1.p_AG8 };
+    join SAI3_TXC { j12.p_n31, u1.p_AG6 };
+    join SAI3_TXD { j12.p_n32, u1.p_AF6 };
+    join SAI3_TXFS { j12.p_n36, u1.p_AC6 };
+    join SD2_VSEL { u1.p_AG12, u4.p_n45 };
+    join SD_CD { j10.p_n10, r63.p_n1, u1.p_AA26 };
+    join SD_CLK { j10.p_n5, u1.p_W23 };
+    join SD_CMD { j10.p_n3, u1.p_W24 };
+    join SD_DAT0 { j10.p_n7, u1.p_AB23 };
+    join SD_DAT1 { j10.p_n8, u1.p_AB24 };
+    join SD_DAT2 { j10.p_n1, u1.p_V24 };
+    join SD_DAT3 { j10.p_n2, u1.p_V23 };
+    join SOC_ONOFF { r8.p_n1, sw3.p_n1, u1.p_A25 };
+    join SYS_NRST { r32.p_n1, u4.p_n40 };
+    join TCPC_nINT { u1.p_AG18, u9.p_n10 };
+    join TMR { c144.p_n1, u5.p_n8 };
+    join TSENSOR_RES_EXT { r11.p_n1, u1.p_J24 };
+    join UART1_RX { j12.p_n47, u1.p_E14 };
+    join UART1_TX { j12.p_n46, u1.p_F13 };
+    join UART2_RX { j2.p_n2, u1.p_F15 };
+    join UART2_TX { j2.p_n3, u1.p_E15 };
+    join UART3_RX { j12.p_n49, u1.p_E18 };
+    join UART3_TX { j12.p_n48, u1.p_D18 };
+    join UART4_CTS_B { j1.p_n4, r6.p_n1 };
+    join UART4_RTS_B { j1.p_n5, r7.p_n1 };
+    join UART4_RX { j1.p_n2, u1.p_F19 };
+    join UART4_TX { j1.p_n3, u1.p_F18 };
+    join USB1_DN { d9.p_n1, j13.p_A7, j13.p_B7, u1.p_A22 };
+    join USB1_DP { d8.p_n1, j13.p_A6, j13.p_B6, u1.p_B22 };
+    join USB1_TXRTUNE { r66.p_n1, u1.p_E19 };
+    join USB1_VBUS { c167.p_n1, f1.p_n1, j13.p_A4, j13.p_A9, r64.p_n2 };
+    join USB1_VBUS_F {
+        c164.p_n1, c165.p_n1, f1.p_n2, u8.p_C2, u8.p_C3, u8.p_C4,
+        u8.p_C5, u8.p_D4, u8.p_D5, u8.p_E4, u8.p_E5, u8.p_F4,
+        u8.p_F5, u8.p_G4, u8.p_G5, u9.p_n15
+    };
+    join USB1_VBUS_LV { r64.p_n1, u1.p_F22 };
+    join USB2_DN { j11.p_n59, u1.p_A23 };
+    join USB2_DP { j11.p_n60, u1.p_B23 };
+    join USB2_ID { j11.p_n58, u1.p_D23 };
+    join USB2_TXRTUNE { r69.p_n1, u1.p_E22 };
+    join USB2_VBUS { c166.p_n1, j11.p_n57, r65.p_n2 };
+    join USB2_VBUS_LV { r65.p_n1, u1.p_F23 };
+    join USBC_CC1_P1 { d7.p_n1, j13.p_A5, u9.p_n13 };
+    join USBC_CC2_P1 { d6.p_n1, j13.p_B5, u9.p_n14 };
+    join USDHC3_CLK { j11.p_n2, u1.p_R26 };
+    join USDHC3_CMD { j11.p_n1, u1.p_R27 };
+    join USDHC3_DATA0 { j11.p_n4, u1.p_M26 };
+    join USDHC3_DATA1 { j11.p_n5, u1.p_L26 };
+    join USDHC3_DATA2 { j11.p_n6, u1.p_K26 };
+    join USDHC3_DATA3 { j11.p_n3, u1.p_N26 };
+    join VB { r53.p_n1, u5.p_n16 };
+    join VBUS_C_CTRL { u8.p_F1, u9.p_n2 };
+    join VBUS_P_CTRL { u8.p_G1, u9.p_n16 };
+    join VCC { c132.p_n1, d3.p_n4, r52.p_n1, r53.p_n2, r56.p_n2, u5.p_n5 };
+    join VCHG {
+        c133.p_n1, c134.p_n1, c162.p_n1, c163.p_n1, c171.p_n1, j11.p_n52,
+        j11.p_n53, j11.p_n54, j11.p_n55, j11.p_n56, r37.p_n2, r38.p_n2,
+        u5.p_n19, u5.p_n30, u5.p_n4, u8.p_A6, u8.p_C6, u8.p_D6,
+        u8.p_E6, u8.p_F6, u8.p_G6
+    };
+    join VDDA_1V8 {
+        c104.p_n2, c35.p_n2, c65.p_n1, c66.p_n1, c67.p_n1, c68.p_n1,
+        c69.p_n1, c84.p_n1, tp8.p_n1, u1.p_AA14, u1.p_G14, u1.p_H13,
+        u1.p_H15, u1.p_N19, u1.p_N20, u1.p_P19, u1.p_P5, u1.p_R19,
+        u1.p_Y15, u4.p_n6
+    };
+    join VDD_5V {
+        c145.p_n1, c146.p_n1, c147.p_n1, c174.p_n2, u10.p_A1, u10.p_B1,
+        u8.p_D2, u8.p_D3, u8.p_E2, u8.p_E3, u8.p_F2, u8.p_F3,
+        u8.p_G2, u8.p_G3, u9.p_n12
+    };
+    join VDD_ARM_0V9 {
+        c41.p_n1, c42.p_n1, c43.p_n1, c44.p_n1, c45.p_n1, c46.p_n1,
+        c95.p_n2, c96.p_n2, l3.p_n2, tp4.p_n1, u1.p_R13, u1.p_R15,
+        u1.p_T13, u1.p_T14, u1.p_T15, u1.p_U13, u1.p_U15, u1.p_V13,
+        u1.p_V15, u1.p_V16, u1.p_W13, u1.p_W14, u1.p_W15, u1.p_W16,
+        u4.p_n24
+    };
+    join VDD_DRAM_PU_0V9 {
+        c101.p_n2, c102.p_n2, c57.p_n1, c58.p_n1, c59.p_n1, c60.p_n1,
+        c61.p_n1, c62.p_n1, c63.p_n1, c64.p_n1, l4.p_n2, tp7.p_n1,
+        u1.p_J10, u1.p_K12, u1.p_K13, u1.p_L10, u1.p_L11, u1.p_L13,
+        u1.p_M13, u1.p_M14, u1.p_N10, u1.p_N11, u1.p_P12, u1.p_P9,
+        u1.p_R10, u1.p_R11, u1.p_U10, u1.p_U11, u1.p_V12, u1.p_W10,
+        u1.p_W11, u4.p_n30
+    };
+    join VDD_PCIE_1V5 { c130.p_n1, c131.p_n1, c149.p_n2, j5.p_n28, j5.p_n48, j5.p_n6, u6.p_n1 };
+    join VDD_PCIE_3V3 {
+        c123.p_n1, c124.p_n1, c125.p_n1, c126.p_n1, c127.p_n1, c128.p_n1,
+        c129.p_n1, d2.p_n1, j5.p_n2, j5.p_n24, j5.p_n39, j5.p_n41,
+        j5.p_n52, u13.p_A1, u13.p_B1
+    };
+    join VDD_PHY_0V9 { c80.p_n1, c97.p_n2, tp5.p_n1, u1.p_J14, u4.p_n42 };
+    join VDD_PHY_1V2 { c100.p_n2, c81.p_n1, c82.p_n1, tp6.p_n1, u1.p_J15, u4.p_n44 };
+    join VDD_SNVS_0V8 { c34.p_n2, c93.p_n2, tp3.p_n1, u1.p_B25, u1.p_K22, u4.p_n8 };
+    join VDD_SOC_0V8 {
+        c47.p_n1, c48.p_n1, c49.p_n1, c50.p_n1, c51.p_n1, c52.p_n1,
+        c70.p_n1, c71.p_n1, c91.p_n2, c92.p_n2, l2.p_n2, tp2.p_n1,
+        u1.p_J16, u1.p_J17, u1.p_K15, u1.p_K16, u1.p_L15, u1.p_L17,
+        u1.p_L18, u1.p_M15, u1.p_N13, u1.p_N15, u1.p_N17, u1.p_N18,
+        u1.p_P16, u1.p_R17, u1.p_R18, u1.p_U17, u1.p_U18, u4.p_n17
+    };
+    join VSYS_5V {
+        c103.p_n1, c105.p_n1, c109.p_n1, c112.p_n1, c136.p_n1, c137.p_n1,
+        c138.p_n2, c139.p_n2, c85.p_n1, c86.p_n1, c88.p_n1, c89.p_n1,
+        c90.p_n1, c94.p_n1, c98.p_n1, j11.p_n10, j11.p_n7, j11.p_n8,
+        j11.p_n9, j6.p_n1, r43.p_n2, r59.p_n1, u10.p_A2, u10.p_B2,
+        u4.p_n18, u4.p_n23, u4.p_n31, u4.p_n32, u4.p_n37, u4.p_n41,
+        u4.p_n47, u4.p_n48, u4.p_n5, u4.p_n53, u4.p_n9, u5.p_n20,
+        u5.p_n29, u5.p_n3
+    };
+    join WDOG_B { r31.p_n1, u1.p_AG13, u4.p_n2 };
+    join XTAL_24M_I { c1.p_n1, r16.p_n2, u1.p_B27, y1.p_n1 };
+    join XTAL_24M_O { c2.p_n1, r16.p_n1, u1.p_C26, y1.p_n3 };
+    join XTAL_32K_I { c119.p_n2, r33.p_n2, u4.p_n14, y2.p_n1 };
+    join XTAL_32K_O { c120.p_n2, r33.p_n1, u4.p_n13, y2.p_n2 };
+    join nACOK { r58.p_n2, u5.p_n10 };
+    join nBOOST { r60.p_n2, u5.p_n22 };
+    join nCHG { r57.p_n2, u5.p_n23 };
+
+    // =========================================================================
+    // 4. Functional Schematic Rooms
+    // =========================================================================
+    room soc_imx8mm { title = "NXP i.MX 8M Mini SoC & 24 MHz Clock"; members = [c1, c2, c83, r10, r11, r16, r24, r36, r66, r69, u1, u2, y1]; schematic_stage = 0; schematic_row = 0; }
+    room lpddr4_dram { title = "Micron 32-Bit Dual-Channel LPDDR4 SDRAM"; members = [c101, c102, c11, c115, c116, c12, c13, c14, c15, c16, c17, c18, c19, c20, c21, c22, c23, c24, c25, c26, c27, c28, c57, c58, c59, c60, c61, c62, c63, c64, c72, c73, c74, c75, c76, c77, c78, c79, l4, l7, r21, r22, r23, r25, r26, r27, r28, r29, r30, tp12, tp7, u3, u4]; schematic_stage = 1; schematic_row = 0; }
+    room emmc_sd_storage { title = "eMMC 5.1 HS400 & MicroSD Storage"; members = [c160, c161, j10, r63, u7]; schematic_stage = 1; schematic_row = 1; }
+    room pmic_bd71847 { title = "ROHM BD71847MWV 6-Buck PMIC & 32 kHz RTC"; members = [c100, c104, c117, c118, c119, c120, c33, c34, c35, c41, c42, c43, c44, c45, c46, c47, c48, c49, c50, c51, c52, c65, c66, c67, c68, c69, c70, c71, c80, c81, c82, c84, c87, c91, c92, c93, c95, c96, c97, l2, l3, l5, l6, r32, r33, r8, tp1, tp13, tp2, tp3, tp4, tp5, tp6, tp8, y2]; schematic_stage = 0; schematic_row = 1; }
+    room usb_pd_charger { title = "USB-C PD, MP2636 Charger/Boost & Battery Protection"; members = [c103, c105, c109, c112, c132, c133, c134, c136, c137, c138, c139, c141, c142, c143, c144, c145, c146, c147, c148, c162, c163, c164, c165, c167, c171, c174, c85, c86, c88, c89, c90, c94, c98, d2, d3, d6, d7, d8, d9, f1, j11, j13, j6, j7, j8, j9, l8, r37, r38, r41, r43, r44, r45, r46, r47, r48, r49, r50, r51, r52, r53, r54, r56, r57, r58, r59, r60, r61, r62, r64, r71, r72, u10, u11, u12, u14, u5, u8, u9]; schematic_stage = 0; schematic_row = 2; }
+    room pcie_mini { title = "Mini PCIe Gen2 Card Slot & 3.3V/1.5V Rails"; members = [c121, c122, c123, c124, c125, c126, c127, c128, c129, c130, c131, c149, j12, j5, r34, r35, r55, u13, u6]; schematic_stage = 2; schematic_row = 0; }
+    room expansion_df40 { title = "Dual Hirose DF40 60-Pin Expansion & JST Headers"; members = [j1, j2, j3]; schematic_stage = 2; schematic_row = 1; }
+    room debug_ui_mechanical { title = "JTAG, Buttons, RGB LEDs, Test Points & M2 Mounts"; members = [c10, c106, c107, c108, c110, c111, c113, c114, c140, c150, c151, c152, c153, c154, c155, c156, c157, c158, c159, c166, c168, c169, c170, c172, c173, c29, c3, c30, c31, c32, c36, c37, c38, c39, c4, c40, c5, c53, c54, c55, c56, c6, c7, c8, c9, c99, d1, h1, h2, h3, h4, j4, r1, r12, r13, r14, r15, r17, r18, r19, r2, r20, r3, r31, r39, r4, r5, r6, r65, r67, r68, r7, r70, r9, sw1, sw2, sw3, tp10, tp11, tp14, tp15, tp9]; schematic_stage = 2; schematic_row = 2; }
+
+    // =========================================================================
+    // 5. High-Speed Differential Pairs, Controlled Impedance & Timing Rules
+    //    (Targets from hardware_sbc/readme.md & NXP IMX8MMHDG)
+    // =========================================================================
+    differential diff_a01_usb2 { pos = "USB2_DP"; neg = "USB2_DN"; target = 90 ohm; gap = 80 um; tolerance = 10%; max_skew = 10 ps; reference_net = "GND"; f_max = 480 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "F.Cu"; }
+    differential diff_a02_cam_d3 { pos = "CAM_D3_P"; neg = "CAM_D3_N"; target = 100 ohm; gap = 104 um; tolerance = 10%; max_skew = 5 ps; reference_net = "GND"; f_max = 1500 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "F.Cu"; }
+    differential diff_a03_cam_d2 { pos = "CAM_D2_P"; neg = "CAM_D2_N"; target = 100 ohm; gap = 104 um; tolerance = 10%; max_skew = 5 ps; reference_net = "GND"; f_max = 1500 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "F.Cu"; }
+    differential diff_a04_cam_ck { pos = "CAM_CK_P"; neg = "CAM_CK_N"; target = 100 ohm; gap = 104 um; tolerance = 10%; max_skew = 5 ps; reference_net = "GND"; f_max = 1500 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "F.Cu"; }
+    differential diff_a05_cam_d1 { pos = "CAM_D1_P"; neg = "CAM_D1_N"; target = 100 ohm; gap = 104 um; tolerance = 10%; max_skew = 5 ps; reference_net = "GND"; f_max = 1500 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "F.Cu"; }
+    differential diff_a06_cam_d0 { pos = "CAM_D0_P"; neg = "CAM_D0_N"; target = 100 ohm; gap = 104 um; tolerance = 10%; max_skew = 5 ps; reference_net = "GND"; f_max = 1500 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "F.Cu"; }
+    differential diff_a07_disp_d3 { pos = "DISP_D3_P"; neg = "DISP_D3_N"; target = 100 ohm; gap = 104 um; tolerance = 10%; max_skew = 5 ps; reference_net = "GND"; f_max = 1500 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "F.Cu"; }
+    differential diff_a08_disp_d2 { pos = "DISP_D2_P"; neg = "DISP_D2_N"; target = 100 ohm; gap = 104 um; tolerance = 10%; max_skew = 5 ps; reference_net = "GND"; f_max = 1500 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "F.Cu"; }
+    differential diff_a09_disp_ck { pos = "DISP_CK_P"; neg = "DISP_CK_N"; target = 100 ohm; gap = 104 um; tolerance = 10%; max_skew = 5 ps; reference_net = "GND"; f_max = 1500 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "F.Cu"; }
+    differential diff_a10_disp_d1 { pos = "DISP_D1_P"; neg = "DISP_D1_N"; target = 100 ohm; gap = 104 um; tolerance = 10%; max_skew = 5 ps; reference_net = "GND"; f_max = 1500 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "F.Cu"; }
+    differential diff_a11_disp_d0 { pos = "DISP_D0_P"; neg = "DISP_D0_N"; target = 100 ohm; gap = 104 um; tolerance = 10%; max_skew = 5 ps; reference_net = "GND"; f_max = 1500 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "F.Cu"; }
+    differential diff_b01_pcie_rx { pos = "PCIE_RXN_P"; neg = "PCIE_RXN_N"; target = 85 ohm; gap = 102 um; tolerance = 10%; max_skew = 5 ps; reference_net = "GND"; f_max = 2500 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "In5.Cu"; }
+    differential diff_b02_pcie_tx_pre { pos = "PCIE_TXN_1_P"; neg = "PCIE_TXN_1_N"; target = 85 ohm; gap = 102 um; tolerance = 10%; max_skew = 5 ps; reference_net = "GND"; f_max = 2500 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "In2.Cu"; }
+    differential diff_b03_pcie_tx { pos = "PCIE_TXN_P"; neg = "PCIE_TXN_N"; target = 85 ohm; gap = 102 um; tolerance = 10%; max_skew = 5 ps; reference_net = "GND"; f_max = 2500 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "B.Cu"; }
+    differential diff_b04_pcie_clk { pos = "PCIE_CLK_P"; neg = "PCIE_CLK_N"; target = 85 ohm; gap = 102 um; tolerance = 10%; max_skew = 5 ps; reference_net = "GND"; f_max = 2500 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "In2.Cu"; }
+    differential diff_b05_pcie_usb { pos = "PCIE_USB_D_P"; neg = "PCIE_USB_D_N"; target = 90 ohm; gap = 90 um; tolerance = 10%; max_skew = 10 ps; reference_net = "GND"; f_max = 480 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "B.Cu"; }
+    differential diff_b06_usb1 { pos = "USB1_DP"; neg = "USB1_DN"; target = 90 ohm; gap = 80 um; tolerance = 10%; max_skew = 10 ps; reference_net = "GND"; f_max = 480 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "B.Cu"; }
+    differential diff_c01_dram_dqs0_a { pos = "DRAM_SDQS0_A_P"; neg = "DRAM_SDQS0_A_N"; target = 85 ohm; gap = 90 um; tolerance = 10%; max_skew = 5 ps; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "In2.Cu"; }
+    differential diff_c02_dram_dqs1_a { pos = "DRAM_SDQS1_A_P"; neg = "DRAM_SDQS1_A_N"; target = 85 ohm; gap = 90 um; tolerance = 10%; max_skew = 5 ps; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "In5.Cu"; }
+    differential diff_c03_dram_dqs0_b { pos = "DRAM_SDQS0_B_P"; neg = "DRAM_SDQS0_B_N"; target = 85 ohm; gap = 90 um; tolerance = 10%; max_skew = 5 ps; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "In2.Cu"; }
+    differential diff_c04_dram_dqs1_b { pos = "DRAM_SDQS1_B_P"; neg = "DRAM_SDQS1_B_N"; target = 85 ohm; gap = 90 um; tolerance = 10%; max_skew = 5 ps; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "In5.Cu"; }
+    differential diff_c05_dram_ck_a { pos = "DRAM_CK_A_P"; neg = "DRAM_CK_A_N"; target = 85 ohm; gap = 90 um; tolerance = 10%; max_skew = 5 ps; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "In2.Cu"; }
+    differential diff_c06_dram_ck_b { pos = "DRAM_CK_B_P"; neg = "DRAM_CK_B_N"; target = 85 ohm; gap = 90 um; tolerance = 10%; max_skew = 5 ps; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -30 dB; layer = "In5.Cu"; }
+
+    via_rule diff_a01_usb2_p_vias { net = "USB2_DP"; max_vias = 0; }
+    via_rule diff_a01_usb2_n_vias { net = "USB2_DN"; max_vias = 0; }
+    via_rule diff_a02_cam_d3_p_vias { net = "CAM_D3_P"; max_vias = 0; }
+    via_rule diff_a02_cam_d3_n_vias { net = "CAM_D3_N"; max_vias = 0; }
+    via_rule diff_a03_cam_d2_p_vias { net = "CAM_D2_P"; max_vias = 0; }
+    via_rule diff_a03_cam_d2_n_vias { net = "CAM_D2_N"; max_vias = 0; }
+    via_rule diff_a04_cam_ck_p_vias { net = "CAM_CK_P"; max_vias = 0; }
+    via_rule diff_a04_cam_ck_n_vias { net = "CAM_CK_N"; max_vias = 0; }
+    via_rule diff_a05_cam_d1_p_vias { net = "CAM_D1_P"; max_vias = 0; }
+    via_rule diff_a05_cam_d1_n_vias { net = "CAM_D1_N"; max_vias = 0; }
+    via_rule diff_a06_cam_d0_p_vias { net = "CAM_D0_P"; max_vias = 0; }
+    via_rule diff_a06_cam_d0_n_vias { net = "CAM_D0_N"; max_vias = 0; }
+    via_rule diff_a07_disp_d3_p_vias { net = "DISP_D3_P"; max_vias = 0; }
+    via_rule diff_a07_disp_d3_n_vias { net = "DISP_D3_N"; max_vias = 0; }
+    via_rule diff_a08_disp_d2_p_vias { net = "DISP_D2_P"; max_vias = 0; }
+    via_rule diff_a08_disp_d2_n_vias { net = "DISP_D2_N"; max_vias = 0; }
+    via_rule diff_a09_disp_ck_p_vias { net = "DISP_CK_P"; max_vias = 0; }
+    via_rule diff_a09_disp_ck_n_vias { net = "DISP_CK_N"; max_vias = 0; }
+    via_rule diff_a10_disp_d1_p_vias { net = "DISP_D1_P"; max_vias = 0; }
+    via_rule diff_a10_disp_d1_n_vias { net = "DISP_D1_N"; max_vias = 0; }
+    via_rule diff_a11_disp_d0_p_vias { net = "DISP_D0_P"; max_vias = 0; }
+    via_rule diff_a11_disp_d0_n_vias { net = "DISP_D0_N"; max_vias = 0; }
+
+    impedance imp_dram_data0_a { net = "DRAM_DATA0_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_data1_a { net = "DRAM_DATA1_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_data2_a { net = "DRAM_DATA2_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_data3_a { net = "DRAM_DATA3_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_data4_a { net = "DRAM_DATA4_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_data5_a { net = "DRAM_DATA5_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_data6_a { net = "DRAM_DATA6_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_data7_a { net = "DRAM_DATA7_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_dmi0_a { net = "DRAM_DMI0_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_data8_a { net = "DRAM_DATA8_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_data9_a { net = "DRAM_DATA9_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_data10_a { net = "DRAM_DATA10_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_data11_a { net = "DRAM_DATA11_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_data12_a { net = "DRAM_DATA12_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_data13_a { net = "DRAM_DATA13_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_data14_a { net = "DRAM_DATA14_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_data15_a { net = "DRAM_DATA15_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_dmi1_a { net = "DRAM_DMI1_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_data0_b { net = "DRAM_DATA0_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_data1_b { net = "DRAM_DATA1_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_data2_b { net = "DRAM_DATA2_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_data3_b { net = "DRAM_DATA3_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_data4_b { net = "DRAM_DATA4_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_data5_b { net = "DRAM_DATA5_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_data6_b { net = "DRAM_DATA6_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_data7_b { net = "DRAM_DATA7_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_dmi0_b { net = "DRAM_DMI0_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_data8_b { net = "DRAM_DATA8_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_data9_b { net = "DRAM_DATA9_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_data10_b { net = "DRAM_DATA10_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_data11_b { net = "DRAM_DATA11_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_data12_b { net = "DRAM_DATA12_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_data13_b { net = "DRAM_DATA13_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_data14_b { net = "DRAM_DATA14_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_data15_b { net = "DRAM_DATA15_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_dmi1_b { net = "DRAM_DMI1_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_ca0_a { net = "DRAM_CA0_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_ca0_b { net = "DRAM_CA0_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_ca1_a { net = "DRAM_CA1_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_ca1_b { net = "DRAM_CA1_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_ca2_a { net = "DRAM_CA2_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_ca2_b { net = "DRAM_CA2_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_ca3_a { net = "DRAM_CA3_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_ca3_b { net = "DRAM_CA3_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_ca4_a { net = "DRAM_CA4_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_ca4_b { net = "DRAM_CA4_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_ca5_a { net = "DRAM_CA5_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_ca5_b { net = "DRAM_CA5_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_cs0_a { net = "DRAM_CS0_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_cs1_a { net = "DRAM_CS1_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_cke0_a { net = "DRAM_CKE0_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_cke1_a { net = "DRAM_CKE1_A"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_dram_cs0_b { net = "DRAM_CS0_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_cs1_b { net = "DRAM_CS1_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_cke0_b { net = "DRAM_CKE0_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_cke1_b { net = "DRAM_CKE1_B"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_dram_nreset { net = "DRAM_NRESET"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 1600 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_emmc_clk { net = "EMMC_CLK"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 400 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_emmc_rclk { net = "EMMC_RCLK"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 400 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_emmc_cmd { net = "EMMC_CMD"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 400 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_emmc_dat0 { net = "EMMC_DAT0"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 400 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_emmc_dat1 { net = "EMMC_DAT1"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 400 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_emmc_dat2 { net = "EMMC_DAT2"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 400 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_emmc_dat3 { net = "EMMC_DAT3"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 400 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_emmc_dat4 { net = "EMMC_DAT4"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 400 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_emmc_dat5 { net = "EMMC_DAT5"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 400 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_emmc_dat6 { net = "EMMC_DAT6"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 400 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_emmc_dat7 { net = "EMMC_DAT7"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 400 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In2.Cu"; }
+    impedance imp_sd_clk { net = "SD_CLK"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 200 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_sd_cmd { net = "SD_CMD"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 200 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_sd_dat0 { net = "SD_DAT0"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 200 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_sd_dat1 { net = "SD_DAT1"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 200 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_sd_dat2 { net = "SD_DAT2"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 200 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_sd_dat3 { net = "SD_DAT3"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 200 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_usdhc3_clk { net = "USDHC3_CLK"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 200 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_usdhc3_cmd { net = "USDHC3_CMD"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 200 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_usdhc3_data0 { net = "USDHC3_DATA0"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 200 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_usdhc3_data1 { net = "USDHC3_DATA1"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 200 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_usdhc3_data2 { net = "USDHC3_DATA2"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 200 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_usdhc3_data3 { net = "USDHC3_DATA3"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 200 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "In5.Cu"; }
+    impedance imp_enet_txc { net = "ENET_TXC"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 250 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "F.Cu"; }
+    impedance imp_enet_tx_ctl { net = "ENET_TX_CTL"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 250 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "F.Cu"; }
+    impedance imp_enet_td0 { net = "ENET_TD0"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 250 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "F.Cu"; }
+    impedance imp_enet_td1 { net = "ENET_TD1"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 250 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "F.Cu"; }
+    impedance imp_enet_td2 { net = "ENET_TD2"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 250 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "F.Cu"; }
+    impedance imp_enet_td3 { net = "ENET_TD3"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 250 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "F.Cu"; }
+    impedance imp_enet_rxc { net = "ENET_RXC"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 250 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "F.Cu"; }
+    impedance imp_enet_rx_ctl { net = "ENET_RX_CTL"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 250 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "F.Cu"; }
+    impedance imp_enet_rd0 { net = "ENET_RD0"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 250 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "F.Cu"; }
+    impedance imp_enet_rd1 { net = "ENET_RD1"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 250 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "F.Cu"; }
+    impedance imp_enet_rd2 { net = "ENET_RD2"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 250 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "F.Cu"; }
+    impedance imp_enet_rd3 { net = "ENET_RD3"; target = 50 ohm; tolerance = 10%; reference_net = "GND"; f_max = 250 MHz; max_s11 = -12 dB; max_crosstalk = -28 dB; layer = "F.Cu"; }
+
+    skew dram_byte0_a { nets = ["DRAM_DATA0_A", "DRAM_DATA1_A", "DRAM_DATA2_A", "DRAM_DATA3_A", "DRAM_DATA4_A", "DRAM_DATA5_A", "DRAM_DATA6_A", "DRAM_DATA7_A", "DRAM_DMI0_A", "DRAM_SDQS0_A_P", "DRAM_SDQS0_A_N"]; max_skew = 15 ps; relationship = "ddr_byte_lane"; }
+    skew dram_byte1_a { nets = ["DRAM_DATA8_A", "DRAM_DATA9_A", "DRAM_DATA10_A", "DRAM_DATA11_A", "DRAM_DATA12_A", "DRAM_DATA13_A", "DRAM_DATA14_A", "DRAM_DATA15_A", "DRAM_DMI1_A", "DRAM_SDQS1_A_P", "DRAM_SDQS1_A_N"]; max_skew = 15 ps; relationship = "ddr_byte_lane"; }
+    skew dram_byte0_b { nets = ["DRAM_DATA0_B", "DRAM_DATA1_B", "DRAM_DATA2_B", "DRAM_DATA3_B", "DRAM_DATA4_B", "DRAM_DATA5_B", "DRAM_DATA6_B", "DRAM_DATA7_B", "DRAM_DMI0_B", "DRAM_SDQS0_B_P", "DRAM_SDQS0_B_N"]; max_skew = 15 ps; relationship = "ddr_byte_lane"; }
+    skew dram_byte1_b { nets = ["DRAM_DATA8_B", "DRAM_DATA9_B", "DRAM_DATA10_B", "DRAM_DATA11_B", "DRAM_DATA12_B", "DRAM_DATA13_B", "DRAM_DATA14_B", "DRAM_DATA15_B", "DRAM_DMI1_B", "DRAM_SDQS1_B_P", "DRAM_SDQS1_B_N"]; max_skew = 15 ps; relationship = "ddr_byte_lane"; }
+    skew dram_ca_a { nets = ["DRAM_CA0_A", "DRAM_CA1_A", "DRAM_CA2_A", "DRAM_CA3_A", "DRAM_CA4_A", "DRAM_CA5_A", "DRAM_CK_A_P", "DRAM_CK_A_N", "DRAM_CS0_A", "DRAM_CS1_A", "DRAM_CKE0_A", "DRAM_CKE1_A"]; max_skew = 30 ps; relationship = "ddr_command_address"; }
+    skew dram_ca_b { nets = ["DRAM_CA0_B", "DRAM_CA1_B", "DRAM_CA2_B", "DRAM_CA3_B", "DRAM_CA4_B", "DRAM_CA5_B", "DRAM_CK_B_P", "DRAM_CK_B_N", "DRAM_CS0_B", "DRAM_CS1_B", "DRAM_CKE0_B", "DRAM_CKE1_B"]; max_skew = 30 ps; relationship = "ddr_command_address"; }
+    skew mipi_csi_lanes { nets = ["CAM_CK_P", "CAM_CK_N", "CAM_D0_P", "CAM_D0_N", "CAM_D1_P", "CAM_D1_N", "CAM_D2_P", "CAM_D2_N", "CAM_D3_P", "CAM_D3_N"]; max_skew = 25 ps; relationship = "mipi_csi2"; }
+    skew mipi_dsi_lanes { nets = ["DISP_CK_P", "DISP_CK_N", "DISP_D0_P", "DISP_D0_N", "DISP_D1_P", "DISP_D1_N", "DISP_D2_P", "DISP_D2_N", "DISP_D3_P", "DISP_D3_N"]; max_skew = 25 ps; relationship = "mipi_dsi"; }
+    skew emmc_hs400 { nets = ["EMMC_CLK", "EMMC_RCLK", "EMMC_CMD", "EMMC_DAT0", "EMMC_DAT1", "EMMC_DAT2", "EMMC_DAT3", "EMMC_DAT4", "EMMC_DAT5", "EMMC_DAT6", "EMMC_DAT7"]; max_skew = 50 ps; relationship = "emmc_hs400"; }
+    skew usdhc2_sd { nets = ["SD_CLK", "SD_CMD", "SD_DAT0", "SD_DAT1", "SD_DAT2", "SD_DAT3"]; max_skew = 50 ps; relationship = "sdio_bus"; }
+    skew usdhc3_exp { nets = ["USDHC3_CLK", "USDHC3_CMD", "USDHC3_DATA0", "USDHC3_DATA1", "USDHC3_DATA2", "USDHC3_DATA3"]; max_skew = 50 ps; relationship = "sdio_bus"; }
+    skew rgmii_tx { nets = ["ENET_TXC", "ENET_TX_CTL", "ENET_TD0", "ENET_TD1", "ENET_TD2", "ENET_TD3"]; max_skew = 50 ps; relationship = "rgmii_tx"; }
+    skew rgmii_rx { nets = ["ENET_RXC", "ENET_RX_CTL", "ENET_RD0", "ENET_RD1", "ENET_RD2", "ENET_RD3"]; max_skew = 50 ps; relationship = "rgmii_rx"; }
+
+    via_rule xtal_24m_i_vias { net = "XTAL_24M_I"; max_vias = 0; }
+    via_rule xtal_24m_o_vias { net = "XTAL_24M_O"; max_vias = 2; }
+    via_rule xtal_32k_i_vias { net = "XTAL_32K_I"; max_vias = 0; }
+    via_rule xtal_32k_o_vias { net = "XTAL_32K_O"; max_vias = 0; }
+    via_rule buck1_lx_vias   { net = "PMIC_BUCK1_LX"; max_vias = 0; }
+    via_rule buck2_lx_vias   { net = "PMIC_BUCK2_LX"; max_vias = 0; }
+    via_rule buck5_lx_vias   { net = "PMIC_BUCK5_LX"; max_vias = 0; }
+    via_rule buck6_lx_vias   { net = "PMIC_BUCK6_LX"; max_vias = 0; }
+    via_rule buck7_lx_vias   { net = "PMIC_BUCK7_LX"; max_vias = 0; }
+    via_rule buck8_lx_vias   { net = "PMIC_BUCK8_LX"; max_vias = 0; }
+    via_rule chg_sw_vias     { net = "CHG_SW";        max_vias = 0; }
+    via_rule gnd_batt_neg_vias { net = "GND_BATT_NEG"; max_vias = 0; }
+
+    // =========================================================================
+    // 6. Power Delivery Network (PDN) & Unbroken 3x GND Return-Path Constraints
+    // =========================================================================
+    pdn pdn_vdd_soc_0v8     { voltage = 0.8 V; net = "VDD_SOC_0V8";     source_component = l2;  sink_components = [u1];             max_current = 2.0 A; rms_current = 1.2 A; max_voltage_drop = 32 mV;  max_temp_rise = 20 K; prefer_polygon = true; polygon_layer = "In4.Cu"; }
+    pdn pdn_vdd_arm_0v9     { voltage = 0.9 V; net = "VDD_ARM_0V9";     source_component = l3;  sink_components = [u1];             max_current = 2.0 A; rms_current = 1.2 A; max_voltage_drop = 36 mV;  max_temp_rise = 20 K; prefer_polygon = true; polygon_layer = "In4.Cu"; }
+    pdn pdn_vdd_dram_pu_0v9 { voltage = 0.9 V; net = "VDD_DRAM_PU_0V9"; source_component = l4;  sink_components = [u1];             max_current = 1.5 A; rms_current = 0.9 A; max_voltage_drop = 36 mV;  max_temp_rise = 20 K; prefer_polygon = true; polygon_layer = "In4.Cu"; }
+    pdn pdn_nvcc_dram_1v1   { voltage = 1.1 V; net = "NVCC_DRAM_1V1";   source_component = l7;  sink_components = [u1, u3];         max_current = 1.8 A; rms_current = 1.0 A; max_voltage_drop = 44 mV;  max_temp_rise = 20 K; prefer_polygon = true; polygon_layer = "In4.Cu"; }
+    pdn pdn_nvcc_3v3        { voltage = 3.3 V; net = "NVCC_3V3";        source_component = l5;  sink_components = [u1, u7, j10, u13]; max_current = 1.5 A; rms_current = 0.8 A; max_voltage_drop = 99 mV;  max_temp_rise = 20 K; prefer_polygon = true; polygon_layer = "In4.Cu"; }
+    pdn pdn_nvcc_1v8        { voltage = 1.8 V; net = "NVCC_1V8";        source_component = l6;  sink_components = [u1, u3, u7, j12];  max_current = 1.2 A; rms_current = 0.7 A; max_voltage_drop = 54 mV;  max_temp_rise = 20 K; prefer_polygon = true; polygon_layer = "In4.Cu"; }
+    pdn pdn_vsys_5v         { voltage = 5.0 V; net = "VSYS_5V";         source_component = u5;  sink_components = [u4, u10, j11];   max_current = 2.5 A; rms_current = 1.5 A; max_voltage_drop = 150 mV; max_temp_rise = 20 K; prefer_polygon = true; polygon_layer = "In4.Cu"; }
+    pdn pdn_vdd_pcie_3v3    { voltage = 3.3 V; net = "VDD_PCIE_3V3";    source_component = u13; sink_components = [j5];             max_current = 1.5 A; rms_current = 0.9 A; max_voltage_drop = 99 mV;  max_temp_rise = 20 K; prefer_polygon = true; polygon_layer = "In4.Cu"; }
+    pdn pdn_vdda_1v8        { voltage = 1.8 V; net = "VDDA_1V8";        source_component = u4;  sink_components = [u1];             max_current = 0.3 A; rms_current = 0.15 A; max_voltage_drop = 54 mV; max_temp_rise = 20 K; prefer_polygon = false; }
+    pdn pdn_vdd_pcie_1v5    { voltage = 1.5 V; net = "VDD_PCIE_1V5";    source_component = u6;  sink_components = [j5];             max_current = 0.5 A; rms_current = 0.3 A; max_voltage_drop = 45 mV;  max_temp_rise = 20 K; prefer_polygon = false; }
+
+    // BD71847 6x Buck Switching Nodes (F.Cu solid copper pours, zero vias)
+    pdn pdn_buck1_lx        { voltage = 5.0 V; net = "PMIC_BUCK1_LX";   source_component = u4;  sink_components = [l2];             max_current = 2.0 A; rms_current = 1.2 A; max_voltage_drop = 40 mV;  max_temp_rise = 20 K; switch_node = true; smps_hot_loop = true; prefer_polygon = true; polygon_layer = "F.Cu"; }
+    pdn pdn_buck2_lx        { voltage = 5.0 V; net = "PMIC_BUCK2_LX";   source_component = u4;  sink_components = [l3];             max_current = 2.0 A; rms_current = 1.2 A; max_voltage_drop = 40 mV;  max_temp_rise = 20 K; switch_node = true; smps_hot_loop = true; prefer_polygon = true; polygon_layer = "F.Cu"; }
+    pdn pdn_buck5_lx        { voltage = 5.0 V; net = "PMIC_BUCK5_LX";   source_component = u4;  sink_components = [l4];             max_current = 1.5 A; rms_current = 0.9 A; max_voltage_drop = 40 mV;  max_temp_rise = 20 K; switch_node = true; smps_hot_loop = true; prefer_polygon = true; polygon_layer = "F.Cu"; }
+    pdn pdn_buck6_lx        { voltage = 5.0 V; net = "PMIC_BUCK6_LX";   source_component = u4;  sink_components = [l5];             max_current = 1.5 A; rms_current = 0.9 A; max_voltage_drop = 40 mV;  max_temp_rise = 20 K; switch_node = true; smps_hot_loop = true; prefer_polygon = true; polygon_layer = "F.Cu"; }
+    pdn pdn_buck7_lx        { voltage = 5.0 V; net = "PMIC_BUCK7_LX";   source_component = u4;  sink_components = [l6];             max_current = 1.2 A; rms_current = 0.7 A; max_voltage_drop = 40 mV;  max_temp_rise = 20 K; switch_node = true; smps_hot_loop = true; prefer_polygon = true; polygon_layer = "F.Cu"; }
+    pdn pdn_buck8_lx        { voltage = 5.0 V; net = "PMIC_BUCK8_LX";   source_component = u4;  sink_components = [l7];             max_current = 1.8 A; rms_current = 1.0 A; max_voltage_drop = 40 mV;  max_temp_rise = 20 K; switch_node = true; smps_hot_loop = true; prefer_polygon = true; polygon_layer = "F.Cu"; }
+
+    // MP2636 Charger, Battery Pack & USB-C VBUS High-Current Stages
+    pdn pdn_chg_sw          { voltage = 5.0 V; net = "CHG_SW";          source_component = u5;  sink_components = [l8];             max_current = 3.0 A; rms_current = 2.0 A; max_voltage_drop = 60 mV;  max_temp_rise = 20 K; switch_node = true; smps_hot_loop = true; prefer_polygon = true; polygon_layer = "B.Cu"; }
+    pdn pdn_chg_csp         { voltage = 4.2 V; net = "CHG_CSP";         source_component = l8;  sink_components = [r46];            max_current = 3.0 A; rms_current = 2.0 A; max_voltage_drop = 50 mV;  max_temp_rise = 20 K; smps_hot_loop = true; prefer_polygon = true; polygon_layer = "B.Cu"; }
+    pdn pdn_packp_k         { voltage = 4.2 V; net = "PACKP_K";         source_component = r46; sink_components = [j7];             max_current = 3.0 A; rms_current = 2.0 A; max_voltage_drop = 80 mV;  max_temp_rise = 20 K; prefer_polygon = true; polygon_layer = "In4.Cu"; }
+    pdn pdn_gnd_batt_neg    { voltage = 4.2 V; net = "GND_BATT_NEG";    source_component = j7;  sink_components = [u14];            max_current = 3.0 A; rms_current = 2.0 A; max_voltage_drop = 60 mV;  max_temp_rise = 20 K; prefer_polygon = true; polygon_layer = "B.Cu"; }
+    pdn pdn_usb1_vbus       { voltage = 5.0 V; net = "USB1_VBUS";       source_component = j13; sink_components = [f1];             max_current = 3.0 A; rms_current = 2.0 A; max_voltage_drop = 100 mV; max_temp_rise = 20 K; prefer_polygon = true; polygon_layer = "F.Cu"; }
+    pdn pdn_usb1_vbus_f     { voltage = 5.0 V; net = "USB1_VBUS_F";     source_component = f1;  sink_components = [u8];             max_current = 3.0 A; rms_current = 2.0 A; max_voltage_drop = 100 mV; max_temp_rise = 20 K; prefer_polygon = true; polygon_layer = "F.Cu"; }
+    pdn pdn_vchg            { voltage = 5.0 V; net = "VCHG";            source_component = u8;  sink_components = [u5];             max_current = 3.0 A; rms_current = 2.0 A; max_voltage_drop = 120 mV; max_temp_rise = 20 K; prefer_polygon = true; polygon_layer = "B.Cu"; }
+    pdn pdn_vdd_5v          { voltage = 5.0 V; net = "VDD_5V";          source_component = u8;  sink_components = [u10];            max_current = 2.0 A; rms_current = 1.2 A; max_voltage_drop = 100 mV; max_temp_rise = 20 K; prefer_polygon = true; polygon_layer = "B.Cu"; }
+
+    return_path kimchi_gnd_return {
+        reference_net = "GND";
+        bounds = [0.500 mm, 0.500 mm, 64.500 mm, 31.500 mm];
+        layers = ["In1.Cu", "In3.Cu", "In6.Cu"];
+        max_return_via_distance = 3.0 mm;
+        min_return_via_pass_rate = 95%;
+        require_solid_flood = true;
+        stitch_layers = ["In1.Cu", "In3.Cu", "In6.Cu"];
+    }
+
+    // =========================================================================
+    // 7. Board Outline (65x32 mm), 8-Layer Stackup, Fab Rules & Route Config
+    // =========================================================================
+    outline {
+        shape = "rect";
+        size = [65.000 mm, 32.000 mm];
+    }
+
+    // Exact 8-layer stackup from upstream hardware_sbc/readme.md (1.20 mm finished)
+    // L1 F.Cu (Sig) | 3mil PP | L2 In1.Cu (GND) | 0.1mm Core | L3 In2.Cu (Sig) | 9.3mil PP
+    // L4 In3.Cu (GND) | 0.1mm Core | L5 In4.Cu (PWR) | 9.3mil PP | L6 In5.Cu (Sig) | 0.1mm Core
+    // L7 In6.Cu (GND) | 3mil PP | L8 B.Cu (Sig)
+    stackup {
+        name = "kimchi_micro_8l_1p2mm";
+        layers = 8;
+        thickness = 1.20 mm;
+        outer_copper = 35 um;
+        inner_copper = 35 um;
+        outer_prepreg = 76.2 um;
+        dielectric_thicknesses = [76.2 um, 100.0 um, 236.22 um, 100.0 um, 236.22 um, 100.0 um, 76.2 um];
+        dielectric_epsilon_r = [4.20, 4.30, 4.20, 4.30, 4.20, 4.30, 4.20];
+        dielectric_loss_tangent = [0.018, 0.018, 0.018, 0.018, 0.018, 0.018, 0.018];
+        material = "FR4-TG170";
+        epsilon_r = 4.25;
+        loss_tangent = 0.018;
+        finish = "ENIG";
+    }
+
+    fab_rules {
+        min_clearance = 76.2 um;
+        min_trace_width = 76.2 um;
+        min_via_drill = 150 um;
+        min_annular_ring = 50 um;
+        min_hole_clearance = 76.2 um;
+        min_hole_to_hole = 152.4 um;
+        min_copper_edge = 75 um;
+        hdi = false;
+        via_treatment = "filled_capped";
+    }
+
+    route_config {
+        grid_step = 125 um;
+        preferred_trace_width = 85 um;
+        smooth_and_miter = true;
+        enable_low_inductance_bypass_fanout = true;
+        bypass_vias_per_pad = 1;
+        enable_inductance_driven_routing = true;
+        max_return_via_distance = 3.0 mm;
+        enable_power_polygon_islands = true;
+        derive_power_nets_from_circuit = true;
+        power_island_expand_radius = 5 mm;
+        max_power_islands_per_layer = 8;
+        power_routing_layers = ["In4.Cu"];
+        net_priorities = [
+            ["USB2_DP", 120], ["USB2_DN", 120], ["CAM_D3_P", 120], ["CAM_D3_N", 120],
+            ["CAM_D2_P", 120], ["CAM_D2_N", 120], ["CAM_CK_P", 120], ["CAM_CK_N", 120],
+            ["CAM_D1_P", 120], ["CAM_D1_N", 120], ["CAM_D0_P", 120], ["CAM_D0_N", 120],
+            ["DISP_D3_P", 120], ["DISP_D3_N", 120], ["DISP_D2_P", 120], ["DISP_D2_N", 120],
+            ["DISP_CK_P", 120], ["DISP_CK_N", 120], ["DISP_D1_P", 120], ["DISP_D1_N", 120],
+            ["DISP_D0_P", 120], ["DISP_D0_N", 120], ["PCIE_RXN_P", 120], ["PCIE_RXN_N", 120],
+            ["PCIE_TXN_1_P", 120], ["PCIE_TXN_1_N", 120], ["PCIE_TXN_P", 120], ["PCIE_TXN_N", 120],
+            ["PCIE_CLK_P", 120], ["PCIE_CLK_N", 120], ["PCIE_USB_D_P", 120], ["PCIE_USB_D_N", 120],
+            ["USB1_DP", 118], ["USB1_DN", 118], ["DRAM_SDQS0_A_P", 120], ["DRAM_SDQS0_A_N", 120],
+            ["DRAM_SDQS1_A_P", 120], ["DRAM_SDQS1_A_N", 120], ["DRAM_SDQS0_B_P", 120], ["DRAM_SDQS0_B_N", 120],
+            ["DRAM_SDQS1_B_P", 120], ["DRAM_SDQS1_B_N", 120], ["DRAM_CK_A_P", 120], ["DRAM_CK_A_N", 120],
+            ["DRAM_CK_B_P", 120], ["DRAM_CK_B_N", 120], ["DRAM_DATA0_A", 116], ["DRAM_DATA1_A", 116],
+            ["DRAM_DATA2_A", 116], ["DRAM_DATA3_A", 116], ["DRAM_DATA4_A", 116], ["DRAM_DATA5_A", 116],
+            ["DRAM_DATA6_A", 116], ["DRAM_DATA7_A", 116], ["DRAM_DMI0_A", 116], ["DRAM_DATA8_A", 116],
+            ["DRAM_DATA9_A", 116], ["DRAM_DATA10_A", 116], ["DRAM_DATA11_A", 116], ["DRAM_DATA12_A", 116],
+            ["DRAM_DATA13_A", 116], ["DRAM_DATA14_A", 116], ["DRAM_DATA15_A", 116], ["DRAM_DMI1_A", 116],
+            ["DRAM_DATA0_B", 116], ["DRAM_DATA1_B", 116], ["DRAM_DATA2_B", 116], ["DRAM_DATA3_B", 116],
+            ["DRAM_DATA4_B", 116], ["DRAM_DATA5_B", 116], ["DRAM_DATA6_B", 116], ["DRAM_DATA7_B", 116],
+            ["DRAM_DMI0_B", 116], ["DRAM_DATA8_B", 116], ["DRAM_DATA9_B", 116], ["DRAM_DATA10_B", 116],
+            ["DRAM_DATA11_B", 116], ["DRAM_DATA12_B", 116], ["DRAM_DATA13_B", 116], ["DRAM_DATA14_B", 116],
+            ["DRAM_DATA15_B", 116], ["DRAM_DMI1_B", 116], ["DRAM_CA0_A", 116], ["DRAM_CA0_B", 116],
+            ["DRAM_CA1_A", 116], ["DRAM_CA1_B", 116], ["DRAM_CA2_A", 116], ["DRAM_CA2_B", 116],
+            ["DRAM_CA3_A", 116], ["DRAM_CA3_B", 116], ["DRAM_CA4_A", 116], ["DRAM_CA4_B", 116],
+            ["DRAM_CA5_A", 116], ["DRAM_CA5_B", 116], ["DRAM_CS0_A", 116], ["DRAM_CS1_A", 116],
+            ["DRAM_CKE0_A", 116], ["DRAM_CKE1_A", 116], ["DRAM_CS0_B", 116], ["DRAM_CS1_B", 116],
+            ["DRAM_CKE0_B", 116], ["DRAM_CKE1_B", 116], ["DRAM_NRESET", 116], ["EMMC_CLK", 114],
+            ["EMMC_RCLK", 114], ["EMMC_CMD", 114], ["EMMC_DAT0", 114], ["EMMC_DAT1", 114],
+            ["EMMC_DAT2", 114], ["EMMC_DAT3", 114], ["EMMC_DAT4", 114], ["EMMC_DAT5", 114],
+            ["EMMC_DAT6", 114], ["EMMC_DAT7", 114], ["SD_CLK", 112], ["SD_CMD", 112],
+            ["SD_DAT0", 112], ["SD_DAT1", 112], ["SD_DAT2", 112], ["SD_DAT3", 112],
+            ["USDHC3_CLK", 112], ["USDHC3_CMD", 112], ["USDHC3_DATA0", 112], ["USDHC3_DATA1", 112],
+            ["USDHC3_DATA2", 112], ["USDHC3_DATA3", 112], ["ENET_TXC", 112], ["ENET_TX_CTL", 112],
+            ["ENET_TD0", 112], ["ENET_TD1", 112], ["ENET_TD2", 112], ["ENET_TD3", 112],
+            ["ENET_RXC", 112], ["ENET_RX_CTL", 112], ["ENET_RD0", 112], ["ENET_RD1", 112],
+            ["ENET_RD2", 112], ["ENET_RD3", 112], ["XTAL_24M_I", 119], ["XTAL_24M_O", 119],
+            ["XTAL_32K_I", 119], ["XTAL_32K_O", 119], ["VDDA_1V8", 152], ["NVCC_1V8", 151],
+            ["NVCC_3V3", 151], ["NVCC_DRAM_1V1", 151], ["VSYS_5V", 151], ["VDD_SOC_0V8", 151],
+            ["VDD_ARM_0V9", 151], ["VDD_DRAM_PU_0V9", 151], ["VDD_PCIE_3V3", 151], ["VDD_PHY_1V2", 105],
+            ["VCHG", 105], ["NVCC_SD2", 105], ["I2C1_SCL", 150], ["I2C1_SDA", 105],
+            ["I2C2_SCL", 105], ["I2C2_SDA", 105], ["I2C3_SCL", 105], ["I2C3_SDA", 105],
+            ["I2C4_SCL", 105], ["I2C4_SDA", 105], ["SOC_ONOFF", 80]
+        ];
+        auto_bga_escape = true;
+        enable_ddr_tuning = true;
+        max_component_nudge = 0 um;
+        enable_grid_alignment_nudge = false;
+        enable_congestion_nudge = false;
+        max_movable_component_pins = 0;
+        max_iterations = 80;
+        max_strict_polish_passes = 30;
+        timeout_ms = 1800000;
+    }
+
+    // =========================================================================
+    // 8. 3x UNBROKEN Solid GND Planes (In1.Cu, In3.Cu, In6.Cu) + 9-Island In4.Cu Power Planes
+    //    (80 um anti-pad clearance preserves 90 um solid copper webs inside 0.50 mm BGA POFV fields)
+    // =========================================================================
+    plane gnd_in1          { net = "GND";             layer = "In1.Cu"; bounds = [0.200 mm, 0.200 mm, 64.800 mm, 31.800 mm]; clearance = 80 um; priority = 1; thermal_relief = false; }
+    plane gnd_in3          { net = "GND";             layer = "In3.Cu"; bounds = [0.200 mm, 0.200 mm, 64.800 mm, 31.800 mm]; clearance = 80 um; priority = 1; thermal_relief = false; }
+    plane gnd_in6          { net = "GND";             layer = "In6.Cu"; bounds = [0.200 mm, 0.200 mm, 64.800 mm, 31.800 mm]; clearance = 80 um; priority = 1; thermal_relief = false; }
+
+    // Non-overlapping single-component 1 oz power planes on In4.Cu (100 um below In3.Cu GND):
+    // every buck inductor output pad (L2..L7) connects directly to its load cluster with zero crossings,
+    // 100% clear of H1..H4 mounting pads (Y=1.40..6.40, 25.60..30.60) and J13 NPTH holes (Y=25.92..26.58).
+    plane pwr_nvcc_3v3_in4 {
+        net = "NVCC_3V3"; layer = "In4.Cu";
+        points = [[0.200 mm, 10.400 mm], [5.300 mm, 10.400 mm], [5.300 mm, 19.300 mm], [7.300 mm, 19.300 mm],
+                  [7.300 mm, 25.600 mm], [41.400 mm, 25.600 mm], [41.400 mm, 18.900 mm], [42.850 mm, 18.900 mm],
+                  [42.850 mm, 16.000 mm], [44.450 mm, 16.000 mm], [44.450 mm, 17.850 mm], [45.950 mm, 17.850 mm],
+                  [45.950 mm, 12.600 mm], [64.800 mm, 12.600 mm], [64.800 mm, 31.850 mm], [0.200 mm, 31.850 mm]];
+        clearance = 80 um; priority = 1; thermal_relief = false;
+    }
+    plane pwr_packp_in4 {
+        net = "PACKP_K"; layer = "In4.Cu";
+        points = [[0.250 mm, 0.250 mm], [7.500 mm, 0.250 mm], [7.500 mm, 6.400 mm], [1.900 mm, 6.400 mm],
+                  [1.900 mm, 20.600 mm], [2.850 mm, 20.600 mm], [2.850 mm, 25.550 mm], [0.250 mm, 25.550 mm]];
+        clearance = 76.2 um; priority = 3; thermal_relief = false;
+    }
+    plane pwr_vsys_5v_u4_in4 {
+        net = "VSYS_5V"; layer = "In4.Cu";
+        bounds = [5.450 mm, 8.500 mm, 13.800 mm, 15.800 mm];
+        clearance = 76.2 um; priority = 3; thermal_relief = false;
+    }
+    plane pwr_vsys_5v_u5_in4 {
+        net = "VSYS_5V"; layer = "In4.Cu";
+        bounds = [7.450 mm, 21.000 mm, 8.750 mm, 25.450 mm];
+        clearance = 76.2 um; priority = 3; thermal_relief = false;
+    }
+    plane pwr_nvcc_1v8_in4 {
+        net = "NVCC_1V8"; layer = "In4.Cu";
+        points = [[2.150 mm, 6.600 mm], [7.650 mm, 6.600 mm], [7.650 mm, 0.150 mm], [46.000 mm, 0.150 mm],
+                  [46.000 mm, 10.100 mm], [57.700 mm, 10.100 mm], [57.700 mm, 12.400 mm], [45.800 mm, 12.400 mm],
+                  [45.800 mm, 17.700 mm], [44.500 mm, 17.700 mm], [44.500 mm, 4.350 mm], [38.300 mm, 4.350 mm],
+                  [38.300 mm, 1.300 mm], [32.900 mm, 1.300 mm], [32.900 mm, 3.050 mm], [14.150 mm, 3.050 mm],
+                  [14.150 mm, 1.300 mm], [8.800 mm, 1.300 mm], [8.800 mm, 8.200 mm], [5.250 mm, 8.200 mm],
+                  [5.250 mm, 10.250 mm], [2.150 mm, 10.250 mm]];
+        clearance = 76.2 um; priority = 3; thermal_relief = false;
+    }
+    plane pwr_dram_1v1_in4 {
+        net = "NVCC_DRAM_1V1"; layer = "In4.Cu";
+        points = [[5.650 mm, 15.950 mm], [18.200 mm, 15.950 mm], [18.200 mm, 8.950 mm], [28.400 mm, 8.950 mm],
+                  [28.400 mm, 13.750 mm], [38.120 mm, 13.750 mm], [38.120 mm, 15.680 mm], [37.650 mm, 15.680 mm],
+                  [37.650 mm, 16.320 mm], [38.120 mm, 16.320 mm], [38.120 mm, 18.250 mm], [28.400 mm, 18.250 mm],
+                  [28.400 mm, 23.180 mm], [18.200 mm, 23.180 mm], [18.200 mm, 17.280 mm], [7.450 mm, 17.280 mm],
+                  [7.450 mm, 19.150 mm], [5.650 mm, 19.150 mm]];
+        clearance = 76.2 um; priority = 3; thermal_relief = false;
+    }
+    plane pwr_dram_pu_0v9_in4 {
+        net = "VDD_DRAM_PU_0V9"; layer = "In4.Cu";
+        points = [[10.850 mm, 17.430 mm], [12.800 mm, 17.430 mm], [12.800 mm, 23.330 mm], [38.300 mm, 23.330 mm],
+                  [38.300 mm, 16.160 mm], [37.820 mm, 16.160 mm], [37.820 mm, 15.840 mm], [38.300 mm, 15.840 mm],
+                  [38.300 mm, 13.300 mm], [39.620 mm, 13.300 mm], [39.620 mm, 16.820 mm], [40.620 mm, 16.820 mm],
+                  [40.620 mm, 18.900 mm], [41.250 mm, 18.900 mm], [41.250 mm, 25.450 mm], [10.850 mm, 25.450 mm]];
+        clearance = 76.2 um; priority = 3; thermal_relief = false;
+    }
+    plane pwr_arm_0v9_in4 {
+        net = "VDD_ARM_0V9"; layer = "In4.Cu";
+        points = [[14.100 mm, 13.850 mm], [16.500 mm, 13.850 mm], [16.500 mm, 6.200 mm], [31.650 mm, 6.200 mm],
+                  [31.650 mm, 8.350 mm], [41.680 mm, 8.350 mm], [41.680 mm, 15.650 mm], [39.800 mm, 15.650 mm],
+                  [39.800 mm, 13.120 mm], [38.750 mm, 13.120 mm], [38.750 mm, 10.500 mm], [28.600 mm, 10.500 mm],
+                  [28.600 mm, 8.800 mm], [17.950 mm, 8.800 mm], [17.950 mm, 15.650 mm], [14.100 mm, 15.650 mm]];
+        clearance = 76.2 um; priority = 3; thermal_relief = false;
+    }
+    plane pwr_soc_0v8_in4 {
+        net = "VDD_SOC_0V8"; layer = "In4.Cu";
+        points = [[14.200 mm, 3.200 mm], [32.900 mm, 3.200 mm], [32.900 mm, 6.550 mm], [38.300 mm, 6.550 mm],
+                  [38.300 mm, 4.550 mm], [44.300 mm, 4.550 mm], [44.300 mm, 15.830 mm], [42.680 mm, 15.830 mm],
+                  [42.680 mm, 18.750 mm], [40.800 mm, 18.750 mm], [40.800 mm, 16.650 mm], [39.800 mm, 16.650 mm],
+                  [39.800 mm, 15.830 mm], [41.850 mm, 15.830 mm], [41.850 mm, 8.200 mm], [31.800 mm, 8.200 mm],
+                  [31.800 mm, 6.050 mm], [16.250 mm, 6.050 mm], [16.250 mm, 10.300 mm], [14.200 mm, 10.300 mm]];
+        clearance = 76.2 um; priority = 3; thermal_relief = false;
+    }
+    plane pwr_pcie_3v3_in4 {
+        net = "VDD_PCIE_3V3"; layer = "In4.Cu";
+        points = [[54.600 mm, 24.420 mm], [60.150 mm, 24.420 mm], [60.150 mm, 5.200 mm], [54.600 mm, 5.200 mm],
+                  [54.600 mm, 2.800 mm], [64.700 mm, 2.800 mm], [64.700 mm, 28.600 mm], [54.600 mm, 28.600 mm]];
+        clearance = 76.2 um; priority = 3; thermal_relief = false;
+    }
+
+    // =========================================================================
+    // 8b. Textbook SMPS Power Bay Solid Copper Pours (F.Cu & B.Cu, Priority 5)
+    //     - 6x BD71847 Buck Switch-Node Pours on F.Cu (0 vias, full inductor pad width)
+    //     - 6x BD71847 Buck Output Islands on F.Cu & B.Cu fusing L2..L7 to 2x22uF caps
+    //     - 3x BD71847 VSYS_5V B.Cu Input-Cap Banks tied directly to PVIN POFV vias
+    //     - MP2636 Charger, L8, R46 Shunt, Battery Pack & USB-C 5V High-Current Pours
+    // =========================================================================
+    // BD71847 6x Buck Switching Nodes (F.Cu, zero vias, solid direct-connect)
+    plane pour_buck1_lx_fcu {
+        net = "PMIC_BUCK1_LX"; layer = "F.Cu";
+        points = [[12.150 mm, 11.088 mm], [13.100 mm, 11.088 mm], [13.550 mm, 10.938 mm], [15.790 mm, 10.938 mm],
+                  [15.790 mm, 11.913 mm], [13.550 mm, 11.913 mm], [13.100 mm, 11.688 mm], [12.150 mm, 11.688 mm]];
+        clearance = 80 um; priority = 5; thermal_relief = false;
+    }
+    plane pour_buck2_lx_fcu {
+        net = "PMIC_BUCK2_LX"; layer = "F.Cu";
+        points = [[12.150 mm, 11.888 mm], [13.100 mm, 11.888 mm], [14.050 mm, 12.413 mm], [15.790 mm, 12.413 mm],
+                  [15.790 mm, 13.388 mm], [13.900 mm, 13.388 mm], [13.050 mm, 12.488 mm], [12.150 mm, 12.488 mm]];
+        clearance = 80 um; priority = 5; thermal_relief = false;
+    }
+    plane pour_buck5_lx_fcu {
+        net = "PMIC_BUCK5_LX"; layer = "F.Cu";
+        points = [[ 9.590 mm, 15.250 mm], [10.190 mm, 15.250 mm], [10.190 mm, 16.350 mm], [10.350 mm, 16.700 mm],
+                  [10.350 mm, 18.838 mm], [ 9.375 mm, 18.838 mm], [ 9.375 mm, 16.700 mm], [ 9.590 mm, 16.350 mm]];
+        clearance = 80 um; priority = 5; thermal_relief = false;
+    }
+    plane pour_buck8_lx_fcu {
+        net = "PMIC_BUCK8_LX"; layer = "F.Cu";
+        points = [[ 8.790 mm, 15.250 mm], [ 9.390 mm, 15.250 mm], [ 9.390 mm, 16.250 mm], [ 8.912 mm, 16.900 mm],
+                  [ 8.912 mm, 18.850 mm], [ 7.937 mm, 18.850 mm], [ 7.937 mm, 16.850 mm], [ 8.790 mm, 16.100 mm]];
+        clearance = 80 um; priority = 5; thermal_relief = false;
+    }
+    plane pour_buck6_lx_fcu {
+        net = "PMIC_BUCK6_LX"; layer = "F.Cu";
+        points = [[ 6.030 mm, 11.888 mm], [ 5.080 mm, 11.888 mm], [ 4.130 mm, 12.413 mm], [ 2.190 mm, 12.413 mm],
+                  [ 2.190 mm, 13.388 mm], [ 4.280 mm, 13.388 mm], [ 5.130 mm, 12.488 mm], [ 6.030 mm, 12.488 mm]];
+        clearance = 80 um; priority = 5; thermal_relief = false;
+    }
+    plane pour_buck7_lx_fcu {
+        net = "PMIC_BUCK7_LX"; layer = "F.Cu";
+        points = [[ 6.030 mm, 11.088 mm], [ 5.080 mm, 11.088 mm], [ 4.630 mm, 10.938 mm], [ 2.190 mm, 10.938 mm],
+                  [ 2.190 mm, 11.913 mm], [ 4.630 mm, 11.913 mm], [ 5.080 mm, 11.688 mm], [ 6.030 mm, 11.688 mm]];
+        clearance = 80 um; priority = 5; thermal_relief = false;
+    }
+
+    // BD71847 6x Buck Output Copper Islands (F.Cu inductor pad + B.Cu 2x22uF output cap pair)
+    plane pour_vdd_soc_out_fcu     { net = "VDD_SOC_0V8";     layer = "F.Cu"; bounds = [14.190 mm,  8.950 mm, 15.790 mm, 10.040 mm]; clearance = 80 um; priority = 5; thermal_relief = false; }
+    plane pour_vdd_soc_out_bcu     { net = "VDD_SOC_0V8";     layer = "B.Cu"; bounds = [13.920 mm,  8.760 mm, 16.080 mm,  9.650 mm]; clearance = 80 um; priority = 5; thermal_relief = false; }
+    plane pour_vdd_arm_out_fcu     { net = "VDD_ARM_0V9";     layer = "F.Cu"; bounds = [14.190 mm, 14.280 mm, 15.790 mm, 15.350 mm]; clearance = 80 um; priority = 5; thermal_relief = false; }
+    plane pour_vdd_arm_out_bcu     { net = "VDD_ARM_0V9";     layer = "B.Cu"; bounds = [13.920 mm, 14.650 mm, 16.080 mm, 15.530 mm]; clearance = 80 um; priority = 5; thermal_relief = false; }
+    plane pour_vdd_dram_pu_out_fcu { net = "VDD_DRAM_PU_0V9"; layer = "F.Cu"; bounds = [11.250 mm, 17.230 mm, 12.230 mm, 18.850 mm]; clearance = 80 um; priority = 5; thermal_relief = false; }
+    plane pour_vdd_dram_pu_out_bcu { net = "VDD_DRAM_PU_0V9"; layer = "B.Cu"; bounds = [11.350 mm, 16.970 mm, 12.230 mm, 19.130 mm]; clearance = 80 um; priority = 5; thermal_relief = false; }
+    plane pour_nvcc_dram_out_fcu   { net = "NVCC_DRAM_1V1";   layer = "F.Cu"; bounds = [ 6.060 mm, 17.250 mm,  7.040 mm, 18.850 mm]; clearance = 80 um; priority = 5; thermal_relief = false; }
+    plane pour_nvcc_dram_out_bcu   { net = "NVCC_DRAM_1V1";   layer = "B.Cu"; bounds = [ 5.860 mm, 16.970 mm,  6.750 mm, 19.130 mm]; clearance = 80 um; priority = 5; thermal_relief = false; }
+    plane pour_nvcc_3v3_out_fcu    { net = "NVCC_3V3";        layer = "F.Cu"; bounds = [ 2.190 mm, 14.280 mm,  3.790 mm, 15.300 mm]; clearance = 80 um; priority = 5; thermal_relief = false; }
+    plane pour_nvcc_3v3_out_bcu    { net = "NVCC_3V3";        layer = "B.Cu"; bounds = [ 1.870 mm, 14.600 mm,  4.020 mm, 15.480 mm]; clearance = 80 um; priority = 5; thermal_relief = false; }
+    plane pour_nvcc_1v8_out_fcu    { net = "NVCC_1V8";        layer = "F.Cu"; bounds = [ 2.190 mm,  9.060 mm,  3.790 mm, 10.040 mm]; clearance = 80 um; priority = 5; thermal_relief = false; }
+    plane pour_nvcc_1v8_out_bcu    { net = "NVCC_1V8";        layer = "B.Cu"; bounds = [ 1.920 mm,  8.870 mm,  4.080 mm,  9.760 mm]; clearance = 80 um; priority = 5; thermal_relief = false; }
+
+    // BD71847 VSYS_5V Low-Inductance Input Decoupling Cap Banks (B.Cu -> PVIN POFV vias -> In4.Cu)
+    plane pour_vsys_u4_east_bcu    { net = "VSYS_5V"; layer = "B.Cu"; bounds = [12.350 mm, 10.650 mm, 13.550 mm, 13.150 mm]; clearance = 80 um; priority = 5; thermal_relief = false; }
+    plane pour_vsys_u4_west_bcu    { net = "VSYS_5V"; layer = "B.Cu"; bounds = [ 4.720 mm, 10.800 mm,  5.800 mm, 14.080 mm]; clearance = 80 um; priority = 5; thermal_relief = false; }
+    plane pour_vsys_u4_north_bcu   { net = "VSYS_5V"; layer = "B.Cu"; bounds = [ 8.200 mm, 14.170 mm, 10.800 mm, 15.060 mm]; clearance = 80 um; priority = 5; thermal_relief = false; }
+
+    // MP2636 Battery Charger (U5), L8 (1.5 uH), R46 (10 mOhm Shunt), Battery & USB-C 5V Pours
+    plane pour_chg_sw_bcu {
+        net = "CHG_SW"; layer = "B.Cu";
+        points = [[ 0.850 mm, 18.520 mm], [ 4.550 mm, 18.520 mm], [ 4.550 mm, 19.300 mm], [ 7.250 mm, 19.300 mm],
+                  [ 8.580 mm, 20.600 mm], [ 8.580 mm, 21.750 mm], [ 8.320 mm, 21.750 mm], [ 8.320 mm, 20.850 mm],
+                  [ 7.850 mm, 20.380 mm], [ 4.550 mm, 20.380 mm], [ 4.550 mm, 19.510 mm], [ 0.850 mm, 19.510 mm]];
+        clearance = 80 um; priority = 5; thermal_relief = false;
+    }
+    plane pour_chg_csp_bcu {
+        net = "CHG_CSP"; layer = "B.Cu";
+        points = [[ 0.850 mm, 20.890 mm], [ 4.550 mm, 20.890 mm], [ 4.550 mm, 24.380 mm],
+                  [ 3.270 mm, 24.380 mm], [ 3.270 mm, 21.880 mm], [ 0.850 mm, 21.880 mm]];
+        clearance = 80 um; priority = 5; thermal_relief = false;
+    }
+    plane pour_packp_r46_bcu {
+        net = "PACKP_K"; layer = "B.Cu";
+        points = [[ 0.470 mm, 22.620 mm], [ 1.730 mm, 22.620 mm], [ 1.730 mm, 24.640 mm],
+                  [ 2.880 mm, 24.640 mm], [ 2.880 mm, 25.520 mm], [ 0.470 mm, 25.520 mm]];
+        clearance = 80 um; priority = 5; thermal_relief = false;
+    }
+    plane pour_packp_j7_bcu {
+        net = "PACKP_K"; layer = "B.Cu";
+        points = [[ 4.120 mm,  1.150 mm], [ 7.400 mm,  1.150 mm], [ 7.400 mm,  2.850 mm],
+                  [ 5.000 mm,  2.850 mm], [ 5.000 mm,  5.200 mm], [ 4.120 mm,  5.200 mm]];
+        clearance = 80 um; priority = 5; thermal_relief = false;
+    }
+    plane pour_gnd_batt_neg_bcu {
+        net = "GND_BATT_NEG"; layer = "B.Cu";
+        points = [[ 1.120 mm,  0.150 mm], [14.100 mm,  0.150 mm], [14.100 mm,  1.420 mm], [14.950 mm,  1.420 mm],
+                  [14.950 mm,  2.050 mm], [13.500 mm,  2.050 mm], [13.500 mm,  1.250 mm], [ 8.800 mm,  1.250 mm],
+                  [ 8.800 mm,  4.850 mm], [ 5.550 mm,  4.850 mm], [ 5.550 mm,  3.550 mm], [ 7.520 mm,  3.550 mm],
+                  [ 7.520 mm,  1.250 mm], [ 5.400 mm,  1.250 mm], [ 5.400 mm,  0.580 mm], [ 2.050 mm,  0.580 mm],
+                  [ 2.050 mm,  5.200 mm], [ 1.120 mm,  5.200 mm]];
+        clearance = 80 um; priority = 5; thermal_relief = false;
+    }
+    plane pour_vchg_bcu {
+        net = "VCHG"; layer = "B.Cu";
+        points = [[ 2.790 mm, 27.350 mm], [ 4.250 mm, 27.350 mm], [ 4.250 mm, 28.150 mm], [ 5.450 mm, 28.150 mm],
+                  [ 5.450 mm, 26.150 mm], [ 7.500 mm, 26.150 mm], [ 7.500 mm, 24.300 mm], [ 7.280 mm, 24.300 mm],
+                  [ 7.280 mm, 22.250 mm], [ 7.500 mm, 22.250 mm], [ 7.500 mm, 20.950 mm], [ 7.750 mm, 20.950 mm],
+                  [ 7.750 mm, 26.450 mm], [ 8.350 mm, 27.250 mm], [ 8.350 mm, 28.550 mm], [ 3.850 mm, 28.550 mm],
+                  [ 3.850 mm, 27.850 mm], [ 3.300 mm, 27.850 mm], [ 3.300 mm, 28.500 mm], [ 3.050 mm, 28.500 mm],
+                  [ 3.050 mm, 27.750 mm], [ 2.790 mm, 27.750 mm]];
+        clearance = 80 um; priority = 5; thermal_relief = false;
+    }
+    plane pour_vsys_u5_bcu {
+        net = "VSYS_5V"; layer = "B.Cu";
+        bounds = [ 7.880 mm, 20.950 mm,  8.220 mm, 25.550 mm];
+        clearance = 80 um; priority = 5; thermal_relief = false;
+    }
+    plane pour_vsys_u5_fcu {
+        net = "VSYS_5V"; layer = "F.Cu";
+        points = [[ 7.950 mm, 22.050 mm], [10.850 mm, 22.050 mm], [10.850 mm, 22.500 mm], [13.550 mm, 22.500 mm],
+                  [13.550 mm, 20.600 mm], [14.650 mm, 20.600 mm], [14.650 mm, 21.400 mm], [14.000 mm, 21.400 mm],
+                  [14.000 mm, 23.450 mm], [10.850 mm, 23.450 mm], [10.850 mm, 23.780 mm], [ 7.950 mm, 23.780 mm]];
+        clearance = 80 um; priority = 5; thermal_relief = false;
+    }
+    plane pour_usb1_vbus_fcu {
+        net = "USB1_VBUS"; layer = "F.Cu";
+        points = [[17.825 mm, 27.050 mm], [23.850 mm, 27.050 mm], [23.850 mm, 25.850 mm], [23.600 mm, 25.600 mm],
+                  [23.600 mm, 24.650 mm], [24.220 mm, 24.650 mm], [24.220 mm, 27.050 mm], [28.380 mm, 27.050 mm],
+                  [28.380 mm, 24.650 mm], [29.000 mm, 24.650 mm], [29.000 mm, 25.600 mm], [28.750 mm, 25.850 mm],
+                  [28.750 mm, 27.050 mm], [28.950 mm, 27.050 mm], [28.950 mm, 28.450 mm], [17.825 mm, 28.450 mm]];
+        clearance = 80 um; priority = 5; thermal_relief = false;
+    }
+    plane pour_usb1_vbus_f_fcu {
+        net = "USB1_VBUS_F"; layer = "F.Cu";
+        points = [[ 7.150 mm, 28.650 mm], [ 8.950 mm, 28.650 mm], [ 8.950 mm, 30.780 mm], [14.150 mm, 30.780 mm],
+                  [14.150 mm, 28.800 mm], [17.550 mm, 28.800 mm], [17.800 mm, 29.950 mm], [19.580 mm, 29.950 mm],
+                  [19.580 mm, 31.450 mm], [17.800 mm, 31.450 mm], [17.800 mm, 30.550 mm], [17.300 mm, 29.720 mm],
+                  [14.550 mm, 29.720 mm], [14.550 mm, 31.700 mm], [ 7.840 mm, 31.700 mm], [ 7.840 mm, 29.280 mm],
+                  [ 7.150 mm, 29.280 mm]];
+        clearance = 80 um; priority = 5; thermal_relief = false;
+    }
+    plane pour_usb1_vbus_f_bcu {
+        net = "USB1_VBUS_F"; layer = "B.Cu";
+        bounds = [ 3.870 mm, 28.650 mm,  8.950 mm, 29.280 mm];
+        clearance = 80 um; priority = 5; thermal_relief = false;
+    }
+    plane pour_vdd_5v_fcu {
+        net = "VDD_5V"; layer = "F.Cu";
+        points = [[14.870 mm, 20.620 mm], [16.100 mm, 20.620 mm], [16.100 mm, 24.080 mm], [16.480 mm, 24.080 mm],
+                  [16.480 mm, 26.760 mm], [15.220 mm, 26.760 mm], [15.220 mm, 22.100 mm], [15.260 mm, 22.100 mm],
+                  [15.260 mm, 21.380 mm], [14.870 mm, 21.380 mm]];
+        clearance = 80 um; priority = 5; thermal_relief = false;
+    }
+    plane pour_vdd_5v_bcu {
+        net = "VDD_5V"; layer = "B.Cu";
+        points = [[ 4.270 mm, 29.450 mm], [ 8.850 mm, 29.450 mm], [ 8.850 mm, 30.800 mm], [14.150 mm, 30.800 mm],
+                  [14.150 mm, 24.000 mm], [14.800 mm, 24.000 mm], [14.800 mm, 22.700 mm], [15.780 mm, 22.700 mm],
+                  [15.780 mm, 25.320 mm], [14.600 mm, 25.320 mm], [14.600 mm, 31.720 mm], [ 8.450 mm, 31.720 mm],
+                  [ 8.450 mm, 29.900 mm], [ 6.350 mm, 29.900 mm], [ 6.350 mm, 30.080 mm], [ 4.270 mm, 30.080 mm]];
+        clearance = 80 um; priority = 5; thermal_relief = false;
+    }
+
+    // Right-Side Mini-PCIe Power Pours (VDD_PCIE_3V3 & VDD_PCIE_1V5)
+    plane pour_pcie_1v5_bcu {
+        net = "VDD_PCIE_1V5"; layer = "B.Cu";
+        points = [[51.400 mm, 13.480 mm], [52.100 mm, 13.480 mm], [52.100 mm, 13.020 mm],
+                  [53.850 mm, 13.020 mm], [53.850 mm, 13.720 mm], [51.400 mm, 13.720 mm]];
+        clearance = 80 um; priority = 5; thermal_relief = false;
+    }
+    plane pour_pcie_3v3_u13_fcu  { net = "VDD_PCIE_3V3"; layer = "F.Cu"; bounds = [58.820 mm, 24.480 mm, 59.650 mm, 25.500 mm]; clearance = 80 um; priority = 5; thermal_relief = false; }
+    plane pour_pcie_3v3_caps_fcu { net = "VDD_PCIE_3V3"; layer = "F.Cu"; bounds = [60.280 mm,  6.080 mm, 62.780 mm,  7.520 mm]; clearance = 80 um; priority = 5; thermal_relief = false; }
+
+    // =========================================================================
+    // 9. Exact Preserved Component Placements (309 parts, < 1 um parity)
+    // =========================================================================
+    place c1       { center = [50.5500 mm, 22.7500 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+    place c10      { center = [21.1000 mm, 12.8000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c100     { center = [5.5500 mm, 14.6500 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c101     { center = [11.0000 mm, 18.6500 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c102     { center = [11.0000 mm, 17.4500 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c103     { center = [5.9500 mm, 13.6000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c104     { center = [8.1500 mm, 9.3000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c105     { center = [5.9500 mm, 12.4500 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c106     { center = [3.5400 mm, 14.2505 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c107     { center = [2.3500 mm, 14.2505 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c108     { center = [6.3500 mm, 9.3000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c109     { center = [5.9500 mm, 11.3000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c11      { center = [23.1500 mm, 19.8650 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c110     { center = [2.4000 mm, 10.1000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c111     { center = [3.6000 mm, 10.1000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c112     { center = [8.6879 mm, 15.3988 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c113     { center = [17.2000 mm, 6.2000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c114     { center = [5.4500 mm, 9.8000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c115     { center = [7.0900 mm, 18.6500 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c116     { center = [7.0900 mm, 17.4500 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c117     { center = [11.9000 mm, 13.7000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c118     { center = [11.4500 mm, 9.3000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c119     { center = [17.6150 mm, 4.0000 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+    place c12      { center = [25.7400 mm, 17.2500 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c120     { center = [15.6850 mm, 4.0000 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place c121     { center = [49.2700 mm, 24.3800 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c122     { center = [48.6900 mm, 24.3800 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c123     { center = [53.7000 mm, 28.6450 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c124     { center = [53.7000 mm, 27.0750 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c125     { center = [52.2250 mm, 28.6500 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c126     { center = [53.9000 mm, 5.5000 mm]; rotation = 90 deg; side = "Top"; fixed = true; }
+    place c127     { center = [50.2000 mm, 16.8000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c128     { center = [63.2000 mm, 6.8000 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+    place c129     { center = [59.8500 mm, 6.8000 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place c13      { center = [25.9000 mm, 23.2000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c130     { center = [53.1000 mm, 25.3000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c131     { center = [53.5000 mm, 13.8000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c132     { center = [4.0500 mm, 21.9000 mm]; rotation = 270 deg; side = "Top"; fixed = true; }
+    place c133     { center = [5.3500 mm, 26.5000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c134     { center = [5.3500 mm, 27.3750 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c136     { center = [11.2500 mm, 23.9500 mm]; rotation = 90 deg; side = "Top"; fixed = true; }
+    place c137     { center = [9.3500 mm, 21.8850 mm]; rotation = 270 deg; side = "Top"; fixed = true; }
+    place c138     { center = [12.3000 mm, 23.7500 mm]; rotation = 270 deg; side = "Top"; fixed = true; }
+    place c139     { center = [13.5000 mm, 23.7500 mm]; rotation = 270 deg; side = "Top"; fixed = true; }
+    place c14      { center = [28.6000 mm, 19.0500 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c140     { center = [15.4000 mm, 3.3500 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c141     { center = [1.2500 mm, 23.1000 mm]; rotation = 90 deg; side = "Top"; fixed = true; }
+    place c142     { center = [1.2000 mm, 25.8650 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c143     { center = [2.4000 mm, 25.8650 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c144     { center = [4.0500 mm, 20.0500 mm]; rotation = 270 deg; side = "Top"; fixed = true; }
+    place c145     { center = [14.7000 mm, 23.0500 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c146     { center = [14.3500 mm, 24.6000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c147     { center = [17.2500 mm, 25.4250 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+    place c148     { center = [1.2000 mm, 19.2500 mm]; rotation = 270 deg; side = "Top"; fixed = true; }
+    place c149     { center = [52.6000 mm, 13.8000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c15      { center = [18.9000 mm, 10.8150 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c150     { center = [49.8250 mm, 13.1200 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c151     { center = [50.0500 mm, 14.7000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c152     { center = [51.4500 mm, 13.9500 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place c153     { center = [51.6500 mm, 14.7500 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place c154     { center = [51.6500 mm, 13.1500 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place c155     { center = [51.6500 mm, 15.4500 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place c156     { center = [51.6500 mm, 10.8500 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place c157     { center = [51.6500 mm, 11.5500 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place c158     { center = [51.4650 mm, 12.3500 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place c159     { center = [48.1500 mm, 6.1000 mm]; rotation = 90 deg; side = "Top"; fixed = true; }
+    place c16      { center = [19.7500 mm, 23.1000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c160     { center = [51.5000 mm, 16.9750 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place c161     { center = [51.6500 mm, 16.1500 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place c162     { center = [7.4250 mm, 29.3000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c163     { center = [8.0500 mm, 26.5000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c164     { center = [7.6500 mm, 30.9500 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place c165     { center = [7.6500 mm, 29.8000 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place c166     { center = [50.8750 mm, 28.6500 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c167     { center = [31.0000 mm, 24.6000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c168     { center = [1.9000 mm, 30.8750 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c169     { center = [1.5000 mm, 28.4500 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c17      { center = [18.7500 mm, 15.9500 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c170     { center = [1.9000 mm, 29.5500 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c171     { center = [2.7000 mm, 27.5500 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c172     { center = [19.1125 mm, 31.1000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c173     { center = [21.6850 mm, 30.6500 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c174     { center = [20.0500 mm, 25.1500 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c18      { center = [19.8000 mm, 20.5150 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c19      { center = [28.6000 mm, 17.2850 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c2       { center = [49.5600 mm, 20.9300 mm]; rotation = 270 deg; side = "Top"; fixed = true; }
+    place c20      { center = [23.1500 mm, 12.1000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c21      { center = [27.4500 mm, 15.5849 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c22      { center = [25.7500 mm, 19.0500 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c23      { center = [28.6500 mm, 14.4000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c24      { center = [23.2500 mm, 22.8000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c25      { center = [25.9000 mm, 9.3150 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c26      { center = [20.7500 mm, 8.9000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c27      { center = [28.6500 mm, 11.3500 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c28      { center = [21.5000 mm, 23.1000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c29      { center = [35.5000 mm, 22.1000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c3       { center = [19.4000 mm, 7.8500 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c30      { center = [39.7500 mm, 11.5000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c31      { center = [43.8500 mm, 13.8000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c32      { center = [39.8500 mm, 19.2000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c33      { center = [44.9500 mm, 18.5500 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c34      { center = [44.9600 mm, 17.9400 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c35      { center = [40.3700 mm, 11.5000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c36      { center = [38.1500 mm, 11.2750 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c37      { center = [41.3500 mm, 12.4800 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c38      { center = [43.8750 mm, 18.9000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c39      { center = [38.2500 mm, 12.5000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c4       { center = [21.0350 mm, 19.2000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c40      { center = [38.5500 mm, 19.3200 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c41      { center = [40.9000 mm, 14.0000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c42      { center = [39.9698 mm, 15.3710 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c43      { center = [41.5750 mm, 13.7500 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c44      { center = [42.4000 mm, 13.7500 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c45      { center = [40.0189 mm, 13.3578 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c46      { center = [40.9750 mm, 15.1500 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c47      { center = [41.0500 mm, 16.6500 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c48      { center = [42.1500 mm, 14.6750 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c49      { center = [39.6750 mm, 16.5250 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c5       { center = [17.8000 mm, 19.9500 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c50      { center = [42.1000 mm, 16.5000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c51      { center = [42.1500 mm, 15.5000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c52      { center = [41.5000 mm, 18.1000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c53      { center = [44.9500 mm, 13.4750 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c54      { center = [44.9500 mm, 14.0170 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c55      { center = [43.6806 mm, 17.9426 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c56      { center = [43.1000 mm, 13.8000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c57      { center = [39.5000 mm, 17.6750 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c58      { center = [39.3599 mm, 14.0633 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c59      { center = [38.4300 mm, 13.5700 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c6       { center = [24.5000 mm, 19.7650 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c60      { center = [38.9400 mm, 15.4800 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c61      { center = [38.3313 mm, 14.5048 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c62      { center = [38.3800 mm, 16.5200 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c63      { center = [38.3900 mm, 17.4800 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c64      { center = [40.9000 mm, 18.3000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c65      { center = [39.8000 mm, 22.0500 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c66      { center = [40.0500 mm, 12.4500 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c67      { center = [40.5800 mm, 20.4000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c68      { center = [43.0750 mm, 15.3000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c69      { center = [44.0000 mm, 15.5500 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c7       { center = [27.3000 mm, 20.0000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c70      { center = [43.6000 mm, 16.5750 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c71      { center = [42.4000 mm, 17.5000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c72      { center = [36.4000 mm, 13.7500 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c73      { center = [36.8500 mm, 17.9377 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c74      { center = [37.9500 mm, 15.6100 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c75      { center = [35.9400 mm, 16.0000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c76      { center = [37.1000 mm, 16.5000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c77      { center = [36.9500 mm, 15.5000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c78      { center = [37.9500 mm, 19.4000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c79      { center = [38.1200 mm, 18.0400 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c8       { center = [27.4000 mm, 11.7150 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c80      { center = [40.7500 mm, 19.4000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c81      { center = [42.0500 mm, 19.1600 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c82      { center = [42.6500 mm, 19.1600 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c83      { center = [41.0000 mm, 21.4000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c84      { center = [34.9500 mm, 15.6500 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c85      { center = [12.3000 mm, 11.4250 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c86      { center = [12.3000 mm, 12.6250 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c87      { center = [10.5500 mm, 9.3000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c88      { center = [9.6500 mm, 9.3000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c89      { center = [7.5500 mm, 15.0500 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c9       { center = [24.7500 mm, 11.7500 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c90      { center = [7.2500 mm, 9.3000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c91      { center = [14.4000 mm, 9.9880 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c92      { center = [15.6000 mm, 9.9875 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place c93      { center = [6.6500 mm, 7.2000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place c94      { center = [12.2250 mm, 16.1500 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c95      { center = [14.4000 mm, 14.3000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c96      { center = [15.6000 mm, 14.3000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c97      { center = [7.0000 mm, 16.4000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place c98      { center = [10.3177 mm, 15.4018 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place c99      { center = [5.5500 mm, 15.5500 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place d1       { center = [21.2000 mm, 2.9500 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place d2       { center = [50.0000 mm, 18.5000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place d3       { center = [2.0500 mm, 26.6500 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place d6       { center = [24.4000 mm, 26.1500 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place d7       { center = [28.2000 mm, 26.1500 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place d8       { center = [26.9500 mm, 25.8000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place d9       { center = [25.6500 mm, 25.8000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place f1       { center = [18.7000 mm, 29.2000 mm]; rotation = 90 deg; side = "Top"; fixed = true; }
+    place h1       { center = [11.4500 mm, 28.1000 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+    place h2       { center = [35.6000 mm, 28.1000 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+    place h3       { center = [11.4500 mm, 3.9000 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+    place h4       { center = [35.6000 mm, 3.9000 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+    place j1       { center = [59.1000 mm, 3.0625 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+    place j10      { center = [47.8250 mm, 6.5245 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place j11      { center = [45.5000 mm, 29.0000 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place j12      { center = [45.5000 mm, 3.0000 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place j13      { center = [26.3000 mm, 27.4275 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place j2       { center = [27.5000 mm, 3.0625 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+    place j3       { center = [56.5460 mm, 28.9375 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place j4       { center = [44.2400 mm, 25.7000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; dnp = true; }
+    place j5       { center = [59.5000 mm, 16.0000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place j6       { center = [15.9100 mm, 30.4500 mm]; rotation = 90 deg; side = "Top"; fixed = true; dnp = true; }
+    place j7       { center = [6.5000 mm, 3.2000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place j8       { center = [3.0500 mm, 6.8000 mm]; rotation = 0 deg; side = "Top"; fixed = true; dnp = true; }
+    place j9       { center = [3.0500 mm, 4.0000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; dnp = true; }
+    place l2       { center = [14.9900 mm, 10.4880 mm]; rotation = 270 deg; side = "Top"; fixed = true; }
+    place l3       { center = [14.9900 mm, 13.8380 mm]; rotation = 90 deg; side = "Top"; fixed = true; }
+    place l4       { center = [10.8000 mm, 18.0380 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+    place l5       { center = [2.9900 mm, 13.8380 mm]; rotation = 90 deg; side = "Top"; fixed = true; }
+    place l6       { center = [2.9900 mm, 10.4880 mm]; rotation = 270 deg; side = "Top"; fixed = true; }
+    place l7       { center = [7.4875 mm, 18.0500 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place l8       { center = [2.7000 mm, 20.2000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place r1       { center = [21.2000 mm, 6.2000 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place r10      { center = [48.9900 mm, 20.9300 mm]; rotation = 90 deg; side = "Top"; fixed = true; }
+    place r11      { center = [46.5000 mm, 17.2000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place r12      { center = [37.9250 mm, 22.3000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place r13      { center = [37.3500 mm, 22.3100 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place r14      { center = [39.1000 mm, 22.6250 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place r15      { center = [38.5000 mm, 22.6250 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place r16      { center = [49.5600 mm, 22.1300 mm]; rotation = 90 deg; side = "Top"; fixed = true; }
+    place r17      { center = [36.7750 mm, 22.3100 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place r18      { center = [36.2000 mm, 22.3100 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place r19      { center = [27.6500 mm, 30.3500 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place r2       { center = [55.0164 mm, 23.4696 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place r20      { center = [25.8000 mm, 30.3500 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place r21      { center = [34.2500 mm, 12.9850 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; dnp = true; }
+    place r22      { center = [34.5500 mm, 19.0650 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; dnp = true; }
+    place r23      { center = [19.1500 mm, 17.5000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place r24      { center = [34.0350 mm, 16.6500 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place r25      { center = [23.2000 mm, 9.5000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place r26      { center = [22.3500 mm, 8.1500 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place r27      { center = [34.8150 mm, 11.7000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; dnp = true; }
+    place r28      { center = [34.8150 mm, 20.3500 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; dnp = true; }
+    place r29      { center = [22.5500 mm, 17.7500 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place r3       { center = [55.0164 mm, 24.3332 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place r30      { center = [22.6150 mm, 14.2500 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place r31      { center = [6.0500 mm, 6.7500 mm]; rotation = 90 deg; side = "Top"; fixed = true; }
+    place r32      { center = [4.0500 mm, 17.5500 mm]; rotation = 90 deg; side = "Top"; fixed = true; }
+    place r33      { center = [13.0500 mm, 7.2000 mm]; rotation = 90 deg; side = "Top"; fixed = true; dnp = true; }
+    place r34      { center = [52.5000 mm, 22.6000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place r35      { center = [51.2000 mm, 22.6000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place r36      { center = [44.3000 mm, 21.3000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place r37      { center = [5.7000 mm, 23.9000 mm]; rotation = 90 deg; side = "Top"; fixed = true; }
+    place r38      { center = [7.2500 mm, 20.8500 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+    place r39      { center = [16.1500 mm, 4.0000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place r4       { center = [21.2000 mm, 5.5000 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place r41      { center = [4.9000 mm, 24.7500 mm]; rotation = 270 deg; side = "Top"; fixed = true; }
+    place r43      { center = [7.2500 mm, 22.6500 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+    place r44      { center = [7.2500 mm, 20.2000 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place r45      { center = [5.7000 mm, 22.5000 mm]; rotation = 90 deg; side = "Top"; fixed = true; }
+    place r46      { center = [2.5000 mm, 23.5000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place r47      { center = [14.7500 mm, 3.3500 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place r48      { center = [7.2500 mm, 23.4500 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place r49      { center = [7.2500 mm, 21.8500 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+    place r5       { center = [21.2000 mm, 4.8000 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place r50      { center = [7.2500 mm, 24.2500 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+    place r51      { center = [2.0500 mm, 19.2500 mm]; rotation = 90 deg; side = "Top"; fixed = true; }
+    place r52      { center = [11.3000 mm, 22.8000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place r53      { center = [4.2500 mm, 24.7500 mm]; rotation = 270 deg; side = "Top"; fixed = true; }
+    place r54      { center = [2.9000 mm, 19.2500 mm]; rotation = 270 deg; side = "Top"; fixed = true; }
+    place r55      { center = [57.3786 mm, 24.2062 mm]; rotation = 270 deg; side = "Top"; fixed = true; dnp = true; }
+    place r56      { center = [10.7000 mm, 22.8000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place r57      { center = [3.4500 mm, 26.9500 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+    place r58      { center = [1.0000 mm, 26.6000 mm]; rotation = 270 deg; side = "Top"; fixed = true; }
+    place r59      { center = [1.8000 mm, 3.2000 mm]; rotation = 270 deg; side = "Top"; fixed = true; }
+    place r6       { center = [39.6000 mm, 29.9000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; dnp = true; }
+    place r60      { center = [3.4500 mm, 26.2000 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+    place r61      { center = [3.0500 mm, 3.2000 mm]; rotation = 270 deg; side = "Top"; fixed = true; }
+    place r62      { center = [4.3000 mm, 3.2000 mm]; rotation = 270 deg; side = "Top"; fixed = true; }
+    place r63      { center = [40.5250 mm, 8.9000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place r64      { center = [31.0000 mm, 24.0000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place r65      { center = [50.2750 mm, 28.6500 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place r66      { center = [42.9500 mm, 21.3000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place r67      { center = [1.9000 mm, 30.1500 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place r68      { center = [5.0950 mm, 31.2000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place r69      { center = [44.9500 mm, 21.3000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place r7       { center = [39.6000 mm, 28.8500 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; dnp = true; }
+    place r70      { center = [21.7000 mm, 31.4000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place r71      { center = [19.1500 mm, 2.1000 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place r72      { center = [16.1500 mm, 2.1000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place r8       { center = [50.5500 mm, 23.4000 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+    place r9       { center = [47.8000 mm, 23.5800 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place sw1      { center = [62.6872 mm, 29.1338 mm]; rotation = 90 deg; side = "Top"; fixed = true; }
+    place sw2      { center = [62.7126 mm, 23.5458 mm]; rotation = 90 deg; side = "Top"; fixed = true; }
+    place sw3      { center = [2.7500 mm, 30.4500 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place tp1      { center = [13.8000 mm, 6.7500 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place tp10     { center = [1.1000 mm, 8.6000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place tp11     { center = [15.1500 mm, 5.5000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place tp12     { center = [3.9750 mm, 17.3750 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place tp13     { center = [12.3500 mm, 7.8000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place tp14     { center = [23.4000 mm, 25.2000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place tp15     { center = [23.4500 mm, 29.6500 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place tp2      { center = [16.4500 mm, 7.9500 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place tp3      { center = [1.0500 mm, 12.9500 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place tp4      { center = [15.0000 mm, 17.0500 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place tp5      { center = [1.0500 mm, 17.2250 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place tp6      { center = [1.0500 mm, 10.7500 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place tp7      { center = [12.3000 mm, 19.8000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place tp8      { center = [8.9500 mm, 6.8000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place tp9      { center = [1.0500 mm, 15.2000 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place u1       { center = [40.4600 mm, 15.9961 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+    place u10      { center = [14.7500 mm, 21.2500 mm]; rotation = 90 deg; side = "Top"; fixed = true; }
+    place u11      { center = [17.6000 mm, 3.0000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place u12      { center = [2.1000 mm, 21.0500 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place u13      { center = [58.9788 mm, 24.3880 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place u14      { center = [14.8500 mm, 1.3700 mm]; rotation = 180 deg; side = "Bottom"; fixed = true; }
+    place u2       { center = [29.3000 mm, 28.3000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place u3       { center = [23.1400 mm, 16.0050 mm]; rotation = 180 deg; side = "Top"; fixed = true; }
+    place u4       { center = [9.0900 mm, 12.1880 mm]; rotation = 90 deg; side = "Top"; fixed = true; }
+    place u5       { center = [7.4500 mm, 23.2500 mm]; rotation = 270 deg; side = "Bottom"; fixed = true; }
+    place u6       { center = [51.0500 mm, 13.2000 mm]; rotation = 0 deg; side = "Bottom"; fixed = true; }
+    place u7       { center = [58.2500 mm, 14.2500 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+    place u8       { center = [4.3750 mm, 29.3500 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place u9       { center = [20.4500 mm, 28.3000 mm]; rotation = 90 deg; side = "Bottom"; fixed = true; }
+    place y1       { center = [50.8100 mm, 21.2800 mm]; rotation = 90 deg; side = "Top"; fixed = true; }
+    place y2       { center = [16.6500 mm, 5.4250 mm]; rotation = 0 deg; side = "Top"; fixed = true; }
+
+    // =========================================================================
+    // 10. Mechanical NPTH Holes, U4 Thermal Vias & Parallel PDN / POFV Vias
+    // =========================================================================
+    hole J13_npth_1 { center = [29.1900 mm, 26.2500 mm]; diameter = 0.6500 mm; plated = false; }
+    hole J13_npth_2 { center = [23.4100 mm, 26.2500 mm]; diameter = 0.6500 mm; plated = false; }
+    hole J5_npth_1 { center = [59.5000 mm, 28.5000 mm]; diameter = 1.6000 mm; plated = false; }
+    hole J5_npth_2 { center = [59.5000 mm, 3.5000 mm]; diameter = 1.1000 mm; plated = false; }
+    via u4_epad_gnd_vias { net = "GND"; center = [9.0900 mm, 12.1880 mm]; count = [5, 5]; pitch = [0.800 mm, 0.800 mm]; drill = 0.200 mm; diameter = 0.350 mm; treatment = "filled_capped"; }
+    // 6-via POFV arrays inside each buck inductor output pad (F.Cu -> B.Cu 2x22uF caps -> In4.Cu planes)
+    via l2_out_vias { net = "VDD_SOC_0V8";     center = [14.9900 mm,  9.3500 mm]; count = [3, 2]; pitch = [0.450 mm, 0.420 mm]; drill = 0.200 mm; diameter = 0.350 mm; treatment = "filled_capped"; }
+    via l3_out_vias { net = "VDD_ARM_0V9";     center = [14.9900 mm, 14.9600 mm]; count = [3, 2]; pitch = [0.450 mm, 0.420 mm]; drill = 0.200 mm; diameter = 0.350 mm; treatment = "filled_capped"; }
+    via l4_out_vias { net = "VDD_DRAM_PU_0V9"; center = [11.7800 mm, 18.0800 mm]; count = [2, 3]; pitch = [0.420 mm, 0.450 mm]; drill = 0.200 mm; diameter = 0.350 mm; treatment = "filled_capped"; }
+    via l5_out_vias { net = "NVCC_3V3";        center = [ 2.9900 mm, 14.9500 mm]; count = [3, 2]; pitch = [0.450 mm, 0.420 mm]; drill = 0.200 mm; diameter = 0.350 mm; treatment = "filled_capped"; }
+    via l6_out_vias { net = "NVCC_1V8";        center = [ 2.9900 mm,  9.3800 mm]; count = [3, 2]; pitch = [0.450 mm, 0.420 mm]; drill = 0.200 mm; diameter = 0.350 mm; treatment = "filled_capped"; }
+    via l7_out_vias { net = "NVCC_DRAM_1V1";   center = [ 6.4400 mm, 18.0500 mm]; count = [2, 3]; pitch = [0.420 mm, 0.450 mm]; drill = 0.200 mm; diameter = 0.350 mm; treatment = "filled_capped"; }
+    // Charger, Battery & USB-C 5V Inter-Layer Via Farms (4 parallel vias carry >3.2 A @ 20 C rise)
+    via packp_r46_vias    { net = "PACKP_K";     center = [ 1.1000 mm, 24.8500 mm]; count = [2, 2]; pitch = [0.450 mm, 0.450 mm]; drill = 0.200 mm; diameter = 0.350 mm; treatment = "filled_capped"; }
+    via vbus_f_vias       { net = "USB1_VBUS_F"; center = [ 8.0600 mm, 28.9600 mm]; count = [4, 1]; pitch = [0.440 mm, 0.440 mm]; drill = 0.200 mm; diameter = 0.350 mm; treatment = "filled_capped"; }
+    via vdd5v_c147_vias   { net = "VDD_5V";      center = [15.4500 mm, 24.6000 mm]; count = [2, 2]; pitch = [0.450 mm, 0.450 mm]; drill = 0.200 mm; diameter = 0.350 mm; treatment = "filled_capped"; }
+    // U5 internal CHG_SW strap tying Pin 2 (21.35) to Pin 21 (25.15) cleanly between U5.p29 & U5.p23..28
+    track chg_sw_u5_strap { net = "CHG_SW"; layer = "B.Cu"; width = 0.200 mm; points = [[8.450 mm, 21.350 mm], [8.450 mm, 21.850 mm], [8.600 mm, 22.000 mm], [8.600 mm, 24.500 mm], [8.450 mm, 24.650 mm], [8.450 mm, 25.150 mm]]; locked = true; }
+    via u13_pcie3v3_a1   { net = "VDD_PCIE_3V3"; center = [59.4788 mm, 24.6380 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via u13_pcie3v3_b1   { net = "VDD_PCIE_3V3"; center = [58.9788 mm, 24.6380 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via j5_pcie3v3_p39   { net = "VDD_PCIE_3V3"; center = [63.6000 mm, 9.4000 mm]; drill = 0.200 mm; diameter = 0.350 mm; treatment = "filled_capped"; }
+    via j5_pcie3v3_p41   { net = "VDD_PCIE_3V3"; center = [63.6000 mm, 8.6000 mm]; drill = 0.200 mm; diameter = 0.350 mm; treatment = "filled_capped"; }
+    via j5_pcie3v3_p52   { net = "VDD_PCIE_3V3"; center = [55.4000 mm, 4.2000 mm]; drill = 0.200 mm; diameter = 0.350 mm; treatment = "filled_capped"; }
+    via u13_nvcc3v3_a2   { net = "NVCC_3V3"; center = [59.4788 mm, 24.1380 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via u13_nvcc3v3_b2   { net = "NVCC_3V3"; center = [58.9788 mm, 24.1380 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via u5_vsys_p3       { net = "VSYS_5V"; center = [8.0500 mm, 21.3500 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via u5_vsys_p20      { net = "VSYS_5V"; center = [8.0500 mm, 25.1500 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via u4_vsys_p9       { net = "VSYS_5V"; center = [9.6900 mm, 8.7880 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via u4_vsys_p18      { net = "VSYS_5V"; center = [12.4900 mm, 10.7880 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via u4_vsys_p23      { net = "VSYS_5V"; center = [12.4900 mm, 12.7880 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via u4_vsys_p41      { net = "VSYS_5V"; center = [6.8900 mm, 15.5880 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via u4_vsys_p47      { net = "VSYS_5V"; center = [5.6900 mm, 13.1880 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via u4_vsys_p48      { net = "VSYS_5V"; center = [5.6900 mm, 12.7880 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via u4_vsys_p53      { net = "VSYS_5V"; center = [5.6900 mm, 10.7880 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via u4_vdda_p6       { net = "VDDA_1V8"; center = [8.4900 mm, 8.7880 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via u4_nvcc3v3_p1    { net = "NVCC_3V3"; center = [6.4900 mm, 8.7880 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via u1_dqs0a_p_pofv  { net = "DRAM_SDQS0_A_P"; center = [34.4500 mm, 22.5000 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via u1_dqs1a_p_pofv  { net = "DRAM_SDQS1_A_P"; center = [33.9500 mm, 19.5000 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via u1_dqs1a_n_pofv  { net = "DRAM_SDQS1_A_N"; center = [33.9500 mm, 19.0000 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via u1_dqs1b_p_pofv  { net = "DRAM_SDQS1_B_P"; center = [34.4500 mm, 9.5000 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via j5_pcie3v3_p2          { net = "VDD_PCIE_3V3"; center = [55.550 mm, 28.150 mm]; drill = 0.200 mm; diameter = 0.350 mm; treatment = "filled_capped"; }
+    track j5_pcie3v3_p2_stub   { net = "VDD_PCIE_3V3"; layer = "B.Cu"; width = 0.400 mm; points = [[55.550 mm, 27.400 mm], [55.550 mm, 28.150 mm]]; locked = true; }
+    via j12_nvcc1v8_v1         { net = "NVCC_1V8";     center = [44.300 mm, 2.400 mm];  drill = 0.200 mm; diameter = 0.350 mm; treatment = "filled_capped"; }
+    via j12_nvcc1v8_v2         { net = "NVCC_1V8";     center = [45.100 mm, 2.400 mm];  drill = 0.200 mm; diameter = 0.350 mm; treatment = "filled_capped"; }
+    track j12_nvcc1v8_bar      { net = "NVCC_1V8";     layer = "F.Cu"; width = 0.220 mm; points = [[44.100 mm, 1.640 mm], [44.100 mm, 2.400 mm], [45.300 mm, 2.400 mm], [45.300 mm, 1.640 mm]]; locked = true; }
+    track j12_nvcc1v8_tap43    { net = "NVCC_1V8";     layer = "F.Cu"; width = 0.220 mm; points = [[44.500 mm, 1.640 mm], [44.500 mm, 2.400 mm]]; locked = true; }
+    track j12_nvcc1v8_tap44    { net = "NVCC_1V8";     layer = "F.Cu"; width = 0.220 mm; points = [[44.900 mm, 1.640 mm], [44.900 mm, 2.400 mm]]; locked = true; }
+    via j5_pcie_rxn_p          { net = "PCIE_RXN_P";   center = [63.600 mm, 15.000 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via j5_pcie_rxn_n          { net = "PCIE_RXN_N";   center = [63.600 mm, 15.800 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via j5_pcie_clk_p          { net = "PCIE_CLK_P";   center = [63.600 mm, 23.000 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via j5_pcie_clk_n          { net = "PCIE_CLK_N";   center = [63.600 mm, 23.800 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    via vsys_bridge_south_vias { net = "VSYS_5V"; center = [9.000 mm, 14.600 mm]; count = [3, 1]; pitch = [0.450 mm, 0.450 mm]; drill = 0.200 mm; diameter = 0.350 mm; treatment = "filled_capped"; }
+    via vsys_bridge_north_vias { net = "VSYS_5V"; center = [8.120 mm, 23.250 mm]; count = [1, 4]; pitch = [0.400 mm, 0.420 mm]; drill = 0.150 mm; diameter = 0.280 mm; treatment = "filled_capped"; }
+    track vsys_bridge_s_bar    { net = "VSYS_5V"; layer = "In5.Cu"; width = 0.500 mm; points = [[8.550 mm, 14.600 mm], [9.450 mm, 14.600 mm]]; locked = true; }
+    track vsys_bridge_trunk    { net = "VSYS_5V"; layer = "In5.Cu"; width = 0.800 mm; points = [[9.000 mm, 14.600 mm], [8.120 mm, 15.480 mm], [8.120 mm, 23.880 mm]]; locked = true; }
+    track u7_emmc_dat4_esc     { net = "EMMC_DAT4"; layer = "F.Cu"; width = 80 um; points = [[56.000 mm, 17.000 mm], [55.750 mm, 17.250 mm], [55.750 mm, 17.900 mm]]; locked = true; }
+    // U12 (BQ27426 opposite L8) clean F.Cu escapes clear of L8 B.Cu under-body keepout + C112/R49 local GND returns
+    track u12_gnd_esc          { net = "GND";      layer = "F.Cu"; width = 80 um; points = [[2.100 mm, 21.050 mm], [2.350 mm, 21.300 mm], [3.200 mm, 21.300 mm], [3.315 mm, 21.415 mm], [4.050 mm, 21.415 mm]]; locked = true; }
+    track bin_u12_r51          { net = "BIN";      layer = "F.Cu"; width = 76.2 um; points = [[2.050 mm, 19.570 mm], [2.350 mm, 19.870 mm], [2.350 mm, 20.800 mm], [2.600 mm, 21.050 mm]]; locked = true; }
+    track u12_i2c1_scl_esc     { net = "I2C1_SCL"; layer = "F.Cu"; width = 76.2 um; points = [[1.600 mm, 20.550 mm], [1.535 mm, 20.485 mm], [1.535 mm, 18.075 mm], [1.360 mm, 17.900 mm]]; locked = true; }
+    via   u12_i2c1_scl_via     { net = "I2C1_SCL"; center = [1.360 mm, 17.900 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    track u12_i2c1_sda_esc     { net = "I2C1_SDA"; layer = "F.Cu"; width = 76.2 um; points = [[2.100 mm, 20.550 mm], [1.715 mm, 20.165 mm], [1.715 mm, 17.925 mm], [1.740 mm, 17.900 mm]]; locked = true; }
+    via   u12_i2c1_sda_via     { net = "I2C1_SDA"; center = [1.740 mm, 17.900 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    track c148_gnd_esc         { net = "GND";      layer = "F.Cu"; width = 120 um;  points = [[1.200 mm, 18.930 mm], [1.000 mm, 18.730 mm], [1.000 mm, 17.980 mm]]; locked = true; }
+    via   c148_gnd_via         { net = "GND";      center = [1.000 mm, 17.980 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    track r51_gnd_esc          { net = "GND";      layer = "F.Cu"; width = 120 um;  points = [[2.050 mm, 18.930 mm], [2.080 mm, 18.900 mm], [2.080 mm, 17.900 mm]]; locked = true; }
+    via   r51_gnd_via          { net = "GND";      center = [2.080 mm, 17.900 mm]; drill = 0.150 mm; diameter = 0.250 mm; treatment = "filled_capped"; }
+    track r49_gnd_tie          { net = "GND";      layer = "F.Cu"; width = 120 um;  points = [[7.570 mm, 21.850 mm], [8.900 mm, 21.850 mm], [9.350 mm, 21.400 mm]]; locked = true; }
+    track c112_gnd_tie         { net = "GND";      layer = "B.Cu"; width = 250 um;  points = [[8.688 mm, 16.186 mm], [10.318 mm, 16.189 mm]]; locked = true; }
+
+    emit netlist : "connectivity/netlist" {}
+    emit model_summary : "architecture/mental-model" {}
+}

@@ -1,0 +1,57 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: MicroSD_114_00841_68
+// Upstream footprint: 114-00841-68 | Value: Micro_SD_Card | MPN: 114-00841-68
+
+export component MicroSD_114_00841_68 {
+    identity {
+        kind = "part";
+        manufacturer = "Amphenol";
+        mpn = "114-00841-68";
+        package = "114-00841-68";
+        value = "Micro_SD_Card";
+    }
+    terminal p_n1 : Electrical;
+    terminal p_n10 : Electrical;
+    terminal p_n11 : Reference;
+    terminal p_n2 : Electrical;
+    terminal p_n3 : Electrical;
+    terminal p_n4 : Electrical;
+    terminal p_n5 : Electrical;
+    terminal p_n6 : Reference;
+    terminal p_n7 : Electrical;
+    terminal p_n8 : Electrical;
+    terminal p_n9 : Reference;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [11.8000 mm, 10.6000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [3.2000 mm, -5.4125 mm]; size = [0.7002 mm, 1.7504 mm]; layer = "TopCopper"; }
+        pad "10" { shape = "rect"; center = [5.5750 mm, 5.4125 mm]; size = [1.0013 mm, 1.5019 mm]; layer = "TopCopper"; }
+        pad "11_1" { shape = "rect"; center = [-5.9750 mm, 2.3125 mm]; size = [0.8006 mm, 1.5011 mm]; layer = "TopCopper"; }
+        pad "11_2" { shape = "rect"; center = [-5.8000 mm, -5.2875 mm]; size = [1.5009 mm, 1.5009 mm]; layer = "TopCopper"; }
+        pad "11_3" { shape = "rect"; center = [5.6500 mm, -5.2875 mm]; size = [1.5018 mm, 1.5018 mm]; layer = "TopCopper"; }
+        pad "11_4" { shape = "rect"; center = [5.9750 mm, 2.9625 mm]; size = [0.8004 mm, 1.4006 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [2.1000 mm, -5.4125 mm]; size = [0.7012 mm, 1.7530 mm]; layer = "TopCopper"; }
+        pad "3" { shape = "rect"; center = [1.0000 mm, -5.4125 mm]; size = [0.7006 mm, 1.7516 mm]; layer = "TopCopper"; }
+        pad "4" { shape = "rect"; center = [-0.1000 mm, -5.4125 mm]; size = [0.7009 mm, 1.7522 mm]; layer = "TopCopper"; }
+        pad "5" { shape = "rect"; center = [-1.2000 mm, -5.4125 mm]; size = [0.7010 mm, 1.7525 mm]; layer = "TopCopper"; }
+        pad "6" { shape = "rect"; center = [-2.3000 mm, -5.4125 mm]; size = [0.7002 mm, 1.7504 mm]; layer = "TopCopper"; }
+        pad "7" { shape = "rect"; center = [-3.4000 mm, -5.4125 mm]; size = [0.7007 mm, 1.7518 mm]; layer = "TopCopper"; }
+        pad "8" { shape = "rect"; center = [-4.5000 mm, -5.4125 mm]; size = [0.7011 mm, 1.7526 mm]; layer = "TopCopper"; }
+        pad "9" { shape = "rect"; center = [-5.6200 mm, 3.8125 mm]; size = [1.5000 mm, 1.0000 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "10" = p_n10;
+        ["11_1", "11_2", "11_3", "11_4"] = p_n11;
+        "2" = p_n2;
+        "3" = p_n3;
+        "4" = p_n4;
+        "5" = p_n5;
+        "6" = p_n6;
+        "7" = p_n7;
+        "8" = p_n8;
+        "9" = p_n9;
+    }
+}

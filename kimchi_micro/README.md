@@ -9,6 +9,7 @@ Original design by Kurt Kiefer ([@kekiefer](https://github.com/kekiefer)) & Grou
 ## Files
 
 - **License:** [`LICENSE`](LICENSE)
+- **CCHDL Source:** [hdl/](hdl/) ([`kimchi_micro.cchdl`](hdl/kimchi_micro.cchdl) · [`components/`](hdl/components/))
 - **KiCad 10:** [kicad/](kicad/) ([`.kicad_pro`](kicad/kimchi_micro.kicad_pro) · [`.kicad_pcb`](kicad/kimchi_micro.kicad_pcb) · [`.kicad_dru`](kicad/kimchi_micro.kicad_dru) · [`.pretty/`](kicad/kimchi_micro.pretty/))
 - **Altium Designer:** [altium/](altium/) ([`.PrjPcb`](altium/kimchi_micro.PrjPcb) · [`.PcbDoc`](altium/kimchi_micro.PcbDoc) · [`.PcbLib`](altium/kimchi_micro.PcbLib))
 - **Fabrication:** [fab/](fab/) ([`gerbers/`](fab/gerbers/) · [`bom.csv`](fab/bom.csv) · [`bom_complete.csv`](fab/bom_complete.csv) · [`placements.csv`](fab/placements.csv) · [`manifest.json`](fab/manifest.json) · [`readback.json`](fab/readback.json))
@@ -25,8 +26,10 @@ Original design by Kurt Kiefer ([@kekiefer](https://github.com/kekiefer)) & Grou
 
 ![Full Routing](assets/kimchi_micro_traces.png)
 
-| BD71847 PMIC + Buck Power Bay (`F.Cu`) | i.MX8M Mini + LPDDR4 + MIPI Bus |
+| BD71847 6-Buck + USB-C Power Bay (`F.Cu`) | MP2636 Charger + Buck Caps + Battery Bay (`B.Cu`) |
 | :---: | :---: |
-| ![BD71847 PMIC Power Bay](assets/kimchi_micro_pmic_fcu.png) | ![i.MX8M Mini + LPDDR4 Bus](assets/kimchi_micro_soc_dram.png) |
+| ![Power Bay F.Cu](assets/kimchi_micro_pmic_fcu.png) | ![Power Bay B.Cu](assets/kimchi_micro_pwr_bcu.png) |
+
+![i.MX8M Mini + LPDDR4 + MIPI Bus](assets/kimchi_micro_soc_dram.png)
 
 ![8-Layer Stackup](assets/kimchi_micro_layers_8l.png)

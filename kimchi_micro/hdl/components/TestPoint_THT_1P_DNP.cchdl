@@ -1,0 +1,24 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: TestPoint_THT_1P_DNP
+// Upstream footprint: TestPoint_THTPad_D1.5mm_Drill0.7mm | Value: Conn_01x01_Male | MPN: N/A
+
+export component TestPoint_THT_1P_DNP {
+    identity {
+        kind = "part";
+        manufacturer = "Generic";
+        mpn = "Conn_01x01_Male";
+        package = "TestPoint_THTPad_D1.5mm_Drill0.7mm";
+        value = "Conn_01x01_Male";
+    }
+    terminal p_n1 : Electrical;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [1.5000 mm, 1.5000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "circle"; center = [0.0000 mm, 0.0000 mm]; size = [1.5000 mm, 1.5000 mm]; drill = 0.7000 mm; plated = true; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+    }
+}

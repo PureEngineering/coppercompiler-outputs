@@ -1,0 +1,110 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: MP2636GR_CHARGER_QFN30
+// Upstream footprint: IC_MP2636GR-P | Value: MP2636GR-P | MPN: MP2636GR-Z
+
+export component MP2636GR_CHARGER_QFN30 {
+    identity {
+        kind = "part";
+        manufacturer = "Monolithic Power";
+        mpn = "MP2636GR-Z";
+        package = "IC_MP2636GR-P";
+        value = "MP2636GR-P";
+    }
+    terminal p_n10 : Electrical;
+    terminal p_n11 : Electrical;
+    terminal p_n12 : Electrical;
+    terminal p_n13 : Electrical;
+    terminal p_n14 : Electrical;
+    terminal p_n15 : Reference;
+    terminal p_n16 : Electrical;
+    terminal p_n17 : Electrical;
+    terminal p_n18 : Electrical;
+    terminal p_n19 : Electrical;
+    terminal p_n2 : Electrical;
+    terminal p_n20 : Electrical;
+    terminal p_n21 : Electrical;
+    terminal p_n22 : Electrical;
+    terminal p_n23 : Electrical;
+    terminal p_n24 : Electrical;
+    terminal p_n25 : Electrical;
+    terminal p_n26 : Reference;
+    terminal p_n27 : Reference;
+    terminal p_n28 : Reference;
+    terminal p_n29 : Electrical;
+    terminal p_n3 : Electrical;
+    terminal p_n30 : Electrical;
+    terminal p_n4 : Electrical;
+    terminal p_n5 : Electrical;
+    terminal p_n6 : Electrical;
+    terminal p_n7 : Electrical;
+    terminal p_n8 : Electrical;
+    terminal p_n9 : Electrical;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [4.0000 mm, 4.0000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-1.9000 mm, 1.4000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "10" { shape = "rect"; center = [-0.6000 mm, -1.9000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "11" { shape = "rect"; center = [-0.2000 mm, -1.9000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "12" { shape = "rect"; center = [0.2000 mm, -1.9000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "13" { shape = "rect"; center = [0.6000 mm, -1.9000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "14" { shape = "rect"; center = [1.0000 mm, -1.9000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "15" { shape = "rect"; center = [1.9000 mm, -1.4000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "16" { shape = "rect"; center = [1.9000 mm, -1.0000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "17" { shape = "rect"; center = [1.9000 mm, -0.6000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "18" { shape = "rect"; center = [1.9000 mm, -0.2000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "19" { shape = "rect"; center = [1.9000 mm, 0.2000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [-1.9000 mm, 1.0000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "20" { shape = "rect"; center = [1.9000 mm, 0.6000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "21" { shape = "rect"; center = [1.9000 mm, 1.0000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "22" { shape = "rect"; center = [1.9000 mm, 1.4000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "23" { shape = "rect"; center = [1.0000 mm, 1.9000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "24" { shape = "rect"; center = [0.6000 mm, 1.9000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "25" { shape = "rect"; center = [0.2000 mm, 1.9000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "26" { shape = "rect"; center = [-0.2000 mm, 1.9000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "27" { shape = "rect"; center = [-0.6000 mm, 1.9000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "28" { shape = "rect"; center = [-1.0000 mm, 1.9000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+        pad "29" { shape = "rect"; center = [0.0000 mm, 0.6000 mm]; size = [1.8000 mm, 0.3000 mm]; layer = "TopCopper"; }
+        pad "3" { shape = "rect"; center = [-1.9000 mm, 0.6000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "30" { shape = "rect"; center = [0.0000 mm, 0.0000 mm]; size = [1.8000 mm, 0.3000 mm]; layer = "TopCopper"; }
+        pad "4" { shape = "rect"; center = [-1.9000 mm, 0.2000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "5" { shape = "rect"; center = [-1.9000 mm, -0.2000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "6" { shape = "rect"; center = [-1.9000 mm, -0.6000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "7" { shape = "rect"; center = [-1.9000 mm, -1.0000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "8" { shape = "rect"; center = [-1.9000 mm, -1.4000 mm]; size = [0.8000 mm, 0.2000 mm]; layer = "TopCopper"; }
+        pad "9" { shape = "rect"; center = [-1.0000 mm, -1.9000 mm]; size = [0.2000 mm, 0.8000 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = nc;
+        "10" = p_n10;
+        "11" = p_n11;
+        "12" = p_n12;
+        "13" = p_n13;
+        "14" = p_n14;
+        "15" = p_n15;
+        "16" = p_n16;
+        "17" = p_n17;
+        "18" = p_n18;
+        "19" = p_n19;
+        "2" = p_n2;
+        "20" = p_n20;
+        "21" = p_n21;
+        "22" = p_n22;
+        "23" = p_n23;
+        "24" = p_n24;
+        "25" = p_n25;
+        "26" = p_n26;
+        "27" = p_n27;
+        "28" = p_n28;
+        "29" = p_n29;
+        "3" = p_n3;
+        "30" = p_n30;
+        "4" = p_n4;
+        "5" = p_n5;
+        "6" = p_n6;
+        "7" = p_n7;
+        "8" = p_n8;
+        "9" = p_n9;
+    }
+}

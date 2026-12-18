@@ -1,0 +1,24 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: TestPoint_SMD_1mm
+// Upstream footprint: TestPoint_Pad_D1.0mm | Value: TestPoint | MPN: N/A
+
+export component TestPoint_SMD_1mm {
+    identity {
+        kind = "part";
+        manufacturer = "Generic";
+        mpn = "TestPoint";
+        package = "TestPoint_Pad_D1.0mm";
+        value = "TestPoint";
+    }
+    terminal p_n1 : Electrical;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [1.0000 mm, 1.0000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "circle"; center = [0.0000 mm, 0.0000 mm]; size = [1.0000 mm, 1.0000 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+    }
+}

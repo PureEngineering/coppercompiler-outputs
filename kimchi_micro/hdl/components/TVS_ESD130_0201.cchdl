@@ -1,0 +1,27 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: TVS_ESD130_0201
+// Upstream footprint: D_TVS_0201_0603Metric | Value: D_TVS | MPN: ESD130B1W0201E6327XTSA1
+
+export component TVS_ESD130_0201 {
+    identity {
+        kind = "part";
+        manufacturer = "Infineon";
+        mpn = "ESD130B1W0201E6327XTSA1";
+        package = "D_TVS_0201_0603Metric";
+        value = "D_TVS";
+    }
+    terminal p_n1 : Passive;
+    terminal p_n2 : Passive;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [0.6000 mm, 0.3000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-0.3200 mm, 0.0000 mm]; size = [0.4600 mm, 0.4000 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [0.3200 mm, 0.0000 mm]; size = [0.4600 mm, 0.4000 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "2" = p_n2;
+    }
+}

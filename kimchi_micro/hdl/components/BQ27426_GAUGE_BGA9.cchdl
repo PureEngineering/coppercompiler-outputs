@@ -1,0 +1,48 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: BQ27426_GAUGE_BGA9
+// Upstream footprint: BGA-9_1.6x1.6mm_Layout3x3_P0.5mm | Value: BQ27426 | MPN: BQ27426YZFR
+
+export component BQ27426_GAUGE_BGA9 {
+    identity {
+        kind = "part";
+        manufacturer = "TI";
+        mpn = "BQ27426YZFR";
+        package = "BGA-9_1.6x1.6mm_Layout3x3_P0.5mm";
+        value = "BQ27426";
+    }
+    terminal p_A1 : Electrical;
+    terminal p_A2 : Electrical;
+    terminal p_A3 : Electrical;
+    terminal p_B1 : Electrical;
+    terminal p_B2 : Reference;
+    terminal p_B3 : Electrical;
+    terminal p_C1 : Electrical;
+    terminal p_C2 : Electrical;
+    terminal p_C3 : Electrical;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [1.6000 mm, 1.6000 mm]; classification = "mechanical"; }
+        pad "A1" { shape = "circle"; center = [-0.5000 mm, 0.5000 mm]; size = [0.2500 mm, 0.2500 mm]; layer = "TopCopper"; }
+        pad "A2" { shape = "circle"; center = [0.0000 mm, 0.5000 mm]; size = [0.2500 mm, 0.2500 mm]; layer = "TopCopper"; }
+        pad "A3" { shape = "circle"; center = [0.5000 mm, 0.5000 mm]; size = [0.2500 mm, 0.2500 mm]; layer = "TopCopper"; }
+        pad "B1" { shape = "circle"; center = [-0.5000 mm, 0.0000 mm]; size = [0.2500 mm, 0.2500 mm]; layer = "TopCopper"; }
+        pad "B2" { shape = "circle"; center = [0.0000 mm, 0.0000 mm]; size = [0.2500 mm, 0.2500 mm]; layer = "TopCopper"; }
+        pad "B3" { shape = "circle"; center = [0.5000 mm, 0.0000 mm]; size = [0.2500 mm, 0.2500 mm]; layer = "TopCopper"; }
+        pad "C1" { shape = "circle"; center = [-0.5000 mm, -0.5000 mm]; size = [0.2500 mm, 0.2500 mm]; layer = "TopCopper"; }
+        pad "C2" { shape = "circle"; center = [0.0000 mm, -0.5000 mm]; size = [0.2500 mm, 0.2500 mm]; layer = "TopCopper"; }
+        pad "C3" { shape = "circle"; center = [0.5000 mm, -0.5000 mm]; size = [0.2500 mm, 0.2500 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "A1" = p_A1;
+        "A2" = p_A2;
+        "A3" = p_A3;
+        "B1" = p_B1;
+        "B2" = p_B2;
+        "B3" = p_B3;
+        "C1" = p_C1;
+        "C2" = p_C2;
+        "C3" = p_C3;
+    }
+}

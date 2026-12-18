@@ -1,0 +1,33 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: LED_RGB_UHD1110
+// Upstream footprint: LED_0404 | Value: LED_BGRA | MPN: UHD1110-FKA
+
+export component LED_RGB_UHD1110 {
+    identity {
+        kind = "part";
+        manufacturer = "Cree";
+        mpn = "UHD1110-FKA";
+        package = "LED_0404";
+        value = "LED_BGRA";
+    }
+    terminal p_n1 : Passive;
+    terminal p_n2 : Passive;
+    terminal p_n3 : Passive;
+    terminal p_n4 : Passive;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [1.0000 mm, 1.0000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-0.3000 mm, -0.3000 mm]; size = [0.4000 mm, 0.4000 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [0.3000 mm, -0.3000 mm]; size = [0.4000 mm, 0.4000 mm]; layer = "TopCopper"; }
+        pad "3" { shape = "rect"; center = [0.3000 mm, 0.3000 mm]; size = [0.4000 mm, 0.4000 mm]; layer = "TopCopper"; }
+        pad "4" { shape = "rect"; center = [-0.3000 mm, 0.3000 mm]; size = [0.4000 mm, 0.4000 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "2" = p_n2;
+        "3" = p_n3;
+        "4" = p_n4;
+    }
+}

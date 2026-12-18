@@ -1,0 +1,50 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: PinHeader_2x5_SMD_DNP
+// Upstream footprint: PinHeader_2x05_P1.27mm_Vertical_SMD | Value: Conn_02x05_Odd_Even | MPN: N/A
+
+export component PinHeader_2x5_SMD_DNP {
+    identity {
+        kind = "part";
+        manufacturer = "Generic";
+        mpn = "Conn_02x05_Odd_Even";
+        package = "PinHeader_2x05_P1.27mm_Vertical_SMD";
+        value = "Conn_02x05_Odd_Even";
+    }
+    terminal p_n1 : Electrical;
+    terminal p_n10 : Electrical;
+    terminal p_n2 : Electrical;
+    terminal p_n3 : Reference;
+    terminal p_n4 : Electrical;
+    terminal p_n5 : Reference;
+    terminal p_n6 : Electrical;
+    terminal p_n8 : Electrical;
+    terminal p_n9 : Reference;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [6.3000 mm, 5.8200 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-1.9500 mm, 2.5400 mm]; size = [2.4000 mm, 0.7400 mm]; layer = "TopCopper"; }
+        pad "10" { shape = "rect"; center = [1.9500 mm, -2.5400 mm]; size = [2.4000 mm, 0.7400 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [1.9500 mm, 2.5400 mm]; size = [2.4000 mm, 0.7400 mm]; layer = "TopCopper"; }
+        pad "3" { shape = "rect"; center = [-1.9500 mm, 1.2700 mm]; size = [2.4000 mm, 0.7400 mm]; layer = "TopCopper"; }
+        pad "4" { shape = "rect"; center = [1.9500 mm, 1.2700 mm]; size = [2.4000 mm, 0.7400 mm]; layer = "TopCopper"; }
+        pad "5" { shape = "rect"; center = [-1.9500 mm, 0.0000 mm]; size = [2.4000 mm, 0.7400 mm]; layer = "TopCopper"; }
+        pad "6" { shape = "rect"; center = [1.9500 mm, 0.0000 mm]; size = [2.4000 mm, 0.7400 mm]; layer = "TopCopper"; }
+        pad "7" { shape = "rect"; center = [-1.9500 mm, -1.2700 mm]; size = [2.4000 mm, 0.7400 mm]; layer = "TopCopper"; }
+        pad "8" { shape = "rect"; center = [1.9500 mm, -1.2700 mm]; size = [2.4000 mm, 0.7400 mm]; layer = "TopCopper"; }
+        pad "9" { shape = "rect"; center = [-1.9500 mm, -2.5400 mm]; size = [2.4000 mm, 0.7400 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "10" = p_n10;
+        "2" = p_n2;
+        "3" = p_n3;
+        "4" = p_n4;
+        "5" = p_n5;
+        "6" = p_n6;
+        "7" = nc;
+        "8" = p_n8;
+        "9" = p_n9;
+    }
+}

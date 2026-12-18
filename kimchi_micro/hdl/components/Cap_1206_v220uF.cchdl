@@ -1,0 +1,27 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: Cap_1206_v220uF
+// Upstream footprint: C_1206_3216Metric | Value: 220uF | MPN: GRM31CR60J227ME11L
+
+export component Cap_1206_v220uF {
+    identity {
+        kind = "part";
+        manufacturer = "Murata";
+        mpn = "GRM31CR60J227ME11L";
+        package = "C_1206_3216Metric";
+        value = "220uF";
+    }
+    terminal p_n1 : Passive;
+    terminal p_n2 : Passive;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [3.2000 mm, 1.6000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-1.4000 mm, 0.0000 mm]; size = [1.2500 mm, 1.7500 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [1.4000 mm, 0.0000 mm]; size = [1.2500 mm, 1.7500 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "2" = p_n2;
+    }
+}

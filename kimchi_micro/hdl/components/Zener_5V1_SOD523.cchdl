@@ -1,0 +1,27 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: Zener_5V1_SOD523
+// Upstream footprint: D_SOD-523 | Value: 5.1V | MPN: MM5Z5V1T1G
+
+export component Zener_5V1_SOD523 {
+    identity {
+        kind = "part";
+        manufacturer = "On Semi";
+        mpn = "MM5Z5V1T1G";
+        package = "D_SOD-523";
+        value = "5.1V";
+    }
+    terminal p_n1 : Passive;
+    terminal p_n2 : Passive;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [1.2000 mm, 0.8000 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-0.7000 mm, 0.0000 mm]; size = [0.6000 mm, 0.7000 mm]; layer = "TopCopper"; }
+        pad "2" { shape = "rect"; center = [0.7000 mm, 0.0000 mm]; size = [0.6000 mm, 0.7000 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "2" = p_n2;
+    }
+}

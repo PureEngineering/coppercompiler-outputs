@@ -1,0 +1,39 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: MIC94164_LOADSW_BGA6
+// Upstream footprint: BGA-6_3x2_1.5x1.0mm | Value: MIC94164 | MPN: MIC94164YCS-TR
+
+export component MIC94164_LOADSW_BGA6 {
+    identity {
+        kind = "part";
+        manufacturer = "Microchip";
+        mpn = "MIC94164YCS-TR";
+        package = "BGA-6_3x2_1.5x1.0mm";
+        value = "MIC94164";
+    }
+    terminal p_A1 : Electrical;
+    terminal p_A2 : Electrical;
+    terminal p_B1 : Electrical;
+    terminal p_B2 : Electrical;
+    terminal p_C1 : Reference;
+    terminal p_C2 : Electrical;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [1.5000 mm, 1.0000 mm]; classification = "mechanical"; }
+        pad "A1" { shape = "circle"; center = [-0.5000 mm, -0.2500 mm]; size = [0.2500 mm, 0.2500 mm]; layer = "TopCopper"; }
+        pad "A2" { shape = "circle"; center = [-0.5000 mm, 0.2500 mm]; size = [0.2500 mm, 0.2500 mm]; layer = "TopCopper"; }
+        pad "B1" { shape = "circle"; center = [0.0000 mm, -0.2500 mm]; size = [0.2500 mm, 0.2500 mm]; layer = "TopCopper"; }
+        pad "B2" { shape = "circle"; center = [0.0000 mm, 0.2500 mm]; size = [0.2500 mm, 0.2500 mm]; layer = "TopCopper"; }
+        pad "C1" { shape = "circle"; center = [0.5000 mm, -0.2500 mm]; size = [0.2500 mm, 0.2500 mm]; layer = "TopCopper"; }
+        pad "C2" { shape = "circle"; center = [0.5000 mm, 0.2500 mm]; size = [0.2500 mm, 0.2500 mm]; layer = "TopCopper"; }
+    }
+
+    pads {
+        "A1" = p_A1;
+        "A2" = p_A2;
+        "B1" = p_B1;
+        "B2" = p_B2;
+        "C1" = p_C1;
+        "C2" = p_C2;
+    }
+}

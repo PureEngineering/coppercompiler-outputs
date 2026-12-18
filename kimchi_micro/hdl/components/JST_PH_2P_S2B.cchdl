@@ -1,0 +1,27 @@
+circuit "0.1";
+
+// GroupGets kimχ micro component: JST_PH_2P_S2B
+// Upstream footprint: JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal | Value: S2B-PH-K-S(LF)(SN) | MPN: S2B-PH-K-S(LF)(SN)
+
+export component JST_PH_2P_S2B {
+    identity {
+        kind = "part";
+        manufacturer = "JST";
+        mpn = "S2B-PH-K-S(LF)(SN)";
+        package = "JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal";
+        value = "S2B-PH-K-S(LF)(SN)";
+    }
+    terminal p_n1 : Electrical;
+    terminal p_n2 : Electrical;
+
+    footprint {
+        body { shape = "rect"; center = [0 mm, 0 mm]; size = [3.2000 mm, 1.7500 mm]; classification = "mechanical"; }
+        pad "1" { shape = "rect"; center = [-1.0000 mm, 0.0000 mm]; size = [1.2000 mm, 1.7500 mm]; drill = 0.7500 mm; plated = true; layer = "TopCopper"; }
+        pad "2" { shape = "oval"; center = [1.0000 mm, 0.0000 mm]; size = [1.2000 mm, 1.7500 mm]; drill = 0.7500 mm; plated = true; layer = "TopCopper"; }
+    }
+
+    pads {
+        "1" = p_n1;
+        "2" = p_n2;
+    }
+}
