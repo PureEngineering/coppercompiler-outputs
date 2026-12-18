@@ -34,3 +34,38 @@
 ### 2-Up Panel
 
 ![2-Up Bevel Panel](ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_2up_panel_3d.png)
+
+---
+
+## [GroupGets kimχ micro — i.MX8M Mini SBC (8-Layer)](kimchi_micro/)
+
+Original design by Kurt Kiefer ([@kekiefer](https://github.com/kekiefer)) & GroupGets ([groupgets/kimchi-micro](https://github.com/groupgets/kimchi-micro/tree/master/hardware_sbc), [`LICENSE`](kimchi_micro/LICENSE)).
+
+![kimchi micro 8-Layer Routing Timelapse](kimchi_micro/assets/kimchi_micro_timelapse.gif)
+
+[Full 1080p MP4](kimchi_micro/assets/kimchi_micro_timelapse.mp4)
+
+### Files
+
+- **License:** [`kimchi_micro/LICENSE`](kimchi_micro/LICENSE)
+- **KiCad 10:** [kimchi_micro/kicad/](kimchi_micro/kicad/) ([`.kicad_pro`](kimchi_micro/kicad/kimchi_micro.kicad_pro) · [`.kicad_pcb`](kimchi_micro/kicad/kimchi_micro.kicad_pcb) · [`.kicad_dru`](kimchi_micro/kicad/kimchi_micro.kicad_dru) · [`.pretty/`](kimchi_micro/kicad/kimchi_micro.pretty/))
+- **Altium Designer:** [kimchi_micro/altium/](kimchi_micro/altium/) ([`.PrjPcb`](kimchi_micro/altium/kimchi_micro.PrjPcb) · [`.PcbDoc`](kimchi_micro/altium/kimchi_micro.PcbDoc) · [`.PcbLib`](kimchi_micro/altium/kimchi_micro.PcbLib))
+- **Fabrication:** [kimchi_micro/fab/](kimchi_micro/fab/) ([`gerbers/`](kimchi_micro/fab/gerbers/) · [`bom.csv`](kimchi_micro/fab/bom.csv) · [`bom_complete.csv`](kimchi_micro/fab/bom_complete.csv) · [`placements.csv`](kimchi_micro/fab/placements.csv) · [`readback.json`](kimchi_micro/fab/readback.json))
+
+### 3D Views
+
+![3D Isometric](kimchi_micro/assets/kimchi_micro_3d_iso.png)
+
+| Top | Bottom |
+| :---: | :---: |
+| ![Top](kimchi_micro/assets/kimchi_micro_3d_top.png) | ![Bottom](kimchi_micro/assets/kimchi_micro_3d_bottom.png) |
+
+### Routing & Layers
+
+![Full Routing](kimchi_micro/assets/kimchi_micro_traces.png)
+
+| BD71847 PMIC + Buck Power Bay (`F.Cu`) | i.MX8M Mini + LPDDR4 + MIPI Bus |
+| :---: | :---: |
+| ![BD71847 PMIC Power Bay](kimchi_micro/assets/kimchi_micro_pmic_fcu.png) | ![i.MX8M Mini + LPDDR4 Bus](kimchi_micro/assets/kimchi_micro_soc_dram.png) |
+
+![8-Layer Stackup](kimchi_micro/assets/kimchi_micro_layers_8l.png)

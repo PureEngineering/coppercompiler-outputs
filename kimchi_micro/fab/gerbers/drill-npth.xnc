@@ -1,0 +1,20 @@
+M48
+; #@! TF.FileFunction,NonPlated,1,8,NPTH,Drill
+; #@! TF.GenerationSoftware,CopperCompiler,CopperCompiler,writer-3
+METRIC
+; #@! TA.AperFunction,MechanicalDrill
+T01C0.650000
+; #@! TA.AperFunction,MechanicalDrill
+T02C1.100000
+; #@! TA.AperFunction,MechanicalDrill
+T03C1.600000
+%
+G05
+T01
+X23.410000Y26.250000
+X29.190000Y26.250000
+T02
+X59.500000Y3.500000
+T03
+X59.500000Y28.500000
+M30

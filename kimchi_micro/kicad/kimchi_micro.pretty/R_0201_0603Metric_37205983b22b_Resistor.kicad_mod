@@ -1,0 +1,12 @@
+(footprint "R_0201_0603Metric_37205983b22b_Resistor"
+  (version 20240108)
+  (generator "CopperCompiler")
+  (generator_version "2.0")
+  (layer "F.Cu")
+  (property "Reference" "REF**" (at 0.0000 -1.1500 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
+  (property "Value" "R_0201_0603Metric_37205983b22b_Resistor" (at 0.0000 0.9500 0) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
+  (property "Footprint" "kimchi_micro:R_0201_0603Metric_37205983b22b_Resistor" (at 0 0 0) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15))))
+  (fp_rect (start -0.3000 -0.1500) (end 0.3000 0.1500) (stroke (width 0.1) (type default)) (fill none) (layer "F.Fab"))
+  (pad "1" smd rect (at -0.3200 -0.0000) (size 0.4600 0.4000) (layers "F.Cu" "F.Paste" "F.Mask"))
+  (pad "2" smd rect (at 0.3200 -0.0000) (size 0.4600 0.4000) (layers "F.Cu" "F.Paste" "F.Mask"))
+)

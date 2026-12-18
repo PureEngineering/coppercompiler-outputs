@@ -1,0 +1,20 @@
+G04 CopperCompiler deterministic draft*
+%TF.GenerationSoftware,CopperCompiler,CopperCompiler,writer-3*%
+%TF.Part,Single*%
+%TF.FileFunction,Profile,NP*%
+%TF.FilePolarity,Positive*%
+%TF.SameCoordinates*%
+%FSLAX46Y46*%
+%MOMM*%
+%LPD*%
+G01*
+%TA.AperFunction,Profile*%
+G36*
+X0Y0D02*
+X65000000Y0D01*
+X65000000Y32000000D01*
+X0Y32000000D01*
+X0Y0D01*
+G37*
+%TD.AperFunction*%
+M02*

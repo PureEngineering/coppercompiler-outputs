@@ -1,0 +1,1077 @@
+(version 1)
+
+(rule "Impedance width CAM_CK_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/CAM_CK_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.085mm)))
+
+(rule "Impedance width CAM_CK_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/CAM_CK_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.085mm)))
+
+(rule "Impedance width CAM_D0_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/CAM_D0_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.085mm)))
+
+(rule "Impedance width CAM_D0_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/CAM_D0_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.085mm)))
+
+(rule "Impedance width CAM_D1_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/CAM_D1_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.085mm)))
+
+(rule "Impedance width CAM_D1_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/CAM_D1_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.085mm)))
+
+(rule "Impedance width CAM_D2_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/CAM_D2_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.085mm)))
+
+(rule "Impedance width CAM_D2_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/CAM_D2_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.085mm)))
+
+(rule "Impedance width CAM_D3_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/CAM_D3_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.085mm)))
+
+(rule "Impedance width CAM_D3_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/CAM_D3_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.085mm)))
+
+(rule "Impedance width DISP_CK_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DISP_CK_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.085mm)))
+
+(rule "Impedance width DISP_CK_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DISP_CK_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.085mm)))
+
+(rule "Impedance width DISP_D0_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DISP_D0_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.085mm)))
+
+(rule "Impedance width DISP_D0_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DISP_D0_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.085mm)))
+
+(rule "Impedance width DISP_D1_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DISP_D1_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.085mm)))
+
+(rule "Impedance width DISP_D1_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DISP_D1_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.085mm)))
+
+(rule "Impedance width DISP_D2_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DISP_D2_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.085mm)))
+
+(rule "Impedance width DISP_D2_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DISP_D2_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.085mm)))
+
+(rule "Impedance width DISP_D3_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DISP_D3_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.085mm)))
+
+(rule "Impedance width DISP_D3_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DISP_D3_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.085mm)))
+
+(rule "Impedance width DRAM_CA0_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA0_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CA0_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA0_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_CA0_A (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA0_A' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_CA0_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA0_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CA0_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA0_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CA0_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA0_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_CA0_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA0_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CA1_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA1_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CA1_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA1_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_CA1_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA1_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CA1_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA1_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CA1_B (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA1_B' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_CA1_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA1_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CA2_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA2_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CA2_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA2_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_CA2_A (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA2_A' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_CA2_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA2_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CA2_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA2_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_CA2_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA2_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CA3_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA3_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_CA3_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA3_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_CA3_B (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA3_B' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_CA4_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA4_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_CA4_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA4_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CA4_B (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA4_B' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_CA5_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA5_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_CA5_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA5_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CA5_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA5_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_CA5_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CA5_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CKE0_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CKE0_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CKE0_A (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CKE0_A' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_CKE0_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CKE0_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CKE0_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CKE0_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CKE0_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CKE0_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_CKE0_B (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CKE0_B' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_CKE0_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CKE0_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CKE1_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CKE1_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CKE1_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CKE1_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_CKE1_A (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CKE1_A' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_CKE1_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CKE1_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CKE1_B (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CKE1_B' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_CK_A_N (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CK_A_N' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.12mm)))
+
+(rule "Impedance width DRAM_CK_A_N (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CK_A_N' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.0762mm)))
+
+(rule "Impedance width DRAM_CK_A_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CK_A_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.12mm)))
+
+(rule "Impedance width DRAM_CK_A_P (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CK_A_P' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.12mm)))
+
+(rule "Impedance width DRAM_CK_A_P (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CK_A_P' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.0762mm)))
+
+(rule "Impedance width DRAM_CK_A_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CK_A_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.12mm)))
+
+(rule "Impedance width DRAM_CK_B_N (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CK_B_N' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.12mm)))
+
+(rule "Impedance width DRAM_CK_B_N (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CK_B_N' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.0762mm)))
+
+(rule "Impedance width DRAM_CK_B_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CK_B_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.12mm)))
+
+(rule "Impedance width DRAM_CK_B_P (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CK_B_P' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.12mm)))
+
+(rule "Impedance width DRAM_CK_B_P (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CK_B_P' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.0762mm)))
+
+(rule "Impedance width DRAM_CK_B_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CK_B_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.12mm)))
+
+(rule "Impedance width DRAM_CS0_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CS0_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_CS0_A (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CS0_A' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_CS0_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CS0_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_CS0_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CS0_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CS1_A (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CS1_A' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_CS1_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CS1_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CS1_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CS1_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_CS1_B (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CS1_B' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_CS1_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_CS1_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA0_A (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA0_A' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DATA0_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA0_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA0_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA0_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_DATA0_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA0_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA10_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA10_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_DATA10_A (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA10_A' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DATA10_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA10_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA10_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA10_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_DATA10_B (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA10_B' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DATA11_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA11_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_DATA11_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA11_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA11_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA11_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_DATA12_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA12_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_DATA12_A (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA12_A' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DATA12_B (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA12_B' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DATA12_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA12_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA13_A (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA13_A' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DATA13_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA13_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA13_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA13_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA13_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA13_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_DATA13_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA13_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA14_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA14_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA14_A (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA14_A' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DATA14_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA14_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA14_B (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA14_B' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DATA15_A (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA15_A' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DATA15_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA15_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA15_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA15_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA15_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA15_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA1_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA1_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_DATA1_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA1_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA1_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA1_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA1_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA1_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_DATA1_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA1_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA2_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA2_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_DATA2_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA2_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA2_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA2_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_DATA2_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA2_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA3_A (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA3_A' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DATA3_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA3_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA3_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA3_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA3_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA3_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_DATA3_B (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA3_B' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DATA3_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA3_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA4_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA4_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_DATA4_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA4_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA4_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA4_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA4_B (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA4_B' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DATA4_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA4_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA5_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA5_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA5_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA5_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA5_B (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA5_B' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DATA5_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA5_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA6_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA6_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_DATA6_B (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA6_B' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA6_B (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA6_B' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DATA6_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA6_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA7_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA7_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_DATA7_A (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA7_A' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DATA7_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA7_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA7_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA7_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_DATA7_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA7_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA8_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA8_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA8_A (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA8_A' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_DATA8_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA8_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA8_B (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA8_B' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DATA8_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA8_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA9_A (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA9_A' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DATA9_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA9_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DATA9_B (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DATA9_B' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DMI0_A (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DMI0_A' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DMI0_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DMI0_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DMI0_B (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DMI0_B' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width DRAM_DMI0_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DMI0_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DMI1_A (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DMI1_A' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DMI1_A (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DMI1_A' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DMI1_A (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DMI1_A' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_DMI1_B (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DMI1_B' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_DMI1_B (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_DMI1_B' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_NRESET (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_NRESET' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width DRAM_NRESET (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_NRESET' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width DRAM_SDQS0_A_N (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_SDQS0_A_N' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.0762mm)))
+
+(rule "Impedance width DRAM_SDQS0_A_P (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_SDQS0_A_P' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.0762mm)))
+
+(rule "Impedance width DRAM_SDQS0_B_N (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_SDQS0_B_N' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.0762mm)))
+
+(rule "Impedance width DRAM_SDQS0_B_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_SDQS0_B_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.12mm)))
+
+(rule "Impedance width DRAM_SDQS0_B_P (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_SDQS0_B_P' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.0762mm)))
+
+(rule "Impedance width DRAM_SDQS0_B_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_SDQS0_B_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.12mm)))
+
+(rule "Impedance width DRAM_SDQS1_A_N (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_SDQS1_A_N' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.0762mm)))
+
+(rule "Impedance width DRAM_SDQS1_A_P (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_SDQS1_A_P' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.0762mm)))
+
+(rule "Impedance width DRAM_SDQS1_B_N (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_SDQS1_B_N' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.0762mm)))
+
+(rule "Impedance width DRAM_SDQS1_B_P (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/DRAM_SDQS1_B_P' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.0762mm)))
+
+(rule "Impedance width EMMC_CLK (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/EMMC_CLK' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width EMMC_CMD (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/EMMC_CMD' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width EMMC_DAT0 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/EMMC_DAT0' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width EMMC_DAT1 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/EMMC_DAT1' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width EMMC_DAT1 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/EMMC_DAT1' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width EMMC_DAT1 (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/EMMC_DAT1' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width EMMC_DAT1 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/EMMC_DAT1' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width EMMC_DAT2 (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/EMMC_DAT2' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width EMMC_DAT3 (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/EMMC_DAT3' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width EMMC_DAT3 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/EMMC_DAT3' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09375mm) (max 0.125mm)))
+
+(rule "Impedance width EMMC_DAT4 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/EMMC_DAT4' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width EMMC_DAT4 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/EMMC_DAT4' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.08mm) (max 0.125mm)))
+
+(rule "Impedance width EMMC_DAT5 (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/EMMC_DAT5' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width EMMC_DAT5 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/EMMC_DAT5' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width EMMC_DAT6 (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/EMMC_DAT6' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width EMMC_DAT7 (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/EMMC_DAT7' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width EMMC_RCLK (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/EMMC_RCLK' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width ENET_RD0 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/ENET_RD0' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width ENET_RD1 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/ENET_RD1' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width ENET_RD2 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/ENET_RD2' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width ENET_RD2 (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/ENET_RD2' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width ENET_RD2 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/ENET_RD2' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width ENET_RD3 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/ENET_RD3' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width ENET_RD3 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/ENET_RD3' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width ENET_RXC (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/ENET_RXC' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width ENET_RXC (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/ENET_RXC' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width ENET_RX_CTL (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/ENET_RX_CTL' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width ENET_TD0 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/ENET_TD0' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width ENET_TD1 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/ENET_TD1' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width ENET_TD1 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/ENET_TD1' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width ENET_TD2 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/ENET_TD2' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width ENET_TD3 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/ENET_TD3' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width ENET_TD3 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/ENET_TD3' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width ENET_TXC (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/ENET_TXC' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width ENET_TX_CTL (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/ENET_TX_CTL' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width ENET_TX_CTL (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/ENET_TX_CTL' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width PCIE_CLK_N (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_CLK_N' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width PCIE_CLK_N (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_CLK_N' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.0762mm)))
+
+(rule "Impedance width PCIE_CLK_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_CLK_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width PCIE_CLK_P (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_CLK_P' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width PCIE_CLK_P (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_CLK_P' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.0762mm)))
+
+(rule "Impedance width PCIE_CLK_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_CLK_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width PCIE_RXN_N (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_RXN_N' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.0762mm)))
+
+(rule "Impedance width PCIE_RXN_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_RXN_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width PCIE_RXN_P (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_RXN_P' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.0762mm)))
+
+(rule "Impedance width PCIE_RXN_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_RXN_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width PCIE_TXN_1_N (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_TXN_1_N' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width PCIE_TXN_1_N (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_TXN_1_N' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.0762mm)))
+
+(rule "Impedance width PCIE_TXN_1_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_TXN_1_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.12mm) (max 0.125mm)))
+
+(rule "Impedance width PCIE_TXN_1_P (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_TXN_1_P' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width PCIE_TXN_1_P (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_TXN_1_P' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.0762mm)))
+
+(rule "Impedance width PCIE_TXN_N (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_TXN_N' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.12mm) (max 0.125mm)))
+
+(rule "Impedance width PCIE_TXN_P (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_TXN_P' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.12mm) (max 0.125mm)))
+
+(rule "Impedance width PCIE_USB_D_N (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_USB_D_N' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.1mm) (max 0.105mm)))
+
+(rule "Impedance width PCIE_USB_D_N (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_USB_D_N' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.1mm) (max 0.105mm)))
+
+(rule "Impedance width PCIE_USB_D_P (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_USB_D_P' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.1mm) (max 0.105mm)))
+
+(rule "Impedance width PCIE_USB_D_P (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/PCIE_USB_D_P' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.1mm) (max 0.105mm)))
+
+(rule "Impedance width SD_CLK (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/SD_CLK' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width SD_CLK (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/SD_CLK' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width SD_CLK (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/SD_CLK' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width SD_CMD (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/SD_CMD' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width SD_CMD (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/SD_CMD' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width SD_CMD (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/SD_CMD' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width SD_DAT0 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/SD_DAT0' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width SD_DAT0 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/SD_DAT0' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width SD_DAT0 (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/SD_DAT0' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width SD_DAT1 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/SD_DAT1' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width SD_DAT1 (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/SD_DAT1' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width SD_DAT2 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/SD_DAT2' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width SD_DAT2 (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/SD_DAT2' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width SD_DAT2 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/SD_DAT2' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width SD_DAT3 (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/SD_DAT3' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width SD_DAT3 (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/SD_DAT3' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width SD_DAT3 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/SD_DAT3' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width USB1_DN (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USB1_DN' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.095mm) (max 0.1mm)))
+
+(rule "Impedance width USB1_DN (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USB1_DN' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.0762mm)))
+
+(rule "Impedance width USB1_DN (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USB1_DN' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.1mm)))
+
+(rule "Impedance width USB1_DP (B.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USB1_DP' && A.Layer == 'B.Cu'")
+  (constraint track_width (min 0.095mm) (max 0.1mm)))
+
+(rule "Impedance width USB1_DP (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USB1_DP' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.0762mm)))
+
+(rule "Impedance width USB1_DP (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USB1_DP' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.1mm)))
+
+(rule "Impedance width USB2_DN (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USB2_DN' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.095mm) (max 0.1mm)))
+
+(rule "Impedance width USB2_DP (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USB2_DP' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.095mm) (max 0.1mm)))
+
+(rule "Impedance width USDHC3_CLK (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USDHC3_CLK' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width USDHC3_CLK (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USDHC3_CLK' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width USDHC3_CMD (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USDHC3_CMD' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width USDHC3_CMD (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USDHC3_CMD' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.125mm) (max 0.125mm)))
+
+(rule "Impedance width USDHC3_DATA0 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USDHC3_DATA0' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width USDHC3_DATA0 (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USDHC3_DATA0' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width USDHC3_DATA0 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USDHC3_DATA0' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width USDHC3_DATA1 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USDHC3_DATA1' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width USDHC3_DATA1 (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USDHC3_DATA1' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width USDHC3_DATA1 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USDHC3_DATA1' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width USDHC3_DATA2 (In5.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USDHC3_DATA2' && A.Layer == 'In5.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.1mm)))
+
+(rule "Impedance width USDHC3_DATA2 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USDHC3_DATA2' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.0762mm) (max 0.125mm)))
+
+(rule "Impedance width USDHC3_DATA3 (In2.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USDHC3_DATA3' && A.Layer == 'In2.Cu'")
+  (constraint track_width (min 0.09mm) (max 0.09mm)))
+
+(rule "Impedance width USDHC3_DATA3 (F.Cu)"
+  (condition "A.Type == 'Track' && A.NetName == '/USDHC3_DATA3' && A.Layer == 'F.Cu'")
+  (constraint track_width (min 0.09375mm) (max 0.125mm)))
