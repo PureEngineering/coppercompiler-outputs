@@ -86,7 +86,7 @@ Original design by CERN ([EDMS EDA-04968-V4-0](https://edms.cern.ch/document/293
 ### Files
 
 - **License:** [`wren_ie_v4/LICENSE`](wren_ie_v4/LICENSE)
-- **KiCad 10:** [wren_ie_v4/kicad/](wren_ie_v4/kicad/) ([`.kicad_pro`](wren_ie_v4/kicad/wren_ie_v4.kicad_pro) · [`.kicad_pcb`](wren_ie_v4/kicad/wren_ie_v4.kicad_pcb) · [`.pretty/`](wren_ie_v4/kicad/wren_ie_v4.pretty/))
+- **KiCad 10:** [wren_ie_v4/kicad/](wren_ie_v4/kicad/) ([`.kicad_pro`](wren_ie_v4/kicad/wren_ie_v4.kicad_pro) · [`.kicad_pcb`](wren_ie_v4/kicad/wren_ie_v4.kicad_pcb) · [`.kicad_dru`](wren_ie_v4/kicad/wren_ie_v4.kicad_dru) · [`.pretty/`](wren_ie_v4/kicad/wren_ie_v4.pretty/))
 - **Altium Designer:** [wren_ie_v4/altium/](wren_ie_v4/altium/) ([`.PrjPcb`](wren_ie_v4/altium/wren_ie_v4.PrjPcb) · [`.PcbDoc`](wren_ie_v4/altium/wren_ie_v4.PcbDoc) · [`.PcbLib`](wren_ie_v4/altium/wren_ie_v4.PcbLib))
 - **Fabrication:** [wren_ie_v4/fab/](wren_ie_v4/fab/) ([`gerbers/`](wren_ie_v4/fab/gerbers/) · [`bom.csv`](wren_ie_v4/fab/bom.csv) · [`bom_complete.csv`](wren_ie_v4/fab/bom_complete.csv) · [`placements.csv`](wren_ie_v4/fab/placements.csv) · [`fabrication.json`](wren_ie_v4/fab/fabrication.json) · [`manifest.json`](wren_ie_v4/fab/manifest.json) · [`readback.json`](wren_ie_v4/fab/readback.json))
 
@@ -105,5 +105,9 @@ Original design by CERN ([EDMS EDA-04968-V4-0](https://edms.cern.ch/document/293
 | Zynq UltraScale+ & Dual DDR4 | Dual VRM Power Bay |
 | :---: | :---: |
 | ![Zynq UltraScale+ & Dual DDR4](wren_ie_v4/assets/wren_ie_v4_soc_ddr4.png) | ![Dual VRM Power Bay](wren_ie_v4/assets/wren_ie_v4_power_vrm.png) |
+
+| Front-Panel 50 Ω CPWG RF & Coax | PCIe Gen2 & High-Speed Tuning |
+| :---: | :---: |
+| ![Front-Panel 50 Ohm CPWG RF & Coax](wren_ie_v4/assets/wren_ie_v4_rf_cpwg.png) | ![PCIe Gen2 & High-Speed Tuning](wren_ie_v4/assets/wren_ie_v4_pcie_meanders.png) |
 
 ![10-Layer Stackup](wren_ie_v4/assets/wren_ie_v4_layers_10l.png)
