@@ -1,0 +1,4 @@
+(footprint "NPTH_c0178345-aeb2-5c21-80b7-8e3beeaba8af" (version 20240108) (generator "CopperCompiler") (layer "F.Cu")
+  (attr board_only exclude_from_pos_files exclude_from_bom)
+  (pad "" np_thru_hole circle (at 0 0 0.000000) (size 1.000000 1.000000) (drill 1.000000) (layers "*.Cu" "*.Mask") (uuid "8c1a924a-3060-5e25-93a2-8604754b1fbe"))
+)

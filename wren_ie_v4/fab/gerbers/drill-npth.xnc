@@ -1,0 +1,32 @@
+M48
+; #@! TF.FileFunction,NonPlated,1,10,NPTH,Drill
+; #@! TF.GenerationSoftware,CopperCompiler,CopperCompiler,writer-3
+METRIC
+; #@! TA.AperFunction,MechanicalDrill
+T01C1.000000
+; #@! TA.AperFunction,MechanicalDrill
+T02C1.500000
+; #@! TA.AperFunction,MechanicalDrill
+T03C1.550000
+; #@! TA.AperFunction,MechanicalDrill
+T04C1.600000
+; #@! TA.AperFunction,MechanicalDrill
+T05C3.000000
+%
+G05
+T01
+X54.216800Y106.758300
+X64.216800Y106.758300
+T02
+X64.916800Y39.133300
+X64.916800Y51.133300
+T03
+X37.932000Y81.371900
+X37.932000Y90.971900
+T04
+X7.340000Y95.667800
+X20.750000Y95.667800
+T05
+X167.374300Y96.433200
+X167.374300Y104.833200
+M30

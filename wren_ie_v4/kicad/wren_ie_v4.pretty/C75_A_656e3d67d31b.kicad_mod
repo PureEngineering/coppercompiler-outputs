@@ -1,0 +1,11 @@
+(footprint "C75_A_656e3d67d31b"
+  (version 20240108)
+  (generator "CopperCompiler")
+  (generator_version "2.0")
+  (layer "F.Cu")
+  (property "Reference" "REF**" (at 0.0000 -1.4250 0) (layer "F.Fab") hide (effects (font (size 1.0 1.0) (thickness 0.15))))
+  (property "Value" "C75_A_656e3d67d31b" (at 0.0000 1.2250 0) (layer "F.Fab") (effects (font (size 1.0 1.0) (thickness 0.15))))
+  (property "Footprint" "wren_ie_v4:C75_A_656e3d67d31b" (at 0 0 0) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15))))
+  (fp_rect (start -0.3750 -0.3750) (end 0.3750 0.3750) (stroke (width 0.1) (type default)) (fill none) (layer "F.Fab"))
+  (pad "1" smd circle (at 0.0000 -0.0000) (size 0.7500 0.7500) (layers "F.Cu" "F.Paste" "F.Mask"))
+)

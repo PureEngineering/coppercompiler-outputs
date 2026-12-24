@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "wren_ie_v4")(type "KiCad")(uri "${KIPRJMOD}/wren_ie_v4.pretty")(options "")(descr "CopperCompiler Project Footprint Library"))
+)

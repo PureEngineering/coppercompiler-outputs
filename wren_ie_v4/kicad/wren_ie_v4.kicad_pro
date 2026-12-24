@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "filename": "wren_ie_v4.kicad_pro",
+    "version": 1
+  },
+  "libraries": {
+    "pinned_footprint_libs": [
+      "wren_ie_v4"
+    ],
+    "pinned_symbol_libs": [
+      "wren_ie_v4"
+    ]
+  },
+  "pcbnew": {
+    "last_paths": {
+      "gencad": "",
+      "idf": "",
+      "netlist": "",
+      "specctra_dsn": "",
+      "step": "",
+      "vrml": ""
+    }
+  },
+  "schematic": {
+    "drawing": {
+      "dashed_lines_dash_length_ratio": 12.0,
+      "dashed_lines_gap_length": 0.5,
+      "default_line_thickness": 0.15,
+      "default_text_size": 1.27,
+      "field_names": [],
+      "intersheet_ref_alignments": 1,
+      "intersheet_ref_format_short": false,
+      "intersheet_ref_prefix": "",
+      "intersheet_ref_show": false,
+      "intersheet_ref_suffix": "",
+      "junction_size_choice": 3,
+      "label_size_ratio": 0.375,
+      "pin_symbol_size": 0.0,
+      "text_offset_ratio": 0.15
+    },
+    "top_level_sheets": [
+      {
+        "filename": "wren_ie_v4.kicad_sch",
+        "name": "",
+        "uuid": "1315fa3f-a5e0-5f47-8d40-1cf5a7ca7ca6"
+      }
+    ]
+  },
+  "sheets": [
+    [
+      "1315fa3f-a5e0-5f47-8d40-1cf5a7ca7ca6",
+      ""
+    ]
+  ],
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.1,
+        "min_track_width": 0.1,
+        "min_through_hole_diameter": 0.2,
+        "min_via_annular_width": 0.1,
+        "min_copper_edge_clearance": 0.15,
+        "min_hole_clearance": 0.15,
+        "min_hole_to_hole": 0.2,
+        "min_via_diameter": 0.4
+      }
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.1,
+        "track_width": 0.1,
+        "via_drill": 0.2,
+        "via_diameter": 0.4
+      }
+    ],
+    "meta": {
+      "version": 5
+    },
+    "version": 4
+  }
+}

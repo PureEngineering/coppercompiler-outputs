@@ -72,3 +72,38 @@ Original design by Kurt Kiefer ([@kekiefer](https://github.com/kekiefer)) & Grou
 ![i.MX8M Mini + LPDDR4 + MIPI Bus](kimchi_micro/assets/kimchi_micro_soc_dram.png)
 
 ![8-Layer Stackup](kimchi_micro/assets/kimchi_micro_layers_8l.png)
+
+---
+
+## [CERN WREN-Ie V4 — White Rabbit PCIe Event Node (10-Layer)](wren_ie_v4/)
+
+Original design by CERN ([EDMS EDA-04968-V4-0](https://edms.cern.ch/document/2939264), [`LICENSE`](wren_ie_v4/LICENSE), CERN-OHL-W-2.0+).
+
+![WREN-Ie V4 10-Layer Routing Timelapse](wren_ie_v4/assets/wren_ie_v4_timelapse.gif)
+
+[Full 1080p MP4](wren_ie_v4/assets/wren_ie_v4_timelapse.mp4)
+
+### Files
+
+- **License:** [`wren_ie_v4/LICENSE`](wren_ie_v4/LICENSE)
+- **KiCad 10:** [wren_ie_v4/kicad/](wren_ie_v4/kicad/) ([`.kicad_pro`](wren_ie_v4/kicad/wren_ie_v4.kicad_pro) · [`.kicad_pcb`](wren_ie_v4/kicad/wren_ie_v4.kicad_pcb) · [`.pretty/`](wren_ie_v4/kicad/wren_ie_v4.pretty/))
+- **Altium Designer:** [wren_ie_v4/altium/](wren_ie_v4/altium/) ([`.PrjPcb`](wren_ie_v4/altium/wren_ie_v4.PrjPcb) · [`.PcbDoc`](wren_ie_v4/altium/wren_ie_v4.PcbDoc) · [`.PcbLib`](wren_ie_v4/altium/wren_ie_v4.PcbLib))
+- **Fabrication:** [wren_ie_v4/fab/](wren_ie_v4/fab/) ([`gerbers/`](wren_ie_v4/fab/gerbers/) · [`bom.csv`](wren_ie_v4/fab/bom.csv) · [`bom_complete.csv`](wren_ie_v4/fab/bom_complete.csv) · [`placements.csv`](wren_ie_v4/fab/placements.csv) · [`fabrication.json`](wren_ie_v4/fab/fabrication.json) · [`manifest.json`](wren_ie_v4/fab/manifest.json) · [`readback.json`](wren_ie_v4/fab/readback.json))
+
+### 3D Views
+
+![3D Isometric](wren_ie_v4/assets/wren_ie_v4_3d_iso.png)
+
+| Top | Bottom |
+| :---: | :---: |
+| ![Top](wren_ie_v4/assets/wren_ie_v4_3d_top.png) | ![Bottom](wren_ie_v4/assets/wren_ie_v4_3d_bottom.png) |
+
+### Routing & Layers
+
+![Full Routing](wren_ie_v4/assets/wren_ie_v4_traces.png)
+
+| Zynq UltraScale+ & Dual DDR4 | Dual VRM Power Bay |
+| :---: | :---: |
+| ![Zynq UltraScale+ & Dual DDR4](wren_ie_v4/assets/wren_ie_v4_soc_ddr4.png) | ![Dual VRM Power Bay](wren_ie_v4/assets/wren_ie_v4_power_vrm.png) |
+
+![10-Layer Stackup](wren_ie_v4/assets/wren_ie_v4_layers_10l.png)
