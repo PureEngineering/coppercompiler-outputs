@@ -9,7 +9,7 @@ Original design by CERN ([EDMS EDA-04968-V4-0](https://edms.cern.ch/document/293
 ## Files
 
 - **License:** [`LICENSE`](LICENSE)
-- **KiCad 10:** [kicad/](kicad/) ([`.kicad_pro`](kicad/wren_ie_v4.kicad_pro) · [`.kicad_pcb`](kicad/wren_ie_v4.kicad_pcb) · [`.kicad_dru`](kicad/wren_ie_v4.kicad_dru) · [`.pretty/`](kicad/wren_ie_v4.pretty/))
+- **KiCad 10:** [kicad/](kicad/) ([`.kicad_pro`](kicad/wren_ie_v4.kicad_pro) · [`.kicad_pcb`](kicad/wren_ie_v4.kicad_pcb) · [`.pretty/`](kicad/wren_ie_v4.pretty/))
 - **Altium Designer:** [altium/](altium/) ([`.PrjPcb`](altium/wren_ie_v4.PrjPcb) · [`.PcbDoc`](altium/wren_ie_v4.PcbDoc) · [`.PcbLib`](altium/wren_ie_v4.PcbLib))
 - **Fabrication:** [fab/](fab/) ([`gerbers/`](fab/gerbers/) · [`bom.csv`](fab/bom.csv) · [`bom_complete.csv`](fab/bom_complete.csv) · [`placements.csv`](fab/placements.csv) · [`fabrication.json`](fab/fabrication.json) · [`manifest.json`](fab/manifest.json) · [`readback.json`](fab/readback.json))
 
