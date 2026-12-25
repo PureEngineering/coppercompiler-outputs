@@ -2,9 +2,9 @@
 
 Original design by Kurt Kiefer ([@kekiefer](https://github.com/kekiefer)) & GroupGets ([groupgets/kimchi-micro](https://github.com/groupgets/kimchi-micro/tree/master/hardware_sbc), Copyright © 2020 GroupGets, LLC, [`LICENSE`](LICENSE)).
 
-![kimchi micro 8-Layer Routing Timelapse](assets/kimchi_micro_timelapse.gif)
+[![kimchi micro 8-Layer Routing Timelapse](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_timelapse.gif)](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_timelapse.gif)
 
-[Full 1080p MP4](assets/kimchi_micro_timelapse.mp4)
+[Full 1080p MP4](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_timelapse.mp4)
 
 ## Files
 
@@ -16,20 +16,20 @@ Original design by Kurt Kiefer ([@kekiefer](https://github.com/kekiefer)) & Grou
 
 ## 3D Views
 
-![3D Isometric](assets/kimchi_micro_3d_iso.png)
+[![3D Isometric](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_3d_iso.png)](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_3d_iso.png)
 
 | Top | Bottom |
 | :---: | :---: |
-| ![Top](assets/kimchi_micro_3d_top.png) | ![Bottom](assets/kimchi_micro_3d_bottom.png) |
+| [![Top](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_3d_top.png)](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_3d_top.png) | [![Bottom](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_3d_bottom.png)](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_3d_bottom.png) |
 
 ## Routing & Layers
 
-![Full Routing](assets/kimchi_micro_traces.png)
+[![Full Routing](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_traces.png)](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_traces.png)
 
 | BD71847 6-Buck + USB-C Power Bay (`F.Cu`) | MP2636 Charger + Buck Caps + Battery Bay (`B.Cu`) |
 | :---: | :---: |
-| ![Power Bay F.Cu](assets/kimchi_micro_pmic_fcu.png) | ![Power Bay B.Cu](assets/kimchi_micro_pwr_bcu.png) |
+| [![Power Bay F.Cu](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_pmic_fcu.png)](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_pmic_fcu.png) | [![Power Bay B.Cu](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_pwr_bcu.png)](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_pwr_bcu.png) |
 
-![i.MX8M Mini + LPDDR4 + MIPI Bus](assets/kimchi_micro_soc_dram.png)
+[![i.MX8M Mini + LPDDR4 + MIPI Bus](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_soc_dram.png)](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_soc_dram.png)
 
-![8-Layer Stackup](assets/kimchi_micro_layers_8l.png)
+[![8-Layer Stackup](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_layers_8l.png)](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_layers_8l.png)

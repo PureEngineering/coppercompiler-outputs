@@ -2,9 +2,9 @@
 
 Original design by CERN ([EDMS EDA-04968-V4-0](https://edms.cern.ch/document/2939264), [LICENSE](LICENSE), CERN-OHL-W-2.0+).
 
-![WREN-Ie V4 10-Layer Routing Timelapse](assets/wren_ie_v4_timelapse.gif)
+[![WREN-Ie V4 10-Layer Routing Timelapse](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_timelapse.gif)](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_timelapse.gif)
 
-[Full 1080p MP4](assets/wren_ie_v4_timelapse.mp4)
+[Full 1080p MP4](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_timelapse.mp4)
 
 ## Files
 
@@ -15,22 +15,22 @@ Original design by CERN ([EDMS EDA-04968-V4-0](https://edms.cern.ch/document/293
 
 ## 3D Views
 
-![3D Isometric](assets/wren_ie_v4_3d_iso.png)
+[![3D Isometric](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_3d_iso.png)](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_3d_iso.png)
 
 | Top | Bottom |
 | :---: | :---: |
-| ![Top](assets/wren_ie_v4_3d_top.png) | ![Bottom](assets/wren_ie_v4_3d_bottom.png) |
+| [![Top](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_3d_top.png)](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_3d_top.png) | [![Bottom](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_3d_bottom.png)](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_3d_bottom.png) |
 
 ## Routing & Layers
 
-![Full Routing](assets/wren_ie_v4_traces.png)
+[![Full Routing](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_traces.png)](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_traces.png)
 
 | Zynq UltraScale+ & Dual DDR4 | Dual VRM Power Bay |
 | :---: | :---: |
-| ![Zynq UltraScale+ & Dual DDR4](assets/wren_ie_v4_soc_ddr4.png) | ![Dual VRM Power Bay](assets/wren_ie_v4_power_vrm.png) |
+| [![Zynq UltraScale+ & Dual DDR4](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_soc_ddr4.png)](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_soc_ddr4.png) | [![Dual VRM Power Bay](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_power_vrm.png)](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_power_vrm.png) |
 
 | Front-Panel 50 Ω CPWG RF & Coax | PCIe Gen2 & High-Speed Tuning |
 | :---: | :---: |
-| ![Front-Panel 50 Ohm CPWG RF & Coax](assets/wren_ie_v4_rf_cpwg.png) | ![PCIe Gen2 & High-Speed Tuning](assets/wren_ie_v4_pcie_meanders.png) |
+| [![Front-Panel 50 Ohm CPWG RF & Coax](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_rf_cpwg.png)](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_rf_cpwg.png) | [![PCIe Gen2 & High-Speed Tuning](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_pcie_meanders.png)](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_pcie_meanders.png) |
 
-![10-Layer Stackup](assets/wren_ie_v4_layers_10l.png)
+[![10-Layer Stackup](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_layers_10l.png)](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_layers_10l.png)

@@ -2,9 +2,9 @@
 
 ## [DDR5 32GB (2×16GB) 1Rx8 UDIMM (12-Layer)](ddr5_32gb_1rx8_udimm_12l/)
 
-![DDR5 12-Layer Routing Timelapse](ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_timelapse.gif)
+[![DDR5 12-Layer Routing Timelapse](https://pureengineering.github.io/coppercompiler-outputs/ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_timelapse.gif)](https://pureengineering.github.io/coppercompiler-outputs/ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_timelapse.gif)
 
-[Full 1080p MP4](ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_timelapse.mp4)
+[Full 1080p MP4](https://pureengineering.github.io/coppercompiler-outputs/ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_timelapse.mp4)
 
 ### Files
 
@@ -15,25 +15,25 @@
 
 ### 3D Views
 
-![3D Isometric](ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_3d_iso.png)
+[![3D Isometric](https://pureengineering.github.io/coppercompiler-outputs/ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_3d_iso.png)](https://pureengineering.github.io/coppercompiler-outputs/ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_3d_iso.png)
 
 | Top | Bottom |
 | :---: | :---: |
-| ![Top](ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_3d_top.png) | ![Bottom](ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_3d_bottom.png) |
+| [![Top](https://pureengineering.github.io/coppercompiler-outputs/ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_3d_top.png)](https://pureengineering.github.io/coppercompiler-outputs/ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_3d_top.png) | [![Bottom](https://pureengineering.github.io/coppercompiler-outputs/ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_3d_bottom.png)](https://pureengineering.github.io/coppercompiler-outputs/ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_3d_bottom.png) |
 
 ### Routing & Layers
 
-![Full Routing](ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_traces.png)
+[![Full Routing](https://pureengineering.github.io/coppercompiler-outputs/ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_traces.png)](https://pureengineering.github.io/coppercompiler-outputs/ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_traces.png)
 
 | PMIC5100 Power Bay (`F.Cu`) | DDR5 Byte Lanes |
 | :---: | :---: |
-| ![PMIC5100 Power Bay](ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_pmic_fcu.png) | ![DDR5 Byte Lanes](ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_byte_lanes.png) |
+| [![PMIC5100 Power Bay](https://pureengineering.github.io/coppercompiler-outputs/ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_pmic_fcu.png)](https://pureengineering.github.io/coppercompiler-outputs/ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_pmic_fcu.png) | [![DDR5 Byte Lanes](https://pureengineering.github.io/coppercompiler-outputs/ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_byte_lanes.png)](https://pureengineering.github.io/coppercompiler-outputs/ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_byte_lanes.png) |
 
-![12-Layer Stackup](ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_layers_12l.png)
+[![12-Layer Stackup](https://pureengineering.github.io/coppercompiler-outputs/ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_layers_12l.png)](https://pureengineering.github.io/coppercompiler-outputs/ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_layers_12l.png)
 
 ### 2-Up Panel
 
-![2-Up Bevel Panel](ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_2up_panel_3d.png)
+[![2-Up Bevel Panel](https://pureengineering.github.io/coppercompiler-outputs/ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_2up_panel_3d.png)](https://pureengineering.github.io/coppercompiler-outputs/ddr5_32gb_1rx8_udimm_12l/assets/ddr5_32gb_1rx8_udimm_12l_2up_panel_3d.png)
 
 ---
 
@@ -41,9 +41,9 @@
 
 Original design by Kurt Kiefer ([@kekiefer](https://github.com/kekiefer)) & GroupGets ([groupgets/kimchi-micro](https://github.com/groupgets/kimchi-micro/tree/master/hardware_sbc), [`LICENSE`](kimchi_micro/LICENSE)).
 
-![kimchi micro 8-Layer Routing Timelapse](kimchi_micro/assets/kimchi_micro_timelapse.gif)
+[![kimchi micro 8-Layer Routing Timelapse](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_timelapse.gif)](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_timelapse.gif)
 
-[Full 1080p MP4](kimchi_micro/assets/kimchi_micro_timelapse.mp4)
+[Full 1080p MP4](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_timelapse.mp4)
 
 ### Files
 
@@ -55,23 +55,23 @@ Original design by Kurt Kiefer ([@kekiefer](https://github.com/kekiefer)) & Grou
 
 ### 3D Views
 
-![3D Isometric](kimchi_micro/assets/kimchi_micro_3d_iso.png)
+[![3D Isometric](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_3d_iso.png)](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_3d_iso.png)
 
 | Top | Bottom |
 | :---: | :---: |
-| ![Top](kimchi_micro/assets/kimchi_micro_3d_top.png) | ![Bottom](kimchi_micro/assets/kimchi_micro_3d_bottom.png) |
+| [![Top](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_3d_top.png)](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_3d_top.png) | [![Bottom](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_3d_bottom.png)](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_3d_bottom.png) |
 
 ### Routing & Layers
 
-![Full Routing](kimchi_micro/assets/kimchi_micro_traces.png)
+[![Full Routing](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_traces.png)](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_traces.png)
 
 | BD71847 6-Buck + USB-C Power Bay (`F.Cu`) | MP2636 Charger + Buck Caps + Battery Bay (`B.Cu`) |
 | :---: | :---: |
-| ![Power Bay F.Cu](kimchi_micro/assets/kimchi_micro_pmic_fcu.png) | ![Power Bay B.Cu](kimchi_micro/assets/kimchi_micro_pwr_bcu.png) |
+| [![Power Bay F.Cu](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_pmic_fcu.png)](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_pmic_fcu.png) | [![Power Bay B.Cu](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_pwr_bcu.png)](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_pwr_bcu.png) |
 
-![i.MX8M Mini + LPDDR4 + MIPI Bus](kimchi_micro/assets/kimchi_micro_soc_dram.png)
+[![i.MX8M Mini + LPDDR4 + MIPI Bus](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_soc_dram.png)](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_soc_dram.png)
 
-![8-Layer Stackup](kimchi_micro/assets/kimchi_micro_layers_8l.png)
+[![8-Layer Stackup](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_layers_8l.png)](https://pureengineering.github.io/coppercompiler-outputs/kimchi_micro/assets/kimchi_micro_layers_8l.png)
 
 ---
 
@@ -79,9 +79,9 @@ Original design by Kurt Kiefer ([@kekiefer](https://github.com/kekiefer)) & Grou
 
 Original design by CERN ([EDMS EDA-04968-V4-0](https://edms.cern.ch/document/2939264), [`LICENSE`](wren_ie_v4/LICENSE), CERN-OHL-W-2.0+).
 
-![WREN-Ie V4 10-Layer Routing Timelapse](wren_ie_v4/assets/wren_ie_v4_timelapse.gif)
+[![WREN-Ie V4 10-Layer Routing Timelapse](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_timelapse.gif)](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_timelapse.gif)
 
-[Full 1080p MP4](wren_ie_v4/assets/wren_ie_v4_timelapse.mp4)
+[Full 1080p MP4](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_timelapse.mp4)
 
 ### Files
 
@@ -92,22 +92,22 @@ Original design by CERN ([EDMS EDA-04968-V4-0](https://edms.cern.ch/document/293
 
 ### 3D Views
 
-![3D Isometric](wren_ie_v4/assets/wren_ie_v4_3d_iso.png)
+[![3D Isometric](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_3d_iso.png)](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_3d_iso.png)
 
 | Top | Bottom |
 | :---: | :---: |
-| ![Top](wren_ie_v4/assets/wren_ie_v4_3d_top.png) | ![Bottom](wren_ie_v4/assets/wren_ie_v4_3d_bottom.png) |
+| [![Top](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_3d_top.png)](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_3d_top.png) | [![Bottom](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_3d_bottom.png)](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_3d_bottom.png) |
 
 ### Routing & Layers
 
-![Full Routing](wren_ie_v4/assets/wren_ie_v4_traces.png)
+[![Full Routing](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_traces.png)](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_traces.png)
 
 | Zynq UltraScale+ & Dual DDR4 | Dual VRM Power Bay |
 | :---: | :---: |
-| ![Zynq UltraScale+ & Dual DDR4](wren_ie_v4/assets/wren_ie_v4_soc_ddr4.png) | ![Dual VRM Power Bay](wren_ie_v4/assets/wren_ie_v4_power_vrm.png) |
+| [![Zynq UltraScale+ & Dual DDR4](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_soc_ddr4.png)](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_soc_ddr4.png) | [![Dual VRM Power Bay](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_power_vrm.png)](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_power_vrm.png) |
 
 | Front-Panel 50 Ω CPWG RF & Coax | PCIe Gen2 & High-Speed Tuning |
 | :---: | :---: |
-| ![Front-Panel 50 Ohm CPWG RF & Coax](wren_ie_v4/assets/wren_ie_v4_rf_cpwg.png) | ![PCIe Gen2 & High-Speed Tuning](wren_ie_v4/assets/wren_ie_v4_pcie_meanders.png) |
+| [![Front-Panel 50 Ohm CPWG RF & Coax](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_rf_cpwg.png)](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_rf_cpwg.png) | [![PCIe Gen2 & High-Speed Tuning](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_pcie_meanders.png)](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_pcie_meanders.png) |
 
-![10-Layer Stackup](wren_ie_v4/assets/wren_ie_v4_layers_10l.png)
+[![10-Layer Stackup](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_layers_10l.png)](https://pureengineering.github.io/coppercompiler-outputs/wren_ie_v4/assets/wren_ie_v4_layers_10l.png)
